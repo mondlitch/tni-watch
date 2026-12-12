@@ -1282,19 +1282,54 @@
    "summary_en": "Naval aviation's main maritime patrol aircraft, built by PTDI in Bandung; supported by NC-212 MPA patrol aircraft.",
    "summary_id": "Pesawat patroli maritim utama penerbangan TNI-AL, buatan PTDI di Bandung; didukung pesawat patroli NC-212 MPA.",
    "specs": {
-    "speed": "~450 km/h (cruise)",
-    "range": "~4,300 km",
-    "crew": "~6"
+    "speed": {
+     "en": "~450 km/h (cruise)",
+     "id": "~450 km/jam (jelajah)"
+    },
+    "range": {
+     "en": "~4,355 km range (CN-235 type)",
+     "id": "Jangkauan ~4.355 km (tipe CN-235)"
+    },
+    "crew": "~6",
+    "ceiling": "9,100 m (30,000 ft)",
+    "radar": {
+     "en": "Thales Ocean Master 400 maritime search radar + FLIR (AMASCOS)",
+     "id": "Radar intai maritim Thales Ocean Master 400 + FLIR (AMASCOS)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Maritime patrol (non-stealth)",
+     "id": "Patroli maritim (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
     "speed",
-    "range"
+    "range",
+    "radar"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
    "image": "./assets/equipment/cn235-mpa.jpg",
    "imageCredit": "Damz (Puspenerbal TNI-AL) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Navy_CN-235_MPA_P-8305_Juanda_1.jpg",
-   "imageAlt": "CN-235 MPA (Navy)"
+   "imageAlt": "CN-235 MPA (Navy)",
+   "flight": {
+    "cruiseKmh": 450,
+    "rangeKm": 4355,
+    "ceilingM": 9100,
+    "radar": "maritime",
+    "radarName": "Ocean Master 400",
+    "obs": "mpa",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "panther",
@@ -2092,17 +2127,56 @@
    "summary_id": "Pesawat angkut STOL 19 kursi karya Indonesia untuk landasan pendek di Papua; TNI AD memesan enam unit.",
    "specs": {
     "payload": "19 passengers",
-    "range": "~1,500 km"
+    "range": {
+     "en": "890 km with 19 passengers · 1,533 km ferry",
+     "id": "890 km dengan 19 penumpang · feri 1.533 km"
+    },
+    "speed": {
+     "en": "390 km/h (max) · 310 km/h economical cruise",
+     "id": "390 km/jam (maks.) · jelajah ekonomis 310 km/jam"
+    },
+    "ceiling": "7,315 m (24,000 ft)",
+    "radar": {
+     "en": "Garmin G1000NXi avionics; no radar weapons fit",
+     "id": "Avionik Garmin G1000NXi; tanpa radar senjata"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
-    "payload"
+    "payload",
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
    "context": true,
    "image": "./assets/equipment/n219.jpg",
    "imageCredit": "Alert5 / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Aerospace_N-219_model.jpg",
-   "imageAlt": "N219 Nurtanio"
+   "imageAlt": "N219 Nurtanio",
+   "flight": {
+    "maxKmh": 390,
+    "cruiseKmh": 310,
+    "rangeKm": 890,
+    "ferryKm": 1533,
+    "ceilingM": 7315,
+    "radar": "wx",
+    "radarName": "G1000NXi",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "apache",
@@ -2359,20 +2433,59 @@
    "summary_en": "The flagship of the Air Force's modernisation. Six of the 42 ordered were formally received at Halim on 18 May 2026 for Air Squadron 12, and four flew over the Independence Day ceremony in August; the squadron aims to have 12 qualified pilots by the end of 2026.",
    "summary_id": "Ujung tombak modernisasi TNI AU. Enam dari 42 unit yang dipesan resmi diterima di Halim pada 18 Mei 2026 untuk Skadron Udara 12, dan empat di antaranya terbang lintas pada upacara HUT RI Agustus lalu; skadron menargetkan 12 pilot siap pada akhir 2026.",
    "specs": {
-    "speed": "Mach 1.8",
+    "speed": {
+     "en": "Mach 1.8 · 1,912 km/h (max, at altitude)",
+     "id": "Mach 1,8 · 1.912 km/jam (maks., di ketinggian)"
+    },
     "crew": "1 (EI) / 2 (DI)",
-    "armament": "30 mm GIAT 30M 791 cannon; Meteor, MICA, AASM Hammer"
+    "armament": {
+     "en": "30 mm GIAT 30M791 cannon; Meteor (BVR), MICA IR/EM; AASM Hammer",
+     "id": "Kanon 30 mm GIAT 30M791; Meteor (BVR), MICA IR/EM; AASM Hammer"
+    },
+    "range": {
+     "en": "1,850 km combat radius · 3,700 km ferry",
+     "id": "Radius tempur 1.850 km · feri 3.700 km"
+    },
+    "ceiling": "15,835 m (51,952 ft)",
+    "radar": {
+     "en": "Thales RBE2-AA AESA; OSF IRST; SPECTRA EW suite",
+     "id": "Thales RBE2-AA AESA; IRST OSF; sistem EW SPECTRA"
+    },
+    "stealth": {
+     "en": "4.5-gen (conventional airframe, modern EW)",
+     "id": "Generasi 4.5 (badan konvensional, peperangan elektronik modern)"
+    },
+    "defence": {
+     "en": "SPECTRA: RWR, missile warning, flares & chaff",
+     "id": "SPECTRA: RWR, peringatan rudal, flare & chaff"
+    }
    },
    "key": [
     "speed",
-    "crew",
-    "armament"
+    "range",
+    "ceiling"
    ],
    "ref": "https://tirto.id/target-akhir-2026-12-pilot-tni-au-siap-terbangkan-jet-rafale-hwjA",
    "image": "./assets/equipment/rafale.jpg",
    "imageCredit": "Lieutenant Colonel Eri \"Grayfox\" Nasrul Mahl… / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Rafale_TNI_AU_(T-0303),_2026.jpg",
-   "imageAlt": "Dassault Rafale"
+   "imageAlt": "Dassault Rafale",
+   "flight": {
+    "maxKmh": 1912,
+    "mach": 1.8,
+    "combatKm": 1850,
+    "ferryKm": 3700,
+    "ceilingM": 15835,
+    "radar": "aesa",
+    "radarName": "RBE2-AA AESA",
+    "obs": "g45",
+    "arm": "bvr",
+    "bvr": "Meteor",
+    "wvr": "MICA IR",
+    "gun": "30 mm",
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "f-16",
@@ -2393,20 +2506,59 @@
    "summary_en": "The backbone of Indonesia's Western-made fighter fleet, combining upgraded ex-USAF F-16C/Ds with modernised F-16A/Bs, armed with AMRAAM and AIM-9X missiles.",
    "summary_id": "Tulang punggung armada tempur buatan Barat, memadukan F-16C/D bekas USAF yang ditingkatkan dengan F-16A/B yang dimodernisasi, bersenjata rudal AMRAAM dan AIM-9X.",
    "specs": {
-    "speed": "Mach 2",
+    "speed": {
+     "en": "Mach 2.05 · 2,178 km/h (max, clean)",
+     "id": "Mach 2,05 · 2.178 km/jam (maks., bersih)"
+    },
     "crew": "1 (C/AM) / 2 (D/BM)",
-    "armament": "20 mm M61 Vulcan; AIM-120C-7, AIM-9X, AGM-65, JDAM"
+    "armament": {
+     "en": "20 mm M61 Vulcan; AIM-120C-7 (BVR), AIM-9X / AIM-9P (IR); AGM-65, JDAM",
+     "id": "20 mm M61 Vulcan; AIM-120C-7 (BVR), AIM-9X / AIM-9P (IR); AGM-65, JDAM"
+    },
+    "range": {
+     "en": "546 km combat radius · 4,217 km ferry",
+     "id": "Radius tempur 546 km · feri 4.217 km"
+    },
+    "ceiling": "15,240 m (50,000+ ft)",
+    "radar": {
+     "en": "AN/APG-68(V) (C/D) · AN/APG-66 (A/B), mechanically scanned",
+     "id": "AN/APG-68(V) (C/D) · AN/APG-66 (A/B), pindai mekanis"
+    },
+    "stealth": {
+     "en": "4th-gen (conventional airframe)",
+     "id": "Generasi ke-4 (badan konvensional)"
+    },
+    "defence": {
+     "en": "Flares & chaff dispensers, RWR / missile warning",
+     "id": "Pelontar flare & chaff, RWR / peringatan rudal"
+    }
    },
    "key": [
     "speed",
-    "crew",
-    "armament"
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/f-16.jpg",
    "imageCredit": "TNI Angkatan Udara, Skadron Udara 16 / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_F-16C,_16th_Air_Squadron.jpg",
-   "imageAlt": "F-16 Fighting Falcon"
+   "imageAlt": "F-16 Fighting Falcon",
+   "flight": {
+    "maxKmh": 2178,
+    "mach": 2.05,
+    "combatKm": 546,
+    "ferryKm": 4217,
+    "ceilingM": 15240,
+    "radar": "mech",
+    "radarName": "AN/APG-68(V)",
+    "obs": "g4",
+    "arm": "bvr",
+    "bvr": "AIM-120 AMRAAM",
+    "wvr": "AIM-9X",
+    "gun": "20 mm",
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "flanker",
@@ -2427,21 +2579,58 @@
    "summary_en": "Long-range heavy fighters based at Makassar, able to carry Russian air-to-air and stand-off strike missiles. Spares and sanctions have made sustainment a challenge.",
    "summary_id": "Pesawat tempur berat jarak jauh yang berpangkalan di Makassar, mampu membawa rudal udara-ke-udara dan rudal serang jarak jauh Rusia. Suku cadang dan sanksi membuat pemeliharaannya menantang.",
    "specs": {
-    "speed": "Mach 2+",
-    "range": "~3,000 km",
+    "speed": {
+     "en": "Mach 2 · 2,120 km/h (Su-30MK2, max at altitude)",
+     "id": "Mach 2 · 2.120 km/jam (Su-30MK2, maks. di ketinggian)"
+    },
+    "range": {
+     "en": "~3,000 km range (at altitude)",
+     "id": "Jangkauan ~3.000 km (di ketinggian)"
+    },
     "crew": "1–2",
-    "armament": "30 mm GSh-30-1; R-77, R-73, Kh-59, Kh-31"
+    "armament": {
+     "en": "30 mm GSh-30-1; R-77 (BVR), R-27, R-73 (IR); Kh-59, Kh-31",
+     "id": "30 mm GSh-30-1; R-77 (BVR), R-27, R-73 (IR); Kh-59, Kh-31"
+    },
+    "ceiling": "17,300 m (56,800 ft)",
+    "radar": {
+     "en": "N001VE / N001VEP pulse-Doppler (mechanically scanned)",
+     "id": "Pulse-Doppler N001VE / N001VEP (pindai mekanis)"
+    },
+    "stealth": {
+     "en": "4th-gen (conventional airframe)",
+     "id": "Generasi ke-4 (badan konvensional)"
+    },
+    "defence": {
+     "en": "Flares & chaff dispensers, RWR / missile warning",
+     "id": "Pelontar flare & chaff, RWR / peringatan rudal"
+    }
    },
    "key": [
     "speed",
     "range",
-    "crew"
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/flanker.jpg",
    "imageCredit": "NaidNdeso / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Sukhoi_SU-30_Indonesian_Air_Force.jpg",
-   "imageAlt": "Su-27 / Su-30 Flanker"
+   "imageAlt": "Su-27 / Su-30 Flanker",
+   "flight": {
+    "maxKmh": 2120,
+    "mach": 2.0,
+    "rangeKm": 3000,
+    "ceilingM": 17300,
+    "radar": "mech",
+    "radarName": "N001VE / VEP",
+    "obs": "g4",
+    "arm": "bvr",
+    "bvr": "R-77",
+    "wvr": "R-73",
+    "gun": "30 mm",
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "t-50i",
@@ -2462,20 +2651,57 @@
    "summary_en": "Supersonic trainers with Air Squadron 15 that prepare pilots for front-line fighters and can fly light-attack missions with a 20 mm cannon and guided weapons.",
    "summary_id": "Pesawat latih supersonik Skadron Udara 15 yang menyiapkan penerbang untuk pesawat tempur garis depan dan dapat menjalankan misi serang ringan dengan kanon 20 mm dan senjata berpemandu.",
    "specs": {
-    "speed": "Mach 1.5",
+    "speed": {
+     "en": "Mach 1.5 · 1,840 km/h (max at 9,150 m)",
+     "id": "Mach 1,5 · 1.840 km/jam (maks. pada 9.150 m)"
+    },
     "crew": "2",
-    "armament": "20 mm M197 cannon; AIM-9, AGM-65"
+    "armament": {
+     "en": "20 mm internal cannon; AIM-9 Sidewinder (IR); AGM-65, Hydra 70",
+     "id": "Kanon internal 20 mm; AIM-9 Sidewinder (IR); AGM-65, Hydra 70"
+    },
+    "range": {
+     "en": "1,851 km range",
+     "id": "Jangkauan 1.851 km"
+    },
+    "ceiling": "14,630 m (48,000 ft)",
+    "radar": {
+     "en": "Elta EL/M-2032 fire-control radar (fitted since 2018)",
+     "id": "Radar kendali tembak Elta EL/M-2032 (terpasang sejak 2018)"
+    },
+    "stealth": {
+     "en": "Light combat / lead-in fighter trainer",
+     "id": "Tempur ringan / latih tempur lanjut"
+    },
+    "defence": {
+     "en": "Flares & chaff dispensers, RWR / missile warning",
+     "id": "Pelontar flare & chaff, RWR / peringatan rudal"
+    }
    },
    "key": [
     "speed",
-    "crew",
-    "armament"
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/t-50i.jpg",
    "imageCredit": "TNI Angkatan Udara / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:T-50i_Skadron_Udara_15,_Pitch_Black_2026.jpg",
-   "imageAlt": "T-50i Golden Eagle"
+   "imageAlt": "T-50i Golden Eagle",
+   "flight": {
+    "maxKmh": 1840,
+    "mach": 1.5,
+    "rangeKm": 1851,
+    "ceilingM": 14630,
+    "radar": "mech",
+    "radarName": "EL/M-2032",
+    "obs": "lca",
+    "arm": "wvr",
+    "wvr": "AIM-9 Sidewinder",
+    "gun": "20 mm",
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "hawk-209",
@@ -2496,20 +2722,57 @@
    "summary_en": "Single-seat Hawks based at Pekanbaru and Pontianak, used for air policing and ground attack over Sumatra and Kalimantan.",
    "summary_id": "Hawk kursi tunggal yang berpangkalan di Pekanbaru dan Pontianak, dipakai untuk patroli udara dan serangan darat di wilayah Sumatra dan Kalimantan.",
    "specs": {
-    "speed": "~1,000 km/h",
+    "speed": {
+     "en": "1,037 km/h (max, sea level)",
+     "id": "1.037 km/jam (maks., permukaan laut)"
+    },
     "crew": "1",
-    "armament": "AIM-9 Sidewinder, AGM-65 Maverick, bombs"
+    "armament": {
+     "en": "AIM-9 Sidewinder (IR); AGM-65 Maverick, bombs, rockets",
+     "id": "AIM-9 Sidewinder (IR); AGM-65 Maverick, bom, roket"
+    },
+    "range": {
+     "en": "617 km combat range · 1,950 km ferry",
+     "id": "Jangkauan tempur 617 km · feri 1.950 km"
+    },
+    "ceiling": "15,250 m (50,030 ft)",
+    "radar": {
+     "en": "Northrop Grumman AN/APG-66H",
+     "id": "Northrop Grumman AN/APG-66H"
+    },
+    "stealth": {
+     "en": "Light combat / lead-in fighter trainer",
+     "id": "Tempur ringan / latih tempur lanjut"
+    },
+    "defence": {
+     "en": "Flares & chaff dispensers, RWR / missile warning",
+     "id": "Pelontar flare & chaff, RWR / peringatan rudal"
+    }
    },
    "key": [
     "speed",
-    "crew",
-    "armament"
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/hawk-209.jpg",
    "imageCredit": "Supadio Air Force Base / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_BAE_Hawk_209_at_Supadio_AFB,_West_Kalimantan._March_2023.jpg",
-   "imageAlt": "BAE Hawk 209"
+   "imageAlt": "BAE Hawk 209",
+   "flight": {
+    "maxKmh": 1037,
+    "combatKm": 617,
+    "ferryKm": 1950,
+    "ceilingM": 15250,
+    "radar": "mech",
+    "radarName": "AN/APG-66H",
+    "obs": "lca",
+    "arm": "wvr",
+    "wvr": "AIM-9 Sidewinder",
+    "gun": null,
+    "cm": true,
+    "jet": "tf"
+   }
   },
   {
    "id": "super-tucano",
@@ -2530,20 +2793,58 @@
    "summary_en": "Rugged turboprop attack aircraft based at Malang for close air support and counter-insurgency, able to operate from short, rough airstrips.",
    "summary_id": "Pesawat serang turboprop tangguh yang berpangkalan di Malang untuk bantuan tembakan udara jarak dekat dan antigerilya, mampu beroperasi dari landasan pendek dan kasar.",
    "specs": {
-    "speed": "~590 km/h",
+    "speed": {
+     "en": "590 km/h (max) · 520 km/h cruise",
+     "id": "590 km/jam (maks.) · jelajah 520 km/jam"
+    },
     "crew": "1–2",
-    "armament": "2 × 12.7 mm wing guns, rockets, bombs"
+    "armament": {
+     "en": "2 × 12.7 mm wing guns, rockets, bombs",
+     "id": "2 × senapan sayap 12,7 mm, roket, bom"
+    },
+    "range": {
+     "en": "550 km combat radius · 2,855 km ferry",
+     "id": "Radius tempur 550 km · feri 2.855 km"
+    },
+    "ceiling": "10,668 m (35,000 ft)",
+    "radar": {
+     "en": "No radar — FLIR / electro-optical turret",
+     "id": "Tanpa radar — turret FLIR / elektro-optik"
+    },
+    "stealth": {
+     "en": "Light combat / lead-in fighter trainer",
+     "id": "Tempur ringan / latih tempur lanjut"
+    },
+    "defence": {
+     "en": "Chaff & flares",
+     "id": "Chaff & flare"
+    }
    },
    "key": [
     "speed",
-    "crew",
-    "armament"
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/super-tucano.jpg",
    "imageCredit": "Penerangan Koharmatau / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Super_Tucano_TT-3116.jpg",
-   "imageAlt": "EMB-314 Super Tucano"
+   "imageAlt": "EMB-314 Super Tucano",
+   "flight": {
+    "maxKmh": 590,
+    "cruiseKmh": 520,
+    "combatKm": 550,
+    "ferryKm": 2855,
+    "ceilingM": 10668,
+    "radar": "none",
+    "radarName": "FLIR (no radar)",
+    "obs": "lca",
+    "arm": "wvr",
+    "wvr": null,
+    "gun": "2 × 12.7 mm",
+    "cm": true,
+    "jet": "tp"
+   }
   },
   {
    "id": "kaan",
@@ -2565,20 +2866,58 @@
    "summary_en": "Indonesia signed a contract for 48 KAAN at IDEF in Istanbul on 26 July 2025, after a June 2025 agreement at Indo Defence. The Ministry of Defence says the initial contract is still being activated via foreign-loan financing; deliveries are reported from around 2032.",
    "summary_id": "Indonesia meneken kontrak 48 KAAN di IDEF Istanbul pada 26 Juli 2025, setelah kesepakatan di Indo Defence Juni 2025. Kemhan menyatakan kontrak awal masih dalam proses aktivasi melalui pinjaman luar negeri; pengiriman dikabarkan mulai sekitar 2032.",
    "specs": {
-    "speed": "Mach 1.8 (design)",
+    "speed": {
+     "en": "Mach 1.8 (design)",
+     "id": "Mach 1,8 (desain)"
+    },
     "crew": "1",
-    "engine": "2 × GE F110 (initial)"
+    "engine": "2 × GE F110 (initial)",
+    "range": {
+     "en": "Not yet published",
+     "id": "Belum dipublikasikan"
+    },
+    "ceiling": "16,764 m (55,000 ft)",
+    "radar": {
+     "en": "Aselsan MURAD-600A AESA",
+     "id": "AESA Aselsan MURAD-600A"
+    },
+    "armament": {
+     "en": "Internal bays: Gökdoğan (BVR), Bozdoğan (IR WVR)",
+     "id": "Ruang senjata internal: Gökdoğan (BVR), Bozdoğan (IR jarak dekat)"
+    },
+    "stealth": {
+     "en": "5th-gen low-observable (internal weapon bays)",
+     "id": "Generasi ke-5, low-observable (ruang senjata internal)"
+    },
+    "defence": {
+     "en": "RWR, IR missile warning, chaff, flares & RF decoys",
+     "id": "RWR, peringatan rudal IR, chaff, flare & umpan RF"
+    }
    },
    "key": [
     "speed",
-    "crew"
+    "ceiling",
+    "radar"
    ],
    "ref": "https://makassar.antaranews.com/berita/627297/kemhan-beli-pesawat-tempur-kaan-dari-turki-dengan-skema-pinjaman-luar-negeri",
    "context": true,
    "image": "./assets/equipment/kaan.jpg",
    "imageCredit": "Dimir / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:IMG-TAI-TFX.jpg",
-   "imageAlt": "TAI KAAN"
+   "imageAlt": "TAI KAAN",
+   "flight": {
+    "mach": 1.8,
+    "ceilingM": 16764,
+    "radar": "aesa",
+    "radarName": "MURAD-600A AESA",
+    "obs": "lo",
+    "arm": "bvr",
+    "bvr": "Gökdoğan",
+    "wvr": "Bozdoğan",
+    "gun": null,
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "m-346f",
@@ -2600,19 +2939,59 @@
    "summary_en": "Ordered in 2026, firming a February letter of intent, to train fighter pilots and fly light-combat missions.",
    "summary_id": "Dipesan pada 2026 setelah surat minat Februari, untuk melatih pilot tempur sekaligus misi tempur ringan.",
    "specs": {
-    "speed": "~1,090 km/h (max)",
-    "crew": "2"
+    "speed": {
+     "en": "~1,090 km/h (max, Mach 0.95)",
+     "id": "~1.090 km/jam (maks., Mach 0,95)"
+    },
+    "crew": "2",
+    "range": {
+     "en": "1,925 km range · 2,550 km ferry",
+     "id": "Jangkauan 1.925 km · feri 2.550 km"
+    },
+    "ceiling": "13,716 m (45,000 ft)",
+    "radar": {
+     "en": "AESA fire-control radar (Block 20)",
+     "id": "Radar kendali tembak AESA (Block 20)"
+    },
+    "armament": {
+     "en": "IR missiles (AIM-9 / IRIS-T cleared), gun pod, guided bombs",
+     "id": "Rudal IR (AIM-9 / IRIS-T), pod kanon, bom berpemandu"
+    },
+    "stealth": {
+     "en": "Light combat / lead-in fighter trainer",
+     "id": "Tempur ringan / latih tempur lanjut"
+    },
+    "defence": {
+     "en": "DASS: RWR, missile approach warning, chaff & flares",
+     "id": "DASS: RWR, peringatan rudal, chaff & flare"
+    }
    },
    "key": [
     "speed",
-    "crew"
+    "range",
+    "ceiling"
    ],
    "ref": "https://www.flightglobal.com/archive/2026/07/indonesia-confirms-12-unit-order-for-m-346f-light-fighter/",
    "context": true,
    "image": "./assets/equipment/m-346f.jpg",
    "imageCredit": "Gian Marco Anzellotti from Roma, Italia / Wikimedia Commons (CC BY 2.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Alenia_Aermacchi_T-346A_Master_MM55155_61-04_formazione_legend_(22064642876).jpg",
-   "imageAlt": "Leonardo M-346F Block 20"
+   "imageAlt": "Leonardo M-346F Block 20",
+   "flight": {
+    "maxKmh": 1090,
+    "mach": 0.95,
+    "rangeKm": 1925,
+    "ferryKm": 2550,
+    "ceilingM": 13716,
+    "radar": "aesaL",
+    "radarName": "AESA (Block 20)",
+    "obs": "lca",
+    "arm": "wvr",
+    "wvr": "AIM-9 / IRIS-T",
+    "gun": "gun pod",
+    "cm": true,
+    "jet": "tf"
+   }
   },
   {
    "id": "j-10ce",
@@ -2634,20 +3013,60 @@
    "summary_en": "Indonesia's J-10 purchase remains officially unconfirmed as of December 2026. The Ministry of Defence denied in May 2026 that a 42-jet, US$9 billion deal was final; reported numbers range from 12 to 42, and Indonesian media say the first jets could arrive around April 2027, which the Air Force chief declined to confirm.",
    "summary_id": "Pembelian J-10 oleh Indonesia belum dikonfirmasi resmi per Desember 2026. Kemhan pada Mei 2026 membantah kesepakatan 42 unit senilai US$9 miliar sudah final; angka yang beredar 12 hingga 42 unit, dan media menyebut unit pertama bisa tiba sekitar April 2027, yang tidak dikonfirmasi KSAU.",
    "specs": {
-    "speed": "Mach 1.8 (max)",
+    "speed": {
+     "en": "Mach 1.8 (max)",
+     "id": "Mach 1,8 (maks.)"
+    },
     "crew": "1",
-    "engine": "1 × WS-10B"
+    "engine": "1 × WS-10B",
+    "range": {
+     "en": "1,240 km combat range · 2,950 km ferry",
+     "id": "Jangkauan tempur 1.240 km · feri 2.950 km"
+    },
+    "ceiling": "18,000 m (59,000 ft)",
+    "radar": {
+     "en": "KLJ-7A AESA fire-control radar",
+     "id": "Radar kendali tembak AESA KLJ-7A"
+    },
+    "armament": {
+     "en": "23 mm GSh-23 cannon; PL-15E (BVR), PL-10E (IR)",
+     "id": "Kanon 23 mm GSh-23; PL-15E (BVR), PL-10E (IR)"
+    },
+    "stealth": {
+     "en": "4.5-gen (conventional airframe, modern EW)",
+     "id": "Generasi 4.5 (badan konvensional, peperangan elektronik modern)"
+    },
+    "defence": {
+     "en": "Flares & chaff dispensers, RWR / missile warning",
+     "id": "Pelontar flare & chaff, RWR / peringatan rudal"
+    }
    },
    "key": [
     "speed",
-    "crew"
+    "range",
+    "ceiling"
    ],
    "ref": "https://www.armyrecognition.com/news/aerospace-news/2026/indonesia-could-receive-its-first-chinese-j-10-fighters-by-april-2027",
    "context": true,
    "image": "./assets/equipment/j-10ce.jpg",
    "imageCredit": "Indonesian Air Force Information Service / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KASAU_Marshal_Tony_Harjono_J-10CE_Zhuhai_Airshow_2024_(1).jpg",
-   "imageAlt": "Chengdu J-10CE"
+   "imageAlt": "Chengdu J-10CE",
+   "flight": {
+    "mach": 1.8,
+    "combatKm": 1240,
+    "ferryKm": 2950,
+    "ceilingM": 18000,
+    "radar": "aesa",
+    "radarName": "KLJ-7A AESA",
+    "obs": "g45",
+    "arm": "bvr",
+    "bvr": "PL-15E",
+    "wvr": "PL-10E",
+    "gun": "23 mm",
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "kf-21",
@@ -2669,19 +3088,60 @@
    "summary_en": "Indonesia confirmed on 29 June 2026 that it will no longer co-produce the KF-21 and will switch to direct procurement; the fifth prototype is to be transferred in lieu of its contribution. No production order has been announced.",
    "summary_id": "Indonesia mengonfirmasi pada 29 Juni 2026 tidak lagi memproduksi bersama KF-21 dan beralih ke pengadaan langsung; prototipe kelima akan dialihkan sebagai nilai kontribusi. Belum ada pesanan produksi yang diumumkan.",
    "specs": {
-    "speed": "Mach 1.8 (max)",
-    "crew": "1–2"
+    "speed": {
+     "en": "Mach 1.81 · ~2,200 km/h (max)",
+     "id": "Mach 1,81 · ~2.200 km/jam (maks.)"
+    },
+    "crew": "1–2",
+    "range": {
+     "en": "~1,000 km combat range (est.) · 2,900 km ferry",
+     "id": "Jangkauan tempur ~1.000 km (perkiraan) · feri 2.900 km"
+    },
+    "ceiling": "16,764 m (55,000 ft)",
+    "radar": {
+     "en": "Hanwha APY-016K AESA",
+     "id": "AESA Hanwha APY-016K"
+    },
+    "armament": {
+     "en": "20 mm M61A2 cannon; Meteor (BVR), IRIS-T (IR)",
+     "id": "Kanon 20 mm M61A2; Meteor (BVR), IRIS-T (IR)"
+    },
+    "stealth": {
+     "en": "4.5-gen, reduced-RCS airframe",
+     "id": "Generasi 4.5, badan pesawat RCS rendah"
+    },
+    "defence": {
+     "en": "Flares & chaff dispensers, RWR / missile warning",
+     "id": "Pelontar flare & chaff, RWR / peringatan rudal"
+    }
    },
    "key": [
     "speed",
-    "crew"
+    "range",
+    "ceiling"
    ],
    "ref": "https://theaviationist.com/2026/06/30/indonesia-wont-produce-the-kf-21-locally/",
    "context": true,
    "image": "./assets/equipment/kf-21.jpg",
    "imageCredit": "대한민국 국방부 - Ministry of National Defense of the Republic of Korea / Wikimedia Commons (KOGL Type 1)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KF-21_Boramae_First_Production.jpg",
-   "imageAlt": "KAI KF-21 Boramae"
+   "imageAlt": "KAI KF-21 Boramae",
+   "flight": {
+    "maxKmh": 2200,
+    "mach": 1.81,
+    "combatKm": 1000,
+    "ferryKm": 2900,
+    "ceilingM": 16764,
+    "radar": "aesa",
+    "radarName": "APY-016K AESA",
+    "obs": "rcs",
+    "arm": "bvr",
+    "bvr": "Meteor",
+    "wvr": "IRIS-T",
+    "gun": "20 mm",
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "f-15ex",
@@ -2703,19 +3163,60 @@
    "summary_en": "Boeing and Indonesia signed an MoU in August 2023 for up to 24 F-15EX (F-15IDN). No firm contract has been reported, with Rafale, KAAN and J-10 taking priority.",
    "summary_id": "Boeing dan Indonesia meneken MoU pada Agustus 2023 untuk hingga 24 F-15EX (F-15IDN). Belum ada kontrak pasti yang dilaporkan, karena Rafale, KAAN, dan J-10 lebih diprioritaskan.",
    "specs": {
-    "speed": "Mach 2.5 (max)",
-    "crew": "1–2"
+    "speed": {
+     "en": "Mach 2.5 · 2,655 km/h (max, high altitude)",
+     "id": "Mach 2,5 · 2.655 km/jam (maks., ketinggian tinggi)"
+    },
+    "crew": "1–2",
+    "range": {
+     "en": "1,272 km combat range · 3,900 km ferry",
+     "id": "Jangkauan tempur 1.272 km · feri 3.900 km"
+    },
+    "ceiling": "18,000 m (60,000 ft)",
+    "radar": {
+     "en": "Raytheon AN/APG-82(V)1 AESA; EPAWSS EW",
+     "id": "AESA Raytheon AN/APG-82(V)1; EW EPAWSS"
+    },
+    "armament": {
+     "en": "20 mm M61A1 cannon; AIM-120 AMRAAM (BVR), AIM-9X (IR)",
+     "id": "Kanon 20 mm M61A1; AIM-120 AMRAAM (BVR), AIM-9X (IR)"
+    },
+    "stealth": {
+     "en": "4.5-gen (conventional airframe, modern EW)",
+     "id": "Generasi 4.5 (badan konvensional, peperangan elektronik modern)"
+    },
+    "defence": {
+     "en": "EPAWSS, AN/ALE-47 flares & chaff",
+     "id": "EPAWSS, flare & chaff AN/ALE-47"
+    }
    },
    "key": [
     "speed",
-    "crew"
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "context": true,
    "image": "./assets/equipment/f-15ex.jpg",
    "imageCredit": "Ethan Wagner / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:F-15EX_Eagle_II.jpg",
-   "imageAlt": "Boeing F-15EX (F-15IDN)"
+   "imageAlt": "Boeing F-15EX (F-15IDN)",
+   "flight": {
+    "maxKmh": 2655,
+    "mach": 2.5,
+    "combatKm": 1272,
+    "ferryKm": 3900,
+    "ceilingM": 18000,
+    "radar": "aesa",
+    "radarName": "AN/APG-82(V)1 AESA",
+    "obs": "g45",
+    "arm": "bvr",
+    "bvr": "AIM-120 AMRAAM",
+    "wvr": "AIM-9X",
+    "gun": "20 mm",
+    "cm": true,
+    "jet": "ab"
+   }
   },
   {
    "id": "a400m",
@@ -2737,19 +3238,57 @@
    "summary_id": "Dua A400M multiperan angkut/tanker yang dipesan pada 2021. Pada 30 November 2026 TNI AU meresmikan Skadron Udara 30 di Halim khusus untuk pesawat ini; A400M juga telah mengangkut bantuan ke Wamena.",
    "specs": {
     "payload": "up to ~37 t",
-    "speed": "~780 km/h (cruise)",
-    "crew": "3–4"
+    "speed": {
+     "en": "Mach 0.72 (max) · 781 km/h cruise",
+     "id": "Mach 0,72 (maks.) · jelajah 781 km/jam"
+    },
+    "crew": "3–4",
+    "range": {
+     "en": "3,300 km at max payload · 8,700 km ferry",
+     "id": "3.300 km dengan muatan maks. · feri 8.700 km"
+    },
+    "ceiling": "12,200 m (40,000 ft)",
+    "radar": {
+     "en": "Multi-mode weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi multimode (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "Defensive aids: missile warning, flares & chaff",
+     "id": "Perlindungan: peringatan rudal, flare & chaff"
+    }
    },
    "key": [
     "payload",
     "speed",
-    "crew"
+    "range"
    ],
    "ref": "https://www.airspace-review.com/2026/12/01/kasau-resmikan-skadron-udara-30-berkekuatan-a400m-vajra-aparajita-sarvadisi/",
    "image": "./assets/equipment/a400m.jpg",
    "imageCredit": "Dispenau / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:A400M_A-4001_TNI-AU_arrived_at_Halim_AFB_(1).jpg",
-   "imageAlt": "Airbus A400M Atlas"
+   "imageAlt": "Airbus A400M Atlas",
+   "flight": {
+    "mach": 0.72,
+    "cruiseKmh": 781,
+    "rangeKm": 3300,
+    "ferryKm": 8700,
+    "ceilingM": 12200,
+    "payloadKg": 37000,
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": true,
+    "jet": "tp"
+   }
   },
   {
    "id": "c-130j",
@@ -2771,19 +3310,56 @@
    "summary_id": "Hercules terbaru di armada, bertugas di Skadron Udara 31 Halim; versi -30 yang lebih panjang mengangkut lebih banyak pasukan dan kargo dibanding C-130H lama.",
    "specs": {
     "payload": "~19 t",
-    "speed": "~640 km/h (cruise)",
-    "crew": "3"
+    "speed": {
+     "en": "670 km/h (max) · 644 km/h cruise",
+     "id": "670 km/jam (maks.) · jelajah 644 km/jam"
+    },
+    "crew": "3",
+    "range": {
+     "en": "3,300 km with 15.4 t payload",
+     "id": "3.300 km dengan muatan 15,4 t"
+    },
+    "ceiling": "8,500 m (28,000 ft) with 19 t payload",
+    "radar": {
+     "en": "AN/APN-241 weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi AN/APN-241 (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "Defensive aids fit: missile warning, flare & chaff dispensers",
+     "id": "Perlengkapan pertahanan: peringatan rudal, pelontar flare & chaff"
+    }
    },
    "key": [
     "payload",
     "speed",
-    "crew"
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/c-130j.jpg",
    "imageCredit": "Dispen AU / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_(A-1339)_Lockheed_C-130J-30_Super_Hercules,_31st_Air_Squadron.jpg",
-   "imageAlt": "C-130J-30 Super Hercules"
+   "imageAlt": "C-130J-30 Super Hercules",
+   "flight": {
+    "maxKmh": 670,
+    "cruiseKmh": 644,
+    "rangeKm": 3300,
+    "ceilingM": 8500,
+    "payloadKg": 19000,
+    "radar": "wx",
+    "radarName": "AN/APN-241",
+    "obs": "transport",
+    "arm": "none",
+    "cm": true,
+    "jet": "tp"
+   }
   },
   {
    "id": "c-130h",
@@ -2805,19 +3381,56 @@
    "summary_id": "Tulang punggung angkutan udara yang sudah lama melayani seluruh Nusantara. Hercules dari Skadron Udara 31, 32, dan 33 menjalankan evakuasi Wamena pada Desember 2026 dan memindahkan ribuan orang ke Jayapura.",
    "specs": {
     "payload": "~19 t",
-    "speed": "~540 km/h (cruise)",
-    "crew": "4–5"
+    "speed": {
+     "en": "590 km/h (max) · 541 km/h cruise",
+     "id": "590 km/jam (maks.) · jelajah 541 km/jam"
+    },
+    "crew": "4–5",
+    "range": {
+     "en": "3,800 km range",
+     "id": "Jangkauan 3.800 km"
+    },
+    "ceiling": "10,060 m (33,000 ft, empty)",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
     "payload",
     "speed",
-    "crew"
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/c-130h.jpg",
    "imageCredit": "Bidgee / Wikimedia Commons (CC BY-SA 3.0 au)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_(A-1337)_Lockheed_C-130H_Hercules_at_Wagga_Wagga_Airport_(3).jpg",
-   "imageAlt": "C-130H Hercules"
+   "imageAlt": "C-130H Hercules",
+   "flight": {
+    "maxKmh": 590,
+    "cruiseKmh": 541,
+    "rangeKm": 3800,
+    "ceilingM": 10060,
+    "payloadKg": 19000,
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "cn235-c295",
@@ -2839,19 +3452,55 @@
    "summary_id": "Pesawat angkut dua mesin turboprop yang diproduksi bersama PT Dirgantara Indonesia di Bandung, cocok untuk landasan pendek di pulau-pulau; versi patroli maritim mengawasi jalur laut.",
    "specs": {
     "payload": "C-295: ~9 t · CN-235: ~6 t",
-    "speed": "~480 km/h (C-295 cruise)",
-    "crew": "2–3"
+    "speed": {
+     "en": "~482 km/h (C-295 cruise)",
+     "id": "~482 km/jam (jelajah C-295)"
+    },
+    "crew": "2–3",
+    "range": {
+     "en": "C-295: 5,750 km ferry · CN-235: ~4,355 km",
+     "id": "C-295: feri 5.750 km · CN-235: ~4.355 km"
+    },
+    "ceiling": "7,620 m (25,000 ft, C-295)",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
     "payload",
     "speed",
-    "crew"
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/cn235-c295.jpg",
    "imageCredit": "PK-REN / Wikimedia Commons (CC BY-SA 2.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_CASA_C-295;_@HLP_2018_(40608332544).jpg",
-   "imageAlt": "CN-235 / C-295"
+   "imageAlt": "CN-235 / C-295",
+   "flight": {
+    "cruiseKmh": 482,
+    "rangeKm": 5750,
+    "ceilingM": 7620,
+    "payloadKg": 9250,
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "b737-mpa",
@@ -2873,17 +3522,54 @@
    "summary_en": "Long-serving 737 maritime surveillance jets of Squadron 5 in Makassar, alongside CN-235 and CN295 special-mission aircraft.",
    "summary_id": "Jet pengintai maritim 737 Skadron Udara 5 di Makassar yang sudah lama mengabdi, didampingi pesawat misi khusus CN-235 dan CN295.",
    "specs": {
-    "speed": "~780 km/h (cruise)",
-    "crew": "~15"
+    "speed": {
+     "en": "~780 km/h (cruise)",
+     "id": "~780 km/jam (jelajah)"
+    },
+    "crew": "~15",
+    "range": {
+     "en": "~4,800 km (737-200 Advanced, max)",
+     "id": "~4.800 km (737-200 Advanced, maks.)"
+    },
+    "ceiling": "~10,670 m (35,000 ft)",
+    "radar": {
+     "en": "Motorola SLAMMR side-looking maritime search radar",
+     "id": "Radar intai maritim samping Motorola SLAMMR"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Maritime patrol (non-stealth)",
+     "id": "Patroli maritim (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
-    "speed"
+    "speed",
+    "range",
+    "radar"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/b737-mpa.jpg",
    "imageCredit": "Dwifa Bagaskoro S A / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_-_AI-7303.jpg",
-   "imageAlt": "Boeing 737-200 Surveiller"
+   "imageAlt": "Boeing 737-200 Surveiller",
+   "flight": {
+    "cruiseKmh": 780,
+    "rangeKm": 4800,
+    "ceilingM": 10670,
+    "radar": "maritime",
+    "radarName": "SLAMMR",
+    "obs": "mpa",
+    "arm": "none",
+    "cm": false,
+    "jet": "tf"
+   }
   },
   {
    "id": "nc212",
@@ -2906,17 +3592,57 @@
    "summary_id": "Pesawat angkut ringan buatan PTDI untuk landasan pendek, foto udara, dan modifikasi cuaca.",
    "specs": {
     "payload": "~2.8 t",
-    "range": "~1,800 km"
+    "range": {
+     "en": "835 km with full payload · 2,680 km ferry (C-212 type)",
+     "id": "835 km dengan muatan penuh · feri 2.680 km (tipe C-212)"
+    },
+    "speed": {
+     "en": "370 km/h (max) · 354 km/h cruise",
+     "id": "370 km/jam (maks.) · jelajah 354 km/jam"
+    },
+    "ceiling": "7,925 m (26,000 ft)",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
-    "payload"
+    "payload",
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "context": true,
    "image": "./assets/equipment/nc212.jpg",
    "imageCredit": "John Andrei Policarpio / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:PAF_NC212i_2119.jpg",
-   "imageAlt": "NC212 / NC212i"
+   "imageAlt": "NC212 / NC212i",
+   "flight": {
+    "maxKmh": 370,
+    "cruiseKmh": 354,
+    "rangeKm": 835,
+    "ferryKm": 2680,
+    "ceilingM": 7925,
+    "payloadKg": 2800,
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "falcon-8x",
@@ -2938,18 +3664,56 @@
    "summary_en": "Long-range business jets for VIP and liaison flights, part of a VIP fleet that also includes 737s and an A340.",
    "summary_id": "Jet bisnis jarak jauh untuk penerbangan VIP dan penghubung, bagian dari armada VIP yang juga mencakup 737 dan A340.",
    "specs": {
-    "range": "~11,900 km",
-    "speed": "Mach 0.8 (cruise)"
+    "range": {
+     "en": "~11,945 km range",
+     "id": "Jangkauan ~11.945 km"
+    },
+    "speed": {
+     "en": "Mach 0.8 cruise (850 km/h) · Mach 0.9 max",
+     "id": "Jelajah Mach 0,8 (850 km/jam) · maks. Mach 0,9"
+    },
+    "ceiling": "15,545 m (51,000 ft)",
+    "radar": {
+     "en": "Weather radar (no fire control)",
+     "id": "Radar cuaca (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
-    "range"
+    "range",
+    "speed",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "context": true,
    "image": "./assets/equipment/falcon-8x.jpg",
    "imageCredit": "Matti Blume / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Dassault_Falcon_8X,_Paris_Air_Show_2019,_Le_Bourget_(SIAE8623).jpg",
-   "imageAlt": "Dassault Falcon 8X"
+   "imageAlt": "Dassault Falcon 8X",
+   "flight": {
+    "maxKmh": 956,
+    "mach": 0.9,
+    "cruiseKmh": 850,
+    "rangeKm": 11945,
+    "ceilingM": 15545,
+    "radar": "wx",
+    "radarName": "Weather",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tf"
+   }
   },
   {
    "id": "h225m",
@@ -3070,20 +3834,56 @@
    "summary_en": "The basic trainer of the Air Force flying school at Yogyakarta, also flown by the Jupiter Aerobatic Team. The PC-21 order is expected to replace it.",
    "summary_id": "Pesawat latih dasar sekolah penerbang TNI AU di Yogyakarta, juga diterbangkan Tim Aerobatik Jupiter. Pesanan PC-21 diperkirakan akan menggantikannya.",
    "specs": {
-    "speed": "~640 km/h (max)",
+    "speed": {
+     "en": "644 km/h (max)",
+     "id": "644 km/jam (maks.)"
+    },
     "crew": "2",
-    "engine": "Pratt & Whitney PT6A-62 turboprop"
+    "engine": "Pratt & Whitney PT6A-62 turboprop",
+    "range": {
+     "en": "1,333 km range",
+     "id": "Jangkauan 1.333 km"
+    },
+    "ceiling": "11,580 m (38,000 ft)",
+    "radar": {
+     "en": "No fire-control radar (training avionics)",
+     "id": "Tanpa radar kendali tembak (avionik latih)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Trainer (non-stealth)",
+     "id": "Pesawat latih (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
     "speed",
-    "crew",
-    "engine"
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_aircraft_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/kt-1b.jpg",
    "imageCredit": "Xu Zheng / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesia_-_Air_Force_KAI_KT-1B_Woong-Bee.jpg",
-   "imageAlt": "KT-1B Woongbi"
+   "imageAlt": "KT-1B Woongbi",
+   "flight": {
+    "maxKmh": 644,
+    "rangeKm": 1333,
+    "ferryKm": 2070,
+    "ceilingM": 11580,
+    "radar": "none",
+    "radarName": "—",
+    "obs": "trainer",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "g120tp",
@@ -3105,18 +3905,56 @@
    "summary_en": "Turboprop primary trainers for Air Force Academy cadets, replacing the AS-202 Bravo.",
    "summary_id": "Pesawat latih dasar turboprop untuk taruna AAU, pengganti AS-202 Bravo.",
    "specs": {
-    "speed": "~320 km/h (max)",
-    "crew": "2"
+    "speed": {
+     "en": "454 km/h (max) · 435 km/h cruise",
+     "id": "454 km/jam (maks.) · jelajah 435 km/jam"
+    },
+    "crew": "2",
+    "range": {
+     "en": "1,070 km range · 1,361 km ferry",
+     "id": "Jangkauan 1.070 km · feri 1.361 km"
+    },
+    "ceiling": "7,600 m (25,000 ft)",
+    "radar": {
+     "en": "No radar (glass-cockpit trainer)",
+     "id": "Tanpa radar (pesawat latih kokpit digital)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Trainer (non-stealth)",
+     "id": "Pesawat latih (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
     "speed",
-    "crew"
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/g120tp.jpg",
    "imageCredit": "PK-REN / Wikimedia Commons (CC BY-SA 2.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_Grob_G-120TP;_Halim_Perdanakusuma_(33142260533).jpg",
-   "imageAlt": "Grob G 120TP"
+   "imageAlt": "Grob G 120TP",
+   "flight": {
+    "maxKmh": 454,
+    "cruiseKmh": 435,
+    "rangeKm": 1070,
+    "ferryKm": 1361,
+    "ceilingM": 7600,
+    "radar": "none",
+    "radarName": "—",
+    "obs": "trainer",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "ec120",
@@ -3169,21 +4007,57 @@
    "summary_en": "Ordered in 2026, making Indonesia the launch customer for the upgraded PC-21 with a large-area cockpit display that mirrors modern fighters. Likely to be based near Yogyakarta and to replace the KT-1B.",
    "summary_id": "Dipesan pada 2026, menjadikan Indonesia pelanggan peluncur PC-21 versi terbaru dengan layar kokpit area lebar yang menyerupai pesawat tempur modern. Kemungkinan berpangkalan di dekat Yogyakarta dan menggantikan KT-1B.",
    "specs": {
-    "speed": "~685 km/h (max)",
+    "speed": {
+     "en": "685 km/h (max, sea level) · 620 km/h cruise",
+     "id": "685 km/jam (maks., permukaan laut) · jelajah 620 km/jam"
+    },
     "crew": "2",
-    "engine": "Pratt & Whitney PT6A-68B (1,600 shp)"
+    "engine": "Pratt & Whitney PT6A-68B (1,600 shp)",
+    "range": {
+     "en": "1,333 km range",
+     "id": "Jangkauan 1.333 km"
+    },
+    "ceiling": "11,580 m (38,000 ft)",
+    "radar": {
+     "en": "No radar (simulated radar/weapons training modes)",
+     "id": "Tanpa radar (mode latih radar/senjata tersimulasi)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Trainer (non-stealth)",
+     "id": "Pesawat latih (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
     "speed",
-    "crew",
-    "engine"
+    "range",
+    "ceiling"
    ],
    "ref": "https://www.ainonline.com/aviation-news/defense/2026-12-05/indonesia-orders-next-gen-pc-21",
    "context": true,
    "image": "./assets/equipment/pc-21.jpg",
    "imageCredit": "Matti Blume / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-21,_Paris_Air_Show_2019,_Le_Bourget_(SIAE1133).jpg",
-   "imageAlt": "Pilatus PC-21 (context photo)"
+   "imageAlt": "Pilatus PC-21 (context photo)",
+   "flight": {
+    "maxKmh": 685,
+    "cruiseKmh": 620,
+    "rangeKm": 1333,
+    "ceilingM": 11580,
+    "radar": "none",
+    "radarName": "—",
+    "obs": "trainer",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
   },
   {
    "id": "pc-24",
@@ -3205,18 +4079,55 @@
    "summary_en": "Ordered in 2026 alongside the PC-21 to train transport and multi-engine pilots and fly liaison missions.",
    "summary_id": "Dipesan pada 2026 bersama PC-21 untuk melatih pilot angkut/multi-mesin dan misi penghubung.",
    "specs": {
-    "speed": "~815 km/h (cruise)",
-    "range": "~3,700 km"
+    "speed": {
+     "en": "~810 km/h (max cruise)",
+     "id": "~810 km/jam (jelajah maks.)"
+    },
+    "range": {
+     "en": "3,700 km (6 passengers) · 3,932 km ferry",
+     "id": "3.700 km (6 penumpang) · feri 3.932 km"
+    },
+    "ceiling": "13,716 m (45,000 ft)",
+    "radar": {
+     "en": "Weather radar (no fire control)",
+     "id": "Radar cuaca (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
    },
    "key": [
-    "speed"
+    "speed",
+    "range",
+    "ceiling"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "context": true,
    "image": "./assets/equipment/pc-24.jpg",
    "imageCredit": "Hugo LUC / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:EC-NRA_Pilatus_PC-24_during_landing_at_LFBT_airport.jpg",
-   "imageAlt": "Pilatus PC-24"
+   "imageAlt": "Pilatus PC-24",
+   "flight": {
+    "cruiseKmh": 810,
+    "rangeKm": 3700,
+    "ferryKm": 3932,
+    "ceilingM": 13716,
+    "radar": "wx",
+    "radarName": "Weather",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tf"
+   }
   },
   {
    "id": "ch-4b",
@@ -3317,5 +4228,7 @@
    "imageSource": "https://commons.wikimedia.org/wiki/File:PUNA_Wulung_sedang_lepas_landas..jpg",
    "imageAlt": "Wulung & Aerostar"
   }
- ]
+ ],
+ "flight_note_en": "Aircraft performance figures are publicly documented manufacturer / reference values (max vs cruise marked); they vary with load, altitude and variant.",
+ "flight_note_id": "Angka performa pesawat berasal dari data publik produsen / referensi (maksimum dan jelajah ditandai); nilainya bervariasi menurut muatan, ketinggian, dan varian."
 }

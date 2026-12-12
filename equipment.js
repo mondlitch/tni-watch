@@ -20,7 +20,7 @@
       none: "No platforms match these filters.", noneHint: "Try another branch, category, status or search term.",
       displacement: "Displacement", weight: "Weight", length: "Length", speed: "Speed", range: "Range",
       crew: "Crew", armament: "Primary armament", payload: "Payload", aircraft: "Aircraft / aviation",
-      propulsion: "Propulsion", engine: "Engine", category: "Category", status: "Status",
+      propulsion: "Propulsion", engine: "Engine", ceiling: "Service ceiling", radar: "Radar / sensors", stealth: "Observability", defence: "Self-protection", category: "Category", status: "Status",
       count: "{n} shown"
     },
     id: {
@@ -41,13 +41,13 @@
       none: "Tidak ada alutsista yang cocok dengan filter ini.", noneHint: "Coba matra, kategori, status, atau kata kunci lain.",
       displacement: "Bobot benaman", weight: "Bobot", length: "Panjang", speed: "Kecepatan", range: "Jangkauan",
       crew: "Awak", armament: "Persenjataan utama", payload: "Muatan", aircraft: "Pesawat / penerbangan",
-      propulsion: "Propulsi", engine: "Mesin", category: "Kategori", status: "Status",
+      propulsion: "Propulsi", engine: "Mesin", ceiling: "Batas ketinggian", radar: "Radar / sensor", stealth: "Tingkat siluman", defence: "Perlindungan diri", category: "Kategori", status: "Status",
       count: "{n} ditampilkan"
     }
   };
   var ALLCATS = ["submarines", "frigates", "patrol", "amphibious", "support", "tanks", "armour", "artillery", "airdef", "fighters", "transports", "helicopters", "trainers", "uavs"];
   var CATS = {};
-  var SPEC_ORDER = ["displacement", "weight", "length", "speed", "range", "payload", "crew", "propulsion", "engine", "aircraft", "armament"];
+  var SPEC_ORDER = ["displacement", "weight", "length", "speed", "range", "ceiling", "payload", "crew", "propulsion", "engine", "radar", "stealth", "aircraft", "armament", "defence"];
   // light-touch translation of unit words inside spec values
   var VAL_ID = [[/\(surfaced\)/g, "(di permukaan)"], [/\(submerged\)/g, "(menyelam)"], [/\(full load, class est\.\)/g, "(muatan penuh, perkiraan kelas)"], [/\(full load\)/g, "(muatan penuh)"],
     [/\(class\)/g, "(kelas)"], [/\(design\)/g, "(desain)"], [/\(road\)/g, "(jalan raya)"], [/\(cruise\)/g, "(jelajah)"], [/\(max\)/g, "(maks.)"], [/\(variant\)/g, "(tergantung varian)"],
@@ -72,6 +72,7 @@
   }
   function tr(it, k) { return it[k + "_" + lang()] || it[k + "_en"] || ""; }
   function val(v) {
+    if (v && typeof v === "object") return v[lang()] || v.en || "";
     if (lang() !== "id") return v;
     var s = String(v);
     VAL_ID.forEach(function (p) { s = s.replace(p[0], p[1]); });
@@ -179,7 +180,7 @@
 
   function specGrid(it) {
     return '<dl class="spec-grid">' + SPEC_ORDER.filter(function (k) { return it.specs && it.specs[k]; }).map(function (k) {
-      return '<div' + (k === "armament" || k === "aircraft" ? ' class="wide"' : "") + '><dt>' + esc(specLabel(k)) + '</dt><dd>' + esc(val(it.specs[k])) + '</dd></div>';
+      return '<div' +  (/^(armament|aircraft|radar|defence|stealth)$/.test(k) ? ' class="wide"' : "") + '><dt>' + esc(specLabel(k)) + '</dt><dd>' + esc(val(it.specs[k])) + '</dd></div>';
     }).join("") + '</dl>';
   }
 
@@ -338,16 +339,38 @@
 
   /* ================= Top-down dogfight view (fixed-wing planes only) ================= */
   var DFT = {
-    en: { dfEyebrow: "Top-down view · Dogfight", dfTitle: "Head-to-head", dfEngage: "Engage / Fire", dfPause: "Pause", dfPlay: "Play", dfSwap: "Swap",
-      dfHint: "Tap a plane or its (1) / (2) callout to show its radar envelope and the specs it leads on.", dfNote: "Illustrative simulation. Silhouettes are not to scale, and this does not predict a real engagement.",
-      dfLeads: "Leads on", dfNoLead: "No listed spec lead over the other plane", dfEngines: "Engines", dfTrack: "Radar tracking", dfLock: "Target lock", dfFox: "Missile away", dfFlares: "Flares & chaff",
-      dfDecoy: "Missile decoyed", dfStandby: "Merge · both radars scanning", dfPairs: "Pick a pair", dfAria: "Animated top-down dogfight: {a} (1) at the top facing down, {b} (2) at the bottom facing up.",
-      ab: "afterburning turbofan", tf: "turbofan", tp: "turboprop", dfSpeedNote: "listed figures; cruise vs max may differ" },
-    id: { dfEyebrow: "Tampak atas · Dogfight", dfTitle: "Duel berhadapan", dfEngage: "Serang / Tembak", dfPause: "Jeda", dfPlay: "Putar", dfSwap: "Tukar",
-      dfHint: "Ketuk pesawat atau keterangan (1) / (2) untuk melihat jangkauan radar dan spesifikasi yang lebih unggul.", dfNote: "Simulasi ilustratif. Siluet tidak berskala, dan ini bukan prediksi pertempuran sungguhan.",
-      dfLeads: "Unggul di", dfNoLead: "Tidak ada spesifikasi tercatat yang lebih unggul", dfEngines: "Mesin", dfTrack: "Radar melacak", dfLock: "Target terkunci", dfFox: "Rudal meluncur", dfFlares: "Flare & chaff",
-      dfDecoy: "Rudal terkecoh", dfStandby: "Berpapasan · kedua radar memindai", dfPairs: "Pilih pasangan", dfAria: "Animasi dogfight tampak atas: {a} (1) di atas menghadap ke bawah, {b} (2) di bawah menghadap ke atas.",
-      ab: "turbofan afterburner", tf: "turbofan", tp: "turboprop", dfSpeedNote: "angka tercatat; jelajah dan maksimum bisa berbeda" }
+    en: { dfEyebrow: "Top-down view · Spec-driven dogfight", dfTitle: "Head-to-head", dfEngage: "Engage / Fire", dfPause: "Pause", dfPlay: "Play", dfSwap: "Swap", dfRaceNext: "Next spec",
+      dfHint: "Speed, agility, radar cone, lock time, weapons and countermeasures all come from each plane's listed specs. Tap a plane to highlight its radar envelope.",
+      dfNote: "Spec-based visual illustration of listed figures — not a real-world combat prediction.",
+      dfEdge: "Edge", dfNoLead: "No listed spec edge", dfPairs: "Pick a pair",
+      dfAria: "Animated top-down dogfight driven by listed specs: {a} (1) at the top facing down, {b} (2) at the bottom facing up.",
+      dfModeArm: "Spec-driven engagement", dfModeMix: "Armed vs unarmed", dfModeRace: "Unarmed flight comparison",
+      dfMax: "max", dfCruise: "cruise", dfRadius: "radius", dfFerry: "ferry", dfNA: "Not published", dfNoRadar: "No radar", dfUnarmed: "Unarmed", dfFlaresS: "flares", dfCannon: "cannon", dfMG: "guns",
+      dfSpeedL: "Speed", dfCruiseL: "Cruise speed", dfRangeL: "Range", dfCeilL: "Ceiling", dfRadarL: "Radar", dfArmL: "Armament", dfPayL: "Payload",
+      eSpeed: "+Speed", eRange: "+Range", eCeil: "+Ceiling", eStealth: "+Stealth", eAesa: "+AESA", eRadar: "+Radar", eBvr: "+BVR", eArmed: "+Armed", ePay: "+Payload", eCm: "+Flares",
+      dfMerge: "Merge · {a} {ra} vs {b} {rb}", dfIdleUn: "{b} unarmed — evasive flying only", dfIdleUnF: "{b} unarmed — defensive countermeasures only",
+      dfTrack: "{a} {r} tracking {b}", dfHunt: "{b} low-RCS profile delays {a} radar lock", dfLock: "{a} {r} lock on {b}",
+      dfLockS: "{a} AESA lock — stealth delays {b} return", dfFast: "{a} AESA lock — {b} non-stealth airframe locks fast", dfVis: "{a} FLIR / visual tracking {b}",
+      dfBvr: "{a} launches {m} BVR", dfWvr: "{a} closes to WVR — {m} away", dfGun: "{a} {m} gun burst at {b}",
+      dfFlr: "{b} pops flares & chaff", dfFlrU: "{b} unarmed — popping flares", dfEvU: "{b} unarmed, no countermeasures — banking hard to evade",
+      dfDecoy: "{m} decoyed by {b} flares", dfMiss: "{m} defeated — {b} out-turns it", dfGunMiss: "Burst misses — {b} breaks away",
+      dfNoWeap: "{a} unarmed — never fires; {b} engages", dfRaceHud: "{k}: {a} {va} vs {b} {vb}" },
+    id: { dfEyebrow: "Tampak atas · Dogfight berbasis spesifikasi", dfTitle: "Duel berhadapan", dfEngage: "Serang / Tembak", dfPause: "Jeda", dfPlay: "Putar", dfSwap: "Tukar", dfRaceNext: "Spek berikutnya",
+      dfHint: "Kecepatan, kelincahan, kerucut radar, waktu kunci, senjata, dan penangkal semuanya berasal dari spesifikasi tercatat tiap pesawat. Ketuk pesawat untuk menyorot jangkauan radarnya.",
+      dfNote: "Ilustrasi visual berbasis spesifikasi tercatat — bukan prediksi pertempuran nyata.",
+      dfEdge: "Unggul", dfNoLead: "Tidak ada keunggulan spesifikasi tercatat", dfPairs: "Pilih pasangan",
+      dfAria: "Animasi dogfight tampak atas berbasis spesifikasi: {a} (1) di atas menghadap ke bawah, {b} (2) di bawah menghadap ke atas.",
+      dfModeArm: "Duel berbasis spesifikasi", dfModeMix: "Bersenjata vs tak bersenjata", dfModeRace: "Perbandingan terbang tanpa senjata",
+      dfMax: "maks.", dfCruise: "jelajah", dfRadius: "radius", dfFerry: "feri", dfNA: "Belum dirilis", dfNoRadar: "Tanpa radar", dfUnarmed: "Tak bersenjata", dfFlaresS: "flare", dfCannon: "kanon", dfMG: "senapan mesin",
+      dfSpeedL: "Kecepatan", dfCruiseL: "Kecepatan jelajah", dfRangeL: "Jangkauan", dfCeilL: "Plafon", dfRadarL: "Radar", dfArmL: "Senjata", dfPayL: "Muatan",
+      eSpeed: "+Kecepatan", eRange: "+Jangkauan", eCeil: "+Ketinggian", eStealth: "+Siluman", eAesa: "+AESA", eRadar: "+Radar", eBvr: "+BVR", eArmed: "+Bersenjata", ePay: "+Muatan", eCm: "+Flare",
+      dfMerge: "Berpapasan · {a} {ra} vs {b} {rb}", dfIdleUn: "{b} tak bersenjata — hanya manuver menghindar", dfIdleUnF: "Pesawat angkut tak bersenjata {b} — suar pertahanan saja",
+      dfTrack: "{a} {r} melacak {b}", dfHunt: "Profil RCS rendah {b} menunda kuncian radar {a}", dfLock: "{a} {r} mengunci {b}",
+      dfLockS: "{a} kunci AESA — siluman menunda balasan {b}", dfFast: "{a} kunci AESA — badan {b} non-siluman cepat terkunci", dfVis: "{a} melacak {b} dengan FLIR / visual",
+      dfBvr: "{a} meluncurkan {m} BVR", dfWvr: "{a} merapat ke jarak dekat — {m} meluncur", dfGun: "{a} menembakkan senjata {m} ke {b}",
+      dfFlr: "{b} melepas flare & chaff", dfFlrU: "{b} tak bersenjata — melepas suar", dfEvU: "{b} tak bersenjata, tanpa penangkal — menikung tajam menghindar",
+      dfDecoy: "{m} terkecoh flare {b}", dfMiss: "{m} gagal — {b} menikung lolos", dfGunMiss: "Tembakan meleset — {b} menghindar",
+      dfNoWeap: "{a} tak bersenjata — tidak pernah menembak; {b} menyerang", dfRaceHud: "{k}: {a} {va} vs {b} {vb}" }
   };
   Object.keys(DFT).forEach(function (l) { Object.keys(DFT[l]).forEach(function (k) { T[l][k] = DFT[l][k]; }); });
 
@@ -418,55 +441,97 @@
     (S.props || []).forEach(function (p) { if (p[0] === 0) out.push(p); else out.push(p, [-p[0], p[1], p[2]]); });
     return out;
   }
-  // ---- comparable metrics ----
-  function num(s) { return parseFloat(String(s).replace(/,/g, "")); }
-  function metric(it, k) {
-    var s = it.specs && it.specs[k], m;
-    if (k === "engines") return PLANES[it.id].e;
-    if (!s) return null;
-    if (k === "speed") {
-      if ((m = /Mach\s*([\d.]+)/i.exec(s))) return num(m[1]) * 1225;
-      if ((m = /([\d,.]+)\s*km\/h/i.exec(s))) return num(m[1]);
-      if ((m = /([\d,.]+)\s*kn/i.exec(s))) return num(m[1]) * 1.852;
-    }
-    if (k === "range" && (m = /([\d,.]+)\s*km/i.exec(s))) return num(m[1]);
-    if (k === "payload") {
-      if ((m = /([\d,.]+)\s*t\b/.exec(s))) return num(m[1]) * 1000;
-      if ((m = /([\d,.]+)\s*kg/i.exec(s))) return num(m[1]);
-    }
-    return null;
+  // ---- listed-spec driven profile (data/equipment.json -> flight) ----
+  var SHORT = { "rafale": "Rafale", "j-10ce": "J-10CE", "kaan": "KAAN", "kf-21": "KF-21", "flanker": "Flanker", "f-15ex": "F-15EX", "f-16": "F-16", "t-50i": "T-50i",
+    "hawk-209": "Hawk 209", "m-346f": "M-346F", "super-tucano": "Super Tucano", "kt-1b": "KT-1B", "g120tp": "G120TP", "pc-21": "PC-21", "a400m": "A400M", "c-130j": "C-130J",
+    "c-130h": "C-130H", "cn235-mpa": "CN-235 MPA", "cn235-c295": "C-295", "nc212": "NC212", "n219": "N219", "b737-mpa": "B737 MPA", "pc-24": "PC-24", "falcon-8x": "Falcon 8X" };
+  var RADAR = { aesa: { len: 1.3, half: .42, scan: 2.6, lock: .45 }, aesaL: { len: 1.05, half: .36, scan: 2.2, lock: .55 }, mech: { len: .92, half: .3, scan: 1.05, lock: .8 },
+    maritime: { len: .7, half: .16, scan: 1.7, lock: 0, sweep: true }, wx: { len: .42, half: .22, scan: .6, lock: 0, wx: true }, none: { len: 0, half: 0, scan: 0, lock: .65 } };
+  var RADAR_RANK = { aesa: 4, aesaL: 3, mech: 2, maritime: 1, wx: 0, none: 0 }, OBS_RANK = { lo: 4, rcs: 3, g45: 2, g4: 1, lca: 1, trainer: 0, transport: 0, mpa: 0 };
+  function FL(it) { return (it && it.flight) || {}; }
+  function pace(it) { var f = FL(it); return f.mach && f.mach >= 1 ? f.mach * 1225 : (f.maxKmh || (f.mach ? f.mach * 1225 : 0) || f.cruiseKmh || 400); }
+  function rangeV(it) { var f = FL(it); return f.combatKm || f.rangeKm || f.ferryKm || null; }
+  function rangePair(a, b) {
+    var fa = FL(a), fb = FL(b), ks = ["combatKm", "rangeKm", "ferryKm"];
+    for (var i = 0; i < ks.length; i++) if (fa[ks[i]] && fb[ks[i]]) return [fa[ks[i]], fb[ks[i]]];
+    var x = fa.ferryKm || fa.rangeKm, y = fb.ferryKm || fb.rangeKm;
+    return x && y ? [x, y] : [null, null];
   }
-  function engText(it) { var c = PLANES[it.id]; return it.specs && it.specs.engine ? val(it.specs.engine) : c.e + " × " + t(c.k); }
-  function leads(a, b) {
-    return ["speed", "range", "payload", "engines"].filter(function (k) {
-      var x = metric(a, k), y = metric(b, k);
-      return x != null && y != null && x > y * 1.02;
-    }).map(function (k) {
-      if (k === "engines") return { k: t("dfEngines"), v: PLANES[a.id].e + " › " + PLANES[b.id].e };
-      return { k: t(k), v: val(a.specs[k]) + " › " + val(b.specs[k]) };
-    });
+  function isLO(o) { return o === "lo" || o === "rcs"; }
+  function prof(it) {
+    var f = FL(it), c = PLANES[it.id], p = pace(it), sn = Math.min(1, p / 2655);
+    var heavy = c.s === "quad" || c.s === "airliner" || c.s === "twintp";
+    var ag = f.arm === "bvr" ? 0.82 + 0.18 * sn : f.arm === "wvr" ? (c.k === "tp" ? 0.6 : 0.72) : c.s === "tprop" ? 0.5 : c.s === "bizjet" ? 0.3 : 0.16;
+    return { sn: sn, pace: p, mach: f.mach || p / 1225, ag: ag, heavy: heavy, R: RADAR[f.radar || "none"], radar: f.radar || "none", arm: f.arm || "none", cm: !!f.cm, obs: f.obs || "transport", f: f,
+      sup: c.k === "ab" && (f.maxKmh || 0) > 1300 };
+  }
+  function nf(n) { return Math.round(n).toLocaleString(lang() === "id" ? "id-ID" : "en-US"); }
+  function machS(m) { return lang() === "id" ? String(m).replace(".", ",") : String(m); }
+  function kmh() { return lang() === "id" ? "km/jam" : "km/h"; }
+  function speedS(it) {
+    var f = FL(it);
+    if (f.mach && f.mach >= 1) return "Mach " + machS(f.mach) + (f.maxKmh ? " · " + nf(f.maxKmh) + " " + kmh() : "");
+    if (f.maxKmh) return nf(f.maxKmh) + " " + kmh() + " " + t("dfMax");
+    if (f.mach) return "Mach " + machS(f.mach) + " " + t("dfMax") + (f.cruiseKmh ? " · " + nf(f.cruiseKmh) + " " + kmh() + " " + t("dfCruise") : "");
+    if (f.cruiseKmh) return nf(f.cruiseKmh) + " " + kmh() + " " + t("dfCruise");
+    return "—";
+  }
+  function rangeS(it) {
+    var f = FL(it);
+    if (f.combatKm) return nf(f.combatKm) + " km " + t("dfRadius");
+    if (f.rangeKm) return nf(f.rangeKm) + " km";
+    if (f.ferryKm) return nf(f.ferryKm) + " km " + t("dfFerry");
+    return t("dfNA");
+  }
+  function ceilS(it) { var f = FL(it); return f.ceilingM ? nf(f.ceilingM) + " m" : "—"; }
+  function payS(it) { var f = FL(it); return f.payloadKg ? (f.payloadKg >= 1000 ? machS(+(f.payloadKg / 1000).toFixed(1)) + " t" : nf(f.payloadKg) + " kg") : "—"; }
+  var RN_ID = { "Weather / nav": "Cuaca / navigasi", "Weather": "Cuaca", "FLIR (no radar)": "FLIR (tanpa radar)" };
+  function radarS(it) { var r = radarS0(it); return lang() === "id" && RN_ID[r] ? RN_ID[r] : r; }
+  function radarS0(it) { var f = FL(it); return f.radar === "none" ? (f.radarName && f.radarName !== "—" ? f.radarName : t("dfNoRadar")) : (f.radarName || "—"); }
+  function armS(it) {
+    var f = FL(it);
+    if (f.arm === "none" || !f.arm) return t("dfUnarmed") + (f.cm ? " · " + t("dfFlaresS") : "");
+    var o = [];
+    if (f.bvr) o.push(f.bvr);
+    if (f.wvr) o.push(f.wvr);
+    if (f.gun) o.push(/pod/.test(f.gun) ? (lang() === "id" ? "pod kanon" : "gun pod") : f.gun + " " + t(/12\.7/.test(f.gun) ? "dfMG" : "dfCannon"));
+    return o.join(" · ");
+  }
+  function rClass(i) { var r = df.planes[i].pr.radar; return r === "aesa" || r === "aesaL" ? "AESA" : r === "none" ? "FLIR" : r === "maritime" ? (lang() === "id" ? "radar maritim" : "maritime radar") : r === "wx" ? (lang() === "id" ? "radar cuaca" : "weather radar") : "radar"; }
+  function edges(a, b) {
+    var fa = FL(a), fb = FL(b), out = [], gt = function (x, y) { return x != null && y != null && x > y * 1.02; };
+    if (gt(pace(a), pace(b))) out.push(t("eSpeed"));
+    var rp = rangePair(a, b); if (gt(rp[0], rp[1])) out.push(t("eRange"));
+    if (gt(fa.ceilingM, fb.ceilingM)) out.push(t("eCeil"));
+    if (isLO(fa.obs) && OBS_RANK[fa.obs] > (OBS_RANK[fb.obs] || 0)) out.push(t("eStealth"));
+    if ((fa.radar === "aesa" || fa.radar === "aesaL") && fb.radar !== "aesa" && fb.radar !== "aesaL") out.push(t("eAesa"));
+    else if ((RADAR_RANK[fa.radar] || 0) > (RADAR_RANK[fb.radar] || 0) && fa.radar !== "aesa") out.push(t("eRadar"));
+    if (fa.arm === "bvr" && fb.arm !== "bvr") out.push(t("eBvr"));
+    else if (fa.arm === "wvr" && (!fb.arm || fb.arm === "none")) out.push(t("eArmed"));
+    if (gt(fa.payloadKg, fb.payloadKg)) out.push(t("ePay"));
+    if (fa.cm && !fb.cm) out.push(t("eCm"));
+    return out;
+  }
+  function raceMetrics(a, b) {
+    var cr = FL(a).cruiseKmh && FL(b).cruiseKmh;
+    return [cr ? { l: "dfCruiseL", v: function (it) { return FL(it).cruiseKmh; }, s: function (it) { return nf(FL(it).cruiseKmh) + " " + kmh(); } } : { l: "dfSpeedL", v: pace, s: speedS, b: function (it) { var f = FL(it); return f.mach && f.mach >= 1 ? "Mach " + machS(f.mach) : nf(f.maxKmh || f.cruiseKmh || pace(it)) + " " + kmh(); } }, { l: "dfRangeL", v: rangeV, s: rangeS, b: function (it) { return nf(rangeV(it)) + " km"; } }, { l: "dfCeilL", v: function (it) { return FL(it).ceilingM || null; }, s: ceilS },
+      { l: "dfPayL", v: function (it) { return FL(it).payloadKg || null; }, s: payS }].filter(function (m) { return m.v(a) != null && m.v(b) != null; });
   }
 
   var df = { key: "", pair: [0, 1], swap: false, sel: -1, playing: true, raf: 0, ro: null, cv: null, ctx: null, w: 0, h: 0, dpr: 1, t: 0, last: 0,
-    planes: [], parts: [], tracers: [], eng: null, nextAuto: 1.4, attacker: 0, hudKey: "", reduce: false, live: false };
+    planes: [], parts: [], tracers: [], eng: null, nextAuto: 1.4, attacker: 0, hudKey: "", reduce: false, live: false, scroll: 0, race: false, raceK: 0, raceT: 0, raceP: 0, noWeap: null };
   function dfPair() {
     var sel = state.cmp.map(byId), p = [sel[df.pair[0]], sel[df.pair[1]]];
     return df.swap ? [p[1], p[0]] : p;
   }
   function calloutHTML(it, other, idx) {
-    var rows = [];
-    if (it.specs && it.specs.speed) rows.push([t("speed"), val(it.specs.speed)]);
-    if (it.specs && it.specs.range) rows.push([t("range"), val(it.specs.range)]);
-    else if (it.specs && it.specs.payload) rows.push([t("payload"), val(it.specs.payload)]);
-    rows.push([t("dfEngines"), engText(it)]);
-    rows.push([t("role"), tr(it, "role")]);
-    if (rows.length < 4 && it.specs && it.specs.crew) rows.splice(rows.length - 1, 0, [t("crew"), val(it.specs.crew)]);
-    var on = df.sel === idx, L2 = on ? leads(it, other) : null;
+    var rows = [[t("dfSpeedL"), speedS(it)], [t("dfRangeL"), rangeS(it)], [t("dfCeilL"), ceilS(it)], [t("dfRadarL"), radarS(it)], [t("dfArmL"), armS(it), 1]];
+    var on = df.sel === idx, E2 = edges(it, other);
     return '<div class="df-call df-c' + (idx + 1) + (on ? " on" : "") + '" data-dfsel="' + idx + '" role="button" tabindex="0" aria-pressed="' + on + '">' +
-      '<div class="df-call-hd"><span class="df-num" aria-hidden="true">' + (idx + 1) + '</span><div class="df-nm"><strong>' + esc(it.name) + '</strong><span>' + esc(it.cls) + '</span></div></div>' +
+      '<div class="df-call-hd"><span class="df-num" aria-hidden="true">' + (idx + 1) + '</span><div class="df-nm"><strong>' + esc(it.name) + '</strong><span>' + esc(val(it.specs && it.specs.stealth ? it.specs.stealth : it.cls)) + '</span></div></div>' +
       '<div class="df-st">' + statusBadge(it) + '</div>' +
-      '<dl class="df-specs">' + rows.slice(0, 4).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("") + '</dl>' +
-      (on ? '<div class="df-leads"><span class="df-leads-h">' + esc(t("dfLeads")) + '</span>' + (L2.length ? L2.map(function (l) { return '<span class="df-chip"><b>' + esc(l.k) + '</b> ' + esc(l.v) + '</span>'; }).join("") : '<span class="df-chip muted">' + esc(t("dfNoLead")) + '</span>') + '</div>' : "") +
+      '<dl class="df-specs">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="w"' : "") + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("") + '</dl>' +
+      '<div class="df-leads"><span class="df-leads-h">' + esc(t("dfEdge")) + '</span>' + (E2.length ? E2.map(function (l) { return '<span class="df-edge">' + esc(l) + '</span>'; }).join("") : '<span class="df-chip muted">' + esc(t("dfNoLead")) + '</span>') + '</div>' +
       '</div>';
   }
   function dfRender() {
@@ -478,17 +543,18 @@
     if (key !== df.key) { df.key = key; df.pair = [0, 1]; df.swap = false; df.sel = -1; df.eng = null; df.parts = []; df.tracers = []; df.nextAuto = df.t + 1.4; df.attacker = 0;
       df.reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); df.playing = !df.reduce; }
     var p = dfPair();
+    var race = p.every(function (it) { return FL(it).arm === "none" || !FL(it).arm; }), mix = !race && p.some(function (it) { return FL(it).arm === "none"; });
     var pairs = sel.length === 3 ? [[0, 1], [0, 2], [1, 2]] : [];
     dfStop();
     wrap.hidden = false;
     wrap.innerHTML =
       '<section class="df" aria-label="' + esc(t("dfEyebrow")) + '">' +
-      '<div class="df-head"><div class="df-ttl"><span class="df-eb">' + esc(t("dfEyebrow")) + '</span><strong>' + esc(p[0].name) + ' <i>vs</i> ' + esc(p[1].name) + '</strong></div>' +
+      '<div class="df-head"><div class="df-ttl"><span class="df-eb">' + esc(t("dfEyebrow")) + '</span><strong>' + esc(p[0].name) + ' <i>vs</i> ' + esc(p[1].name) + '</strong><span class="df-mode' + (race ? ' un' : mix ? ' mix' : '') + '">' + esc(t(race ? "dfModeRace" : mix ? "dfModeMix" : "dfModeArm")) + '</span></div>' +
       (pairs.length ? '<div class="df-pairs" role="group" aria-label="' + esc(t("dfPairs")) + '">' + pairs.map(function (q) {
         var on = q[0] === df.pair[0] && q[1] === df.pair[1];
         return '<button type="button" data-df="pair" data-dfp="' + q.join(",") + '" class="' + (on ? "on" : "") + '" aria-pressed="' + on + '">' + (q[0] + 1) + ' vs ' + (q[1] + 1) + '</button>';
       }).join("") + '</div>' : "") +
-      '<div class="df-tools"><button type="button" class="df-btn df-fire" data-df="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>' + esc(t("dfEngage")) + '</button>' +
+      '<div class="df-tools"><button type="button" class="df-btn df-fire" data-df="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>' + esc(t(race ? "dfRaceNext" : "dfEngage")) + '</button>' +
       '<button type="button" class="df-btn" data-df="play" aria-pressed="' + df.playing + '">' + (df.playing ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>' + esc(t("dfPause")) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc(t("dfPlay"))) + '</button>' +
       '<button type="button" class="df-btn" data-df="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v16M3 7l4-4 4 4M17 21V5M13 17l4 4 4-4"/></svg>' + esc(t("dfSwap")) + '</button></div></div>' +
       '<div class="df-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("dfAria", { a: p[0].name, b: p[1].name })) + '"></canvas>' +
@@ -496,7 +562,8 @@
       '<div class="df-hud" id="df-hud" aria-live="polite"></div>' +
       calloutHTML(p[1], p[0], 1) + '</div>' +
       '<p class="df-foot"><span>' + esc(t("dfHint")) + '</span> <span class="df-note">' + esc(t("dfNote")) + '</span></p></section>';
-    df.planes = p.map(function (it, i) { return { it: it, cfg: PLANES[it.id], i: i, x: 0, y: 0, ang: 0, sx: 1, sz: 100, ph: i ? 2.1 : 0 }; });
+    df.planes = p.map(function (it, i) { return { it: it, cfg: PLANES[it.id], pr: prof(it), i: i, x: 0, y: 0, ang: 0, sx: 1, sz: 100, ph: i ? 2.1 : 0, wph: 0, ev: 0 }; });
+    df.race = race; df.raceT = 0; df.raceP = 0; df.noWeap = null; if (race) df.eng = null;
     df.hudKey = "";
     df.cv = $("df-cv"); df.ctx = df.cv.getContext("2d");
     df.cv.addEventListener("click", dfCanvasClick);
@@ -545,32 +612,51 @@
   }
   function tailDir(p) { return [-Math.sin(p.ang), Math.cos(p.ang)]; }
   function spawn(o) { if (df.parts.length < 700) df.parts.push(o); }
+  function armedIdx() { var o = []; df.planes.forEach(function (p, i) { if (p.pr.arm !== "none") o.push(i); }); return o; }
+  function lockTime(A, B) {
+    var l = A.pr.R.lock || .65, m = 1;
+    if (B.pr.obs === "lo") m = 2.6; else if (B.pr.obs === "rcs") m = 1.7;
+    else if (isLO(A.pr.obs) && (A.pr.radar === "aesa")) m = 0.6;
+    else if (B.pr.heavy) m = 0.85;
+    return l * m;
+  }
   function engage(a) {
+    var arm = armedIdx(); df.noWeap = null;
+    if (!arm.length) { df.eng = null; return; }
+    if (df.planes[a].pr.arm === "none") { df.noWeap = a; a = arm[0]; }
+    var A = df.planes[a], B = df.planes[1 - a], f = A.pr.f, lt = lockTime(A, B);
+    var mode = A.pr.arm === "bvr" ? "bvr" : (f.wvr ? "wvr" : "gun");
+    var lockAt = 0.35 + lt, fireAt = lockAt + 0.35, dur = mode === "bvr" ? 1.55 : mode === "wvr" ? 0.85 : 0;
     df.attacker = a;
-    df.eng = { a: a, b: 1 - a, t: 0, side: Math.random() < .5 ? -1 : 1, flares: false, launched: false, boom: false, lp: null, mp: null };
+    df.eng = { a: a, b: 1 - a, t: 0, mode: mode, lockAt: lockAt, fireAt: fireAt, dur: dur, hunt: isLO(B.pr.obs), fast: isLO(A.pr.obs) && A.pr.radar === "aesa" && !isLO(B.pr.obs),
+      mname: mode === "bvr" ? f.bvr : mode === "wvr" ? f.wvr : f.gun, gun: f.gun, side: Math.random() < .5 ? -1 : 1, def: B.pr.cm ? "flares" : "evade", unB: B.pr.arm === "none",
+      defd: false, launched: false, boom: false, lp: null, mp: null, end: fireAt + (mode === "gun" ? 1.9 : dur + 1.3) };
   }
   function dfStep(dt) {
     if (!df.colW) return;
     df.t += dt;
-    var t = df.t;
-    df.planes.forEach(function (p, i) {
-      var w = t * 0.8 + p.ph, amp = df.colW * 0.11;
+    var t = df.t, P = df.planes;
+    df.scroll += dt * (5 + 48 * ((P[0] ? P[0].pr.sn : 0) + (P[1] ? P[1].pr.sn : 0)) / 2);
+    P.forEach(function (p, i) {
+      var pr = p.pr, ev = p.ev || 0, fq = 0.32 + 0.95 * pr.ag + ev * 0.6;
+      p.wph = (p.wph || p.ph) + dt * fq;
+      var w = p.wph, amp = df.colW * (0.025 + 0.115 * pr.ag + 0.06 * Math.min(1, ev));
       p.x = p.bx + Math.sin(w) * amp;
-      p.y = p.by + Math.sin(t * 0.53 + p.ph) * 6;
-      var vx = Math.cos(w) * amp * 0.8;
-      p.sx = 1 - 0.26 * Math.abs(Math.sin(w));
+      p.y = p.by + Math.sin(t * 0.53 + p.ph) * (pr.heavy ? 3 : 6);
+      var vx = Math.cos(w) * amp * fq;
+      p.sx = 1 - (0.05 + 0.27 * pr.ag + 0.15 * Math.min(1, ev)) * Math.abs(Math.sin(w));
       var yaw = Math.atan(vx / 260);
       p.ang = i === 0 ? Math.PI - yaw : yaw;
       if (!dt) return;
-      // contrails + exhaust trails stream away from the nose
-      var td = tailDir(p), spd = 150, tip = SHAPES[p.cfg.s].tip;
+      p.ev = Math.max(0, ev - dt * 0.6);
+      var td = tailDir(p), spd = 60 + 270 * pr.sn, tip = SHAPES[p.cfg.s].tip;
       [[tip[0], tip[1]], [-tip[0], tip[1]]].forEach(function (q) {
         var w2 = L2W(p, q[0], q[1]);
-        spawn({ x: w2[0], y: w2[1], vx: td[0] * spd, vy: td[1] * spd, life: 0, max: 0.9, size: 1.3, type: "trail" });
+        spawn({ x: w2[0], y: w2[1], vx: td[0] * spd, vy: td[1] * spd, life: 0, max: 0.6 + 0.5 * pr.sn, size: 1.3, type: "trail" });
       });
       exhausts(p.cfg).forEach(function (q) {
         var w3 = L2W(p, q[0], q[1] + 4);
-        spawn({ x: w3[0], y: w3[1], vx: td[0] * spd + (Math.random() - .5) * 10, vy: td[1] * spd, life: 0, max: 0.7, size: p.cfg.k === "ab" ? 2.6 : 1.8, type: "trail" });
+        spawn({ x: w3[0], y: w3[1], vx: td[0] * spd + (Math.random() - .5) * 10, vy: td[1] * spd, life: 0, max: pr.sup ? 0.8 : 0.5, size: pr.sup ? 2.2 + pr.mach * 0.5 : 1.6, type: "trail" });
       });
     });
     if (dt) {
@@ -584,58 +670,76 @@
       df.parts = df.parts.filter(function (q) { return q.life < q.max; });
       df.tracers.forEach(function (q) { q.life += dt; q.x += q.vx * dt; q.y += q.vy * dt; });
       df.tracers = df.tracers.filter(function (q) { return q.life < q.max; });
-      if (!df.eng && t >= df.nextAuto && df.playing) engage(1 - df.attacker);
+      if (df.race) { df.raceT += dt; df.raceP = Math.min(1, df.raceP + dt * 1.4); if (df.playing && df.raceT > 3.6) { df.raceT = 0; df.raceK++; df.raceP = 0; } }
+      else if (!df.eng && t >= df.nextAuto && df.playing) { var arm = armedIdx(); if (arm.length) engage(arm.length === 2 ? 1 - df.attacker : arm[0]); }
     }
     var E = df.eng;
     if (E && dt) {
       E.t += dt;
-      var A = df.planes[E.a], B = df.planes[E.b], an = L2W(A, 0, -52), bc = [B.x, B.y];
-      if (E.t > 0.45 && E.t < 1.45 && Math.random() < 0.8) {
-        var dx = bc[0] - an[0] + (Math.random() - .5) * B.sz * .5, dy = bc[1] - an[1], d = Math.hypot(dx, dy) || 1, v = 900;
+      var A = P[E.a], B = P[E.b], an = L2W(A, 0, -52), bc = [B.x, B.y];
+      var gunOn = E.gun && ((E.mode === "gun" && E.t > E.fireAt && E.t < E.fireAt + 1.1) || (E.mode === "wvr" && E.t > E.fireAt + 0.95 && E.t < E.fireAt + 1.45));
+      if (gunOn && Math.random() < 0.8) {
+        var dx = bc[0] - an[0] + (Math.random() - .5) * B.sz * .6, dy = bc[1] - an[1], d = Math.hypot(dx, dy) || 1, v = 900;
         df.tracers.push({ x: an[0], y: an[1], vx: dx / d * v, vy: dy / d * v, life: 0, max: d / v * 0.95 });
       }
-      if (E.t > 0.7 && !E.launched) { E.launched = true; E.lp = an.slice(); }
-      if (E.t > 1.0 && !E.flares) {
-        E.flares = true;
-        var td = tailDir(B);
-        for (var f = 0; f < 12; f++) {
-          var sd = (f % 2 ? 1 : -1), w4 = L2W(B, sd * 4, 30);
-          spawn({ x: w4[0], y: w4[1], vx: td[0] * (60 + Math.random() * 80) + (-td[1]) * sd * (40 + Math.random() * 90), vy: td[1] * (60 + Math.random() * 80) + td[0] * sd * (40 + Math.random() * 90), life: -f * 0.05, max: 1.7, size: 2.6, type: "flare" });
-        }
-        for (var c2 = 0; c2 < 30; c2++) { var ang = Math.random() * 6.283, sp = 40 + Math.random() * 120; spawn({ x: B.x, y: B.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: 1.2 + Math.random() * .5, size: 1.2, type: "chaff" }); }
+      if (E.mode !== "gun" && E.t > E.fireAt && !E.launched) { E.launched = true; E.lp = an.slice(); }
+      var defAt = E.mode === "gun" ? E.fireAt + 0.3 : E.fireAt + E.dur * 0.42;
+      if (E.t > defAt && !E.defd) {
+        E.defd = true;
+        if (E.def === "flares") {
+          B.ev = Math.max(B.ev || 0, 0.8);
+          var td = tailDir(B);
+          for (var f = 0; f < 12; f++) {
+            var sd = (f % 2 ? 1 : -1), w4 = L2W(B, sd * 4, 30);
+            spawn({ x: w4[0], y: w4[1], vx: td[0] * (60 + Math.random() * 80) + (-td[1]) * sd * (40 + Math.random() * 90), vy: td[1] * (60 + Math.random() * 80) + td[0] * sd * (40 + Math.random() * 90), life: -f * 0.05, max: 1.7, size: 2.6, type: "flare" });
+          }
+          for (var c2 = 0; c2 < 30; c2++) { var ang = Math.random() * 6.283, sp = 40 + Math.random() * 120; spawn({ x: B.x, y: B.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: 1.2 + Math.random() * .5, size: 1.2, type: "chaff" }); }
+        } else B.ev = 1.8;
       }
       if (E.launched && !E.boom) {
-        var u = Math.min(1, (E.t - 0.7) / 1.25), e2 = u * u * (3 - 2 * u), td2 = tailDir(B);
-        var end = [B.x + td2[0] * B.sz * 0.9 * u - td2[1] * E.side * B.sz * 0.75 * u, B.y + td2[1] * B.sz * 0.9 * u + td2[0] * E.side * B.sz * 0.75 * u];
-        var mx = (E.lp[0] + end[0]) / 2, my = (E.lp[1] + end[1]) / 2, ddx = end[0] - E.lp[0], ddy = end[1] - E.lp[1], dl = Math.hypot(ddx, ddy) || 1;
-        var cp = [mx - ddy / dl * E.side * dl * 0.5, my + ddx / dl * E.side * dl * 0.5];
+        var u = Math.min(1, (E.t - E.fireAt) / E.dur), e2 = E.mode === "bvr" ? u * u * (3 - 2 * u) : u, td2 = tailDir(B), off = E.def === "flares" ? 0.75 : 1.15;
+        var end = [B.x + td2[0] * B.sz * 0.9 * u - td2[1] * E.side * B.sz * off * u, B.y + td2[1] * B.sz * 0.9 * u + td2[0] * E.side * B.sz * off * u];
+        var mx = (E.lp[0] + end[0]) / 2, my = (E.lp[1] + end[1]) / 2, ddx = end[0] - E.lp[0], ddy = end[1] - E.lp[1], dl = Math.hypot(ddx, ddy) || 1, lof = E.mode === "bvr" ? 0.6 : 0.15;
+        var cp = [mx - ddy / dl * E.side * dl * lof, my + ddx / dl * E.side * dl * lof];
         var q2 = function (s) { var o = 1 - s; return [o * o * E.lp[0] + 2 * o * s * cp[0] + s * s * end[0], o * o * E.lp[1] + 2 * o * s * cp[1] + s * s * end[1]]; };
         var prev = E.mp || E.lp; E.mp = q2(e2); E.mdir = Math.atan2(E.mp[1] - prev[1], E.mp[0] - prev[0]);
-        spawn({ x: E.mp[0], y: E.mp[1], vx: (Math.random() - .5) * 8, vy: (Math.random() - .5) * 8, life: 0, max: 1.1, size: 2.2, type: "smoke" });
+        spawn({ x: E.mp[0], y: E.mp[1], vx: (Math.random() - .5) * 8, vy: (Math.random() - .5) * 8, life: 0, max: E.mode === "bvr" ? 1.4 : 0.8, size: 2.2, type: "smoke" });
         if (u >= 1) {
           E.boom = true; E.bp = E.mp.slice(); E.bt = E.t;
           for (var s3 = 0; s3 < 26; s3++) { var a3 = Math.random() * 6.283, v3 = 60 + Math.random() * 180; spawn({ x: E.bp[0], y: E.bp[1], vx: Math.cos(a3) * v3, vy: Math.sin(a3) * v3, life: 0, max: .5 + Math.random() * .5, size: 2, type: "spark" }); }
         }
       }
-      if (E.t > 3.0) { df.eng = null; df.nextAuto = df.t + 3.2; }
+      if (E.t > E.end) { df.eng = null; df.noWeap = null; df.nextAuto = df.t + 2.4; }
     }
     dfHud();
   }
   function dfHud() {
-    var E = df.eng, k, txt;
-    if (!E) { k = "idle"; txt = t("dfStandby"); }
-    else {
-      var a = "(" + (E.a + 1) + ")", b = "(" + (E.b + 1) + ")";
-      if (E.t < 0.45) { k = "trk" + E.a; txt = a + " " + t("dfTrack") + " → " + b; }
-      else if (E.t < 0.7) { k = "lock" + E.a; txt = a + " " + t("dfLock") + " · " + b; }
-      else if (E.t < 1.0) { k = "fox" + E.a; txt = a + " " + t("dfFox") + " → " + b; }
-      else if (!E.boom) { k = "flr" + E.a; txt = b + " " + t("dfFlares"); }
-      else { k = "dec" + E.a; txt = t("dfDecoy") + " · " + b; }
+    var E = df.eng, P = df.planes, k, txt, a1 = 0;
+    if (P.length < 2) return;
+    var n = function (i) { return SHORT[P[i].it.id] || P[i].it.name; };
+    if (df.race) {
+      var ms = raceMetrics(P[0].it, P[1].it), m = ms.length ? ms[df.raceK % ms.length] : null;
+      k = "race" + df.raceK + lang();
+      txt = m ? t("dfRaceHud", { k: t(m.l), a: n(0), va: m.s(P[0].it), b: n(1), vb: m.s(P[1].it) }) : t("dfModeRace");
+    } else if (!E) {
+      var un = -1; P.forEach(function (p, i) { if (p.pr.arm === "none") un = i; });
+      if (un > -1) { k = "idleU"; txt = t(P[un].pr.cm ? "dfIdleUnF" : "dfIdleUn", { b: n(un) }); }
+      else { k = "idle"; txt = t("dfMerge", { a: n(0), ra: rClass(0), b: n(1), rb: rClass(1) }); }
+    } else {
+      var A = E.a, B = E.b, v = { a: n(A), b: n(B), r: rClass(A), m: E.mname || "" };
+      a1 = A + 1;
+      if (df.noWeap != null && E.t < 1.3) { k = "nw"; txt = t("dfNoWeap", { a: n(df.noWeap), b: n(A) }); }
+      else if (E.t < E.lockAt) { if (E.t >= 0.35 && E.hunt) { k = "hunt"; txt = t("dfHunt", v); } else { k = "trk"; txt = t(P[A].pr.radar === "none" ? "dfVis" : "dfTrack", v); } }
+      else if (E.t < E.fireAt) { k = "lock"; txt = E.fast ? t(P[B].pr.arm !== "none" ? "dfLockS" : "dfFast", v) : t("dfLock", v); }
+      else if (!E.defd) { k = "fire"; txt = t(E.mode === "bvr" ? "dfBvr" : E.mode === "wvr" ? "dfWvr" : "dfGun", v); }
+      else if ((E.mode !== "gun" && !E.boom) || (E.mode === "gun" && E.t < E.fireAt + 1.1)) { k = "def"; txt = t(E.def === "flares" ? (E.unB ? "dfFlrU" : "dfFlr") : "dfEvU", v); }
+      else { k = "res"; txt = t(E.mode === "gun" ? "dfGunMiss" : E.def === "flares" ? "dfDecoy" : "dfMiss", v); }
+      k += A;
     }
     if (k === df.hudKey) return;
     df.hudKey = k;
     var h = $("df-hud");
-    if (h) { h.className = "df-hud" + (E ? " hot a" + (E.a + 1) : ""); h.innerHTML = '<span class="df-blip" aria-hidden="true"></span>' + esc(txt); }
+    if (h) { h.className = "df-hud" + (a1 ? " hot a" + a1 : df.race ? " race" : ""); h.innerHTML = '<span class="df-blip" aria-hidden="true"></span>' + esc(txt); }
   }
   var COL = ["#C8102E", "#38BDF8"], GLOW = ["#FF4D63", "#7DD3FC"];
   function dfDraw() {
@@ -646,13 +750,13 @@
     var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#141920"); g.addColorStop(.5, "#0F1318"); g.addColorStop(1, "#141920");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     // tactical grid (drifting)
-    var gs = 28, off = (t * 10) % gs;
+    var gs = 28, off = df.scroll % gs;
     x.lineWidth = 1;
     for (var gx = -gs + off; gx < W; gx += gs) { x.strokeStyle = Math.round((gx - off) / gs) % 4 === 0 ? "rgba(148,163,184,.10)" : "rgba(148,163,184,.045)"; x.beginPath(); x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); x.stroke(); }
-    for (var gy = 0; gy < H; gy += gs) { x.strokeStyle = Math.round(gy / gs) % 4 === 0 ? "rgba(148,163,184,.10)" : "rgba(148,163,184,.045)"; x.beginPath(); x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); x.stroke(); }
+    for (var gy = -gs + off; gy < H; gy += gs) { x.strokeStyle = Math.round(gy / gs) % 4 === 0 ? "rgba(148,163,184,.10)" : "rgba(148,163,184,.045)"; x.beginPath(); x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); x.stroke(); }
     // high-altitude cloud streaks
     for (var c = 0; c < 6; c++) {
-      var cy = ((c * 97 + t * (14 + c * 3)) % (H + 120)) - 60, cx = (c * 173) % W;
+      var cy = ((c * 97 + df.scroll * (1.4 + c * 0.3)) % (H + 120)) - 60, cx = (c * 173) % W;
       var cg = x.createLinearGradient(cx - 120, cy, cx + 120, cy); cg.addColorStop(0, "rgba(226,232,240,0)"); cg.addColorStop(.5, "rgba(226,232,240,.05)"); cg.addColorStop(1, "rgba(226,232,240,0)");
       x.fillStyle = cg; x.fillRect(cx - 120, cy, 240, 2 + (c % 3));
     }
@@ -664,7 +768,7 @@
     x.setLineDash([4, 6]); x.lineDashOffset = -t * 30; x.strokeStyle = "rgba(226,232,240,.18)";
     x.beginPath(); x.moveTo(P[0].x, P[0].y + P[0].sz * .55); x.lineTo(P[1].x, P[1].y - P[1].sz * .55); x.stroke(); x.setLineDash([]); x.lineDashOffset = 0;
     x.fillStyle = "rgba(226,232,240,.35)"; x.font = "600 9px ui-monospace,SFMono-Regular,Menlo,monospace"; x.textAlign = "center";
-    x.fillText("MERGE", mx, my + 3);
+    if (!df.race) x.fillText("MERGE", mx, my + 3);
     // trails / smoke
     df.parts.forEach(function (q) {
       if (q.life < 0) return;
@@ -672,16 +776,36 @@
       if (q.type === "trail") { x.fillStyle = "rgba(226,232,240," + (a * .22).toFixed(3) + ")"; x.fillRect(q.x - q.size / 2, q.y - q.size / 2, q.size, q.size); }
       else if (q.type === "smoke") { x.fillStyle = "rgba(203,213,225," + (a * .16).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); }
     });
-    // radar cones (idle scan / engagement lock / selected envelope)
+    // radar cones driven by listed radar class (AESA / mechanical / maritime sweep / weather / none)
     var E = df.eng;
     P.forEach(function (p, i) {
-      var nose = L2W(p, 0, -50), fwd = Math.atan2(-Math.cos(p.ang), Math.sin(p.ang)), half = 0.32, len = sep * 0.9, al = 0.07;
-      var dir = fwd + Math.sin(t * 1.3 + i * 1.7) * 0.32;
-      if (E && E.a === i && E.t < 2.4) { var o = P[1 - i]; dir = Math.atan2(o.y - nose[1], o.x - nose[0]); half = Math.max(0.06, 0.5 - E.t * 0.75); len = sep * 1.15; al = 0.22; }
-      if (df.sel === i) { half = Math.max(half, 0.5); len = Math.max(len, sep * 1.25); al = Math.max(al, 0.18); }
+      var R = p.pr.R, nose = L2W(p, 0, -50), fwd = Math.atan2(-Math.cos(p.ang), Math.sin(p.ang));
+      if (R.sweep) {
+        var rr = p.sz * 1.15, sa = t * R.scan + i;
+        x.strokeStyle = hexA(GLOW[i], .16); x.lineWidth = 1; x.setLineDash([3, 4]); x.beginPath(); x.arc(p.x, p.y, rr, 0, 6.283); x.stroke(); x.setLineDash([]);
+        var sg = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr); sg.addColorStop(0, hexA(GLOW[i], .02)); sg.addColorStop(1, hexA(GLOW[i], .26));
+        x.fillStyle = sg; x.beginPath(); x.moveTo(p.x, p.y); x.arc(p.x, p.y, rr, sa - .5, sa); x.closePath(); x.fill();
+        x.strokeStyle = hexA(GLOW[i], .55); x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x + Math.cos(sa) * rr, p.y + Math.sin(sa) * rr); x.stroke();
+        return;
+      }
+      if (!R.len && df.sel !== i) return;
+      var half = R.half || .3, len = sep * (R.len || .5), al = R.wx ? 0.035 : R.len > 1.1 ? 0.09 : 0.065;
+      var dir = fwd + Math.sin(t * R.scan + i * 1.7) * (R.wx ? 0.08 : 0.32);
+      if (E && E.a === i && R.len && !R.wx && E.t < E.fireAt + 0.6) {
+        var o = P[1 - i]; dir = Math.atan2(o.y - nose[1], o.x - nose[0]);
+        var pr2 = Math.min(1, E.t / E.lockAt); half = Math.max(0.05, R.half * (1 - pr2 * 0.85)); len = sep * Math.max(1.1, R.len); al = 0.22;
+        if (E.hunt && E.t < E.lockAt) { dir += Math.sin(t * 21) * 0.14 + Math.sin(t * 9) * 0.06; half = Math.max(half, 0.16); al = 0.16; }
+      }
+      if (df.sel === i) { half = Math.max(half, R.len ? R.half + .08 : .4); len = Math.max(len, sep * 1.2); al = Math.max(al, 0.16); }
       var rg = x.createRadialGradient(nose[0], nose[1], 0, nose[0], nose[1], len);
       rg.addColorStop(0, hexA(GLOW[i], al * 1.8)); rg.addColorStop(1, hexA(GLOW[i], 0));
       x.fillStyle = rg; x.beginPath(); x.moveTo(nose[0], nose[1]); x.arc(nose[0], nose[1], len, dir - half, dir + half); x.closePath(); x.fill();
+      if (p.pr.radar === "aesa" || p.pr.radar === "aesaL") {
+        x.strokeStyle = hexA(GLOW[i], .32); x.lineWidth = 1;
+        [-half, half].forEach(function (h2) { x.beginPath(); x.moveTo(nose[0], nose[1]); x.lineTo(nose[0] + Math.cos(dir + h2) * len * .92, nose[1] + Math.sin(dir + h2) * len * .92); x.stroke(); });
+        var bs = dir + Math.sin(t * R.scan * 2.4) * half; x.strokeStyle = hexA(GLOW[i], .5);
+        x.beginPath(); x.moveTo(nose[0], nose[1]); x.lineTo(nose[0] + Math.cos(bs) * len * .85, nose[1] + Math.sin(bs) * len * .85); x.stroke();
+      }
       if (df.sel === i) {
         x.strokeStyle = hexA(GLOW[i], .45 + .2 * Math.sin(t * 4)); x.lineWidth = 1.5; x.setLineDash([6, 5]);
         x.beginPath(); x.arc(p.x, p.y, p.sz * .78, 0, 6.283); x.stroke();
@@ -716,15 +840,36 @@
       x.beginPath(); x.arc(E.bp[0], E.bp[1], 6 + bu * 34, 0, 6.283); x.stroke();
       x.fillStyle = "rgba(255,247,237," + ((1 - bu) * .8).toFixed(3) + ")"; x.beginPath(); x.arc(E.bp[0], E.bp[1], 7 * (1 - bu) + 2, 0, 6.283); x.fill();
     }
-    // lock reticle
-    if (E && E.t > 0.1 && E.t < 2.3) {
-      var B = P[E.b], u = Math.min(1, (E.t - 0.1) / 0.45), ez = 1 - Math.pow(1 - u, 3), r = B.sz * (1.25 - 0.7 * ez) * 0.75, rot = (1 - ez) * Math.PI / 2;
-      var locked = u >= 1, colr = locked ? GLOW[E.a] : "rgba(226,232,240,.85)";
-      x.save(); x.translate(B.x, B.y); x.rotate(rot); x.strokeStyle = colr; x.lineWidth = locked ? 2.2 : 1.4;
+    // lock reticle (lock time from radar class x target observability)
+    if (E && E.t > 0.1 && E.t < E.fireAt + 1.4) {
+      var B = P[E.b], u = Math.min(1, (E.t - 0.1) / Math.max(0.2, E.lockAt - 0.1)), ez = 1 - Math.pow(1 - u, 3), r = B.sz * (1.25 - 0.7 * ez) * 0.75, rot = (1 - ez) * Math.PI / 2;
+      var locked = E.t >= E.lockAt, hunting = !locked && E.hunt && E.t > 0.35, colr = locked ? GLOW[E.a] : hunting ? "rgba(251,191,36,.9)" : "rgba(226,232,240,.85)";
+      var jx = hunting ? Math.sin(t * 37) * B.sz * .12 : 0, jy = hunting ? Math.cos(t * 29) * B.sz * .1 : 0;
+      x.save(); x.translate(B.x + jx, B.y + jy); x.rotate(rot); x.strokeStyle = colr; x.lineWidth = locked ? 2.2 : 1.4;
       if (locked) { x.shadowColor = GLOW[E.a]; x.shadowBlur = 10; }
       for (var k = 0; k < 4; k++) { x.save(); x.rotate(k * Math.PI / 2); x.beginPath(); x.moveTo(-r, -r + r * .35); x.lineTo(-r, -r); x.lineTo(-r + r * .35, -r); x.stroke(); x.restore(); }
       x.beginPath(); x.arc(0, 0, 2.5, 0, 6.283); x.stroke(); x.restore(); x.shadowBlur = 0;
-      if (locked && Math.floor(E.t * 8) % 2 === 0) { x.fillStyle = GLOW[E.a]; x.font = "800 10px ui-monospace,SFMono-Regular,Menlo,monospace"; x.textAlign = "center"; x.fillText("LOCK", B.x, B.y - r - 6); }
+      x.font = "800 10px ui-monospace,SFMono-Regular,Menlo,monospace"; x.textAlign = "center";
+      if (locked && Math.floor(E.t * 8) % 2 === 0) { x.fillStyle = GLOW[E.a]; x.fillText("LOCK", B.x, B.y - r - 6); }
+      else if (hunting) { x.fillStyle = "rgba(251,191,36,.95)"; x.fillText("LOW-RCS", B.x + jx, B.y + jy - r - 6); }
+    }
+    // unarmed flight comparison: spec pace bars
+    if (df.race) {
+      var ms = raceMetrics(P[0].it, P[1].it);
+      if (ms.length) {
+        var m = ms[df.raceK % ms.length], va = m.v(P[0].it), vb = m.v(P[1].it), mxv = Math.max(va, vb) || 1, bw = Math.max(60, df.colW - 28), bx0 = 14, ez2 = 1 - Math.pow(1 - df.raceP, 3);
+        x.fillStyle = "rgba(15,19,24,.78)"; x.fillRect(bx0 - 8, my - 34, bw + 16, 64);
+        x.font = "800 9px ui-monospace,SFMono-Regular,Menlo,monospace"; x.textAlign = "left"; x.fillStyle = "#94A3B8"; x.fillText(String((T[lang()] && T[lang()][m.l]) || m.l).toUpperCase(), bx0, my - 22);
+        [va, vb].forEach(function (vv, i) {
+          var yy = my - 14 + i * 22, wv = bw * (vv / mxv) * ez2;
+          x.fillStyle = "rgba(255,255,255,.08)"; x.fillRect(bx0, yy, bw, 8);
+          x.fillStyle = COL[i]; x.fillRect(bx0, yy, wv, 8);
+          x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 1; x.setLineDash([2, 6]); x.lineDashOffset = -t * (20 + P[i].pr.pace / 12);
+          x.beginPath(); x.moveTo(bx0, yy + 4); x.lineTo(bx0 + wv, yy + 4); x.stroke(); x.setLineDash([]); x.lineDashOffset = 0;
+          x.fillStyle = "#F1F5F9"; x.font = "700 9.5px ui-monospace,SFMono-Regular,Menlo,monospace"; x.textAlign = "right";
+          x.fillText("(" + (i + 1) + ") " + (m.b || m.s)(P[i].it), bx0 + bw, yy - 2);
+        });
+      }
     }
     // vignette
     var vg = x.createRadialGradient(W * .35, H / 2, Math.min(W, H) * .3, W * .35, H / 2, Math.max(W, H) * .75);
@@ -736,7 +881,7 @@
     x.save(); x.translate(p.x, p.y); x.rotate(p.ang); x.scale(p.sx * k, k);
     // exhaust plumes (behind the airframe)
     exhausts(p.cfg).forEach(function (q, n) {
-      var ab = p.cfg.k === "ab", fl = ab ? 16 + Math.sin(t * 38 + n * 2) * 3 + Math.random() * 3 : 6 + Math.random() * 2, wd = ab ? 3.4 : 2.4;
+      var ab = p.pr.sup, fl = ab ? 12 + 9 * (p.pr.mach - 1) + Math.sin(t * 38 + n * 2) * 3 + Math.random() * 3 : 3.5 + Math.random() * 1.5, wd = ab ? 2.6 + p.pr.mach * 0.5 : 2;
       var pg = x.createLinearGradient(0, q[1], 0, q[1] + fl);
       pg.addColorStop(0, ab ? "rgba(255,255,255,.95)" : "rgba(255,237,213,.7)"); pg.addColorStop(.25, ab ? "rgba(253,186,116,.9)" : "rgba(251,146,60,.35)");
       pg.addColorStop(.6, ab ? "rgba(239,68,68,.55)" : "rgba(251,146,60,.1)"); pg.addColorStop(1, "rgba(239,68,68,0)");
@@ -762,7 +907,7 @@
     x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(cp[0] - cp[2] * .35, cp[1] - cp[3] * .3, cp[2] * .25, cp[3] * .35, 0, 0, 6.283); x.fill();
     // spinning props
     props(p.cfg).forEach(function (q, n) {
-      var r = q[2] / 2, a0 = t * 40 + n;
+      var r = q[2] / 2, a0 = t * (18 + p.pr.pace / 25) + n;
       x.fillStyle = "rgba(226,232,240,.16)"; x.beginPath(); x.ellipse(q[0], q[1], r, 1.6, 0, 0, 6.283); x.fill();
       x.strokeStyle = "rgba(241,245,249,.55)"; x.lineWidth = 1.2;
       for (var b = 0; b < 2; b++) { var c = Math.cos(a0 + b * Math.PI / 2) * r; x.beginPath(); x.moveTo(q[0] - c, q[1]); x.lineTo(q[0] + c, q[1]); x.stroke(); }
@@ -770,7 +915,7 @@
     });
     x.restore();
     // number tag
-    var tx = p.x - p.sz * .5, ty = p.y - p.sz * .42;
+    var tx = Math.max(12, p.x - p.sz * .5), ty = p.y - p.sz * .42;
     x.fillStyle = COL[i]; x.beginPath(); x.arc(tx, ty, 10, 0, 6.283); x.fill();
     x.fillStyle = "#fff"; x.font = "800 11px Inter,system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(i + 1), tx, ty + .5); x.textBaseline = "alphabetic";
   }
@@ -793,7 +938,8 @@
   function dfAction(el) {
     var a = el.getAttribute("data-df");
     if (a === "fire") {
-      engage(df.sel !== -1 ? df.sel : (df.eng ? 1 - df.eng.a : 1 - df.attacker));
+      if (df.race) { df.raceK++; df.raceT = 0; df.raceP = 0; df.hudKey = ""; dfHud(); }
+      else engage(df.sel !== -1 ? df.sel : (df.eng ? 1 - df.eng.a : 1 - df.attacker));
       if (!df.raf) { if (df.reduce && !df.playing) { for (var n = 0; n < 75; n++) dfStep(1 / 60); dfDraw(); } else dfStart(); }
     } else if (a === "play") {
       df.playing = !df.playing;

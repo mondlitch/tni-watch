@@ -57,11 +57,11 @@
   function metaLine(s) {
     return '<div class="meta">' + sourceBadge(s) +
       '<span class="src">' + esc(s.source) + '</span>' +
-      '<time datetime="' + esc(s.sortKey) + '">' + esc(s.published) + '</time></div>';
+      '<time class="t" datetime="' + esc(s.sortKey) + '">' + esc(s.published) + '</time></div>';
   }
   function actions(s) {
     return '<div class="actions">' +
-      '<button class="btn" data-open="' + esc(s.id) + '">Read full brief</button>' +
+      '<button class="btn" data-open="' + esc(s.id) + '">Read brief</button>' +
       '<a class="btn ghost" href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' +
       (isX(s) ? "View post on X " : "Original source ") + EXT + '</a></div>';
   }
@@ -149,19 +149,6 @@
         '</span><time datetime="' + esc(s.sortKey) + '">' + esc(s.published) + '</time></div>' +
         '<button class="hl-link" data-open="' + esc(s.id) + '">' + esc(s.headline) + '</button></li>';
     }).join("") : '<li class="muted small">No X dispatches in this edition.</li>';
-
-    var map = {};
-    stories.forEach(function (s) {
-      if (!map[s.source]) map[s.source] = { name: s.source, type: s.sourceType, n: 0 };
-      map[s.source].n++;
-    });
-    var list = Object.keys(map).map(function (k) { return map[k]; })
-      .sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name); });
-    $("sources").innerHTML = list.map(function (s) {
-      return '<li><span><span class="s-name">' + esc(s.name) + '</span></span>' +
-        '<span class="s-count">' + (s.type === "X" ? '<span class="badge x">X</span>' : '<span class="badge outlet">Outlet</span>') +
-        ' ' + s.n + '</span></li>';
-    }).join("");
   }
 
   // Reader drawer

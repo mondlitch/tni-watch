@@ -17,12 +17,12 @@
 
 <div class="edition-strip">
   <div class="wrap strip-inner">
-    <span><b>Edition</b> <span id="ed-updated">—</span></span>
+    <span class="item"><b class="lbl">Edition</b> <span class="val" id="ed-updated">—</span></span>
+    <span class="sep cov-sep" aria-hidden="true"></span>
+    <span class="item cov"><b>Coverage</b> <span class="val" id="ed-window">—</span></span>
     <span class="sep" aria-hidden="true"></span>
-    <span><b>Coverage</b> <span id="ed-window">—</span></span>
-    <span class="sep" aria-hidden="true"></span>
-    <span><b id="ed-count">0</b> stories</span>
-    <span class="live"><i class="dot" aria-hidden="true"></i> Auto-Updated Weekly</span>
+    <span class="item"><span class="val"><span id="ed-count">0</span> stories</span></span>
+    <span class="live"><i class="dot" aria-hidden="true"></i> <span class="lg">Auto-Updated Weekly</span><span class="sh">Updated Weekly</span></span>
   </div>
 </div>
 
@@ -31,7 +31,7 @@
     <div class="flagbar" aria-hidden="true"><span></span><span></span></div>
     <div>
       <h1 class="logo"><a href="./">TNI <span>WATCH</span></a></h1>
-      <p class="tagline">Indonesian Defence &amp; Military Intelligence · Army · Navy · Air Force</p>
+      <p class="tagline">Indonesian Defence &amp; Military Intelligence <span class="branches">· Army · Navy · Air Force</span></p>
     </div>
   </div>
 </header>
@@ -48,8 +48,8 @@
     <div class="nav-tools">
       <div class="seg" id="type-seg" role="group" aria-label="Source type">
         <button data-type="all" class="active" aria-pressed="true">All</button>
-        <button data-type="Outlet" aria-pressed="false">News Outlets</button>
-        <button data-type="X" aria-pressed="false">X Dispatches</button>
+        <button data-type="Outlet" aria-pressed="false"><span class="lg">News Outlets</span><span class="sh">Outlets</span></button>
+        <button data-type="X" aria-pressed="false"><span class="lg">X Dispatches</span><span class="sh">X Posts</span></button>
       </div>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -80,21 +80,14 @@
         <h3 class="panel-title">Latest X Dispatches</h3>
         <ul id="wire" class="wire"></ul>
       </div>
-      <div class="panel">
-        <h3 class="panel-title">Monitored Sources</h3>
-        <ul id="sources" class="sources"></ul>
-      </div>
     </aside>
   </div>
 </main>
 
 <footer class="footer">
   <div class="wrap foot-inner">
-    <div>
-      <div class="foot-logo">TNI <span>WATCH</span></div>
-      <p>Independent digest of Indonesian defence news. Stories are rewritten summaries of public reporting by the outlets and official X accounts credited on each item — always check the original source.</p>
-    </div>
-    <p class="muted small">Edition <span id="foot-updated"></span> · Refreshed weekly · Not affiliated with TNI or Kemhan.</p>
+    <div class="foot-logo">TNI <span>WATCH</span></div>
+    <p>Independent digest of public Indonesian defence reporting. Every story links to its original source. Edition <span id="foot-updated"></span> · Refreshed weekly · Not affiliated with TNI or Kemhan.</p>
   </div>
 </footer>
 

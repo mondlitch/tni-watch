@@ -1539,7 +1539,7 @@
   // hub/tail: fraction of sprite height where the main rotor mast and the tail rotor sit
   var HSPR = {
     apache: { f: "heli-apache.png", hub: .41, tail: .93 }, mi35: { f: "heli-mi35.png", hub: .40, tail: .95 },
-    bell412: { f: "heli-bell412.png", hub: .36, tail: .93 }, blackhawk: { f: "heli-blackhawk.png", hub: .32, tail: .96 },
+    bell412: { f: "heli-bell412.png", hub: .36, tail: .93 }, blackhawk: { f: "heli-blackhawk.png", hub: .275, tail: .91 },
     aw189: { f: "heli-aw189.png", hub: .36, tail: .97 }, h225m: { f: "heli-h225m.png", hub: .40, tail: .94 },
     mi17: { f: "heli-mi17.png", hub: .29, tail: .94 }, puma: { f: "heli-superpuma.png", hub: .35, tail: .93 },
     panther: { f: "heli-panther.png", hub: .37, tail: 0 }, fennec: { f: "heli-fennec.png", hub: .32, tail: .95 },
@@ -1559,12 +1559,12 @@
         s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; assetRedraw();
       };
       im.onerror = function () { s.ok = false; };
-      im.src = "./assets/sprites/" + s.f + "?v=20261212j";
+      im.src = "./assets/sprites/" + s.f + "?v=20261212k";
     });
     var t = new Image(); TERR.img = t;
     t.onload = function () { TERR.ok = true; TERR.tk = ""; FIELD.key = ""; assetRedraw(); };
     t.onerror = function () { TERR.ok = false; };
-    t.src = "./assets/sprites/terrain-plain-field.jpg?v=20261212j";
+    t.src = "./assets/sprites/terrain-plain-field.jpg?v=20261212k";
   }
   function heliSprite(model) { var s = HSPR[HSMAP[model]]; return s && s.ok ? s : null; }
   function terrPattern(x, W, H, d) {

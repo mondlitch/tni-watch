@@ -277,9 +277,9 @@
   }
   function openModal() {
     if (state.cmp.length < 2) return;
-    renderModal();
     $("cmp-modal").hidden = false;
     document.body.classList.add("noscroll");
+    renderModal();
     $("cmp-modal").querySelector(".reader-close").focus();
   }
   function closeModal() {
@@ -568,9 +568,12 @@
     df.cv = $("df-cv"); df.ctx = df.cv.getContext("2d");
     df.cv.addEventListener("click", dfCanvasClick);
     dfResize();
-    if (window.ResizeObserver) { df.ro = new ResizeObserver(function () { dfResize(); if (!df.raf) dfDraw(); }); df.ro.observe($("df-stage")); }
+    if (window.ResizeObserver) { df.ro = new ResizeObserver(function () { dfResize(); dfStep(0); dfDraw(); }); df.ro.observe($("df-stage")); }
     df.live = true;
-    if (df.playing) dfStart(); else { dfStep(0); dfDraw(); }
+    dfStep(0);
+    dfDraw();
+    if (df.playing) dfStart();
+    window.requestAnimationFrame(function () { if (!df.live) return; dfResize(); dfStep(0); dfDraw(); });
   }
   function dfResize() {
     var st = $("df-stage"); if (!st || !df.cv) return;
@@ -856,6 +859,7 @@
   function pent(x, cx, cy, r) { x.beginPath(); for (var n = 0; n < 5; n++) { var a = -Math.PI / 2 + n * 1.2566; x[n ? "lineTo" : "moveTo"](cx + Math.cos(a) * r, cy + Math.sin(a) * r); } x.closePath(); }
   function dfDraw() {
     var x = df.ctx; if (!x) return;
+    if (!df.w || !df.h || !df.colW) dfResize();
     var W = df.w, H = df.h, t = df.t;
     if (!W || !H || !df.colW) return;
     x.setTransform(df.dpr, 0, 0, df.dpr, 0, 0);

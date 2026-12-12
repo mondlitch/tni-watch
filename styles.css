@@ -155,7 +155,8 @@ mark{background:#FDE2E6;color:inherit;padding:0 1px}
 .reader{position:fixed;inset:0;z-index:60}
 .reader[hidden]{display:none}
 .reader-backdrop{position:absolute;inset:0;background:rgba(17,19,21,.55)}
-.reader-panel{position:absolute;top:0;right:0;height:100%;width:min(640px,100%);background:#fff;overflow-y:auto;border-left:6px solid var(--red);padding:64px 36px 48px;box-shadow:-20px 0 40px rgba(0,0,0,.15);animation:slide .22s ease-out}
+.reader-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 48px));max-height:calc(100% - 56px);background:#fff;overflow-y:auto;border-top:6px solid var(--red);border-radius:4px;padding:52px 44px 44px;box-shadow:0 30px 60px rgba(0,0,0,.28);animation:readerPop .2s ease-out}
+@keyframes readerPop{from{opacity:0;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @keyframes slide{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
 .reader-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:22px;line-height:1;color:var(--ink)}
 .reader-close:hover{border-color:var(--red);color:var(--red)}
@@ -215,7 +216,7 @@ body.noscroll{overflow:hidden}
   .card p{font-size:14.5px;-webkit-line-clamp:5}
   .meta .t{flex-basis:100%}
   .actions .btn{flex:1;padding:9px 8px}
-  .reader-panel{padding:58px 18px 36px;border-left-width:4px}
+  .reader-panel{left:0;top:0;right:0;bottom:0;transform:none;width:100%;height:100%;max-height:100%;border-radius:0;border-top-width:4px;padding:58px 18px 36px;box-shadow:none;animation:slide .22s ease-out}
   .reader h2{font-size:25px}
   .reader .body{font-size:16.5px}
   .foot-inner{padding-top:22px;padding-bottom:22px}
@@ -410,7 +411,7 @@ body.has-tray{padding-bottom:84px}
   .eq-tools .seg{flex:none}
   .eq-tools .search{width:auto;flex:1;min-width:0}
   .eq-grid{grid-template-columns:1fr;gap:16px}
-  .reader-panel{padding:60px 20px 40px}
+  .reader-panel{padding:58px 20px 36px}
   .eq-kv,.spec-grid{grid-template-columns:1fr 1fr}
   .cmp-inner{flex-direction:column;align-items:stretch;gap:8px}
   .cmp-btns .btn{flex:1}

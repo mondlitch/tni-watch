@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-title-en="Major Equipment — TNI Watch" data-title-id="Alutsista Utama — TNI Watch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Major Equipment — TNI Watch</title>
+<meta name="description" content="Interactive guide to the major platforms of the Indonesian Armed Forces (TNI): submarines, frigates, amphibious ships, tanks, armour, artillery, fighters and transports.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='16' fill='%23C8102E'/%3E%3Crect y='16' width='32' height='16' fill='%23ffffff'/%3E%3Crect x='.5' y='.5' width='31' height='31' fill='none' stroke='%23111315'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#eq-grid"><span class="l-en">Skip to content</span><span class="l-id" lang="id">Langsung ke konten</span></a>
+
+<div class="edition-strip">
+  <div class="wrap strip-inner">
+    <span class="item"><b><span class="l-en">Section</span><span class="l-id" lang="id">Rubrik</span></b> <span class="val"><span class="l-en">Major Equipment</span><span class="l-id" lang="id">Alutsista Utama</span></span></span>
+    <span class="sep ed" aria-hidden="true"></span>
+    <span class="item ed"><b><span class="l-en">Edition</span><span class="l-id" lang="id">Edisi</span></b> <span class="val"><span class="l-en">Dec 2026</span><span class="l-id" lang="id">Des 2026</span></span></span>
+    <span class="live"><i class="dot" aria-hidden="true"></i> <span class="l-en">Updated Weekly</span><span class="l-id" lang="id">Diperbarui Mingguan</span></span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <div class="flagbar" aria-hidden="true"><span></span><span></span></div>
+    <div class="mast-text mast-grid">
+      <div class="logo"><a href="./">TNI <span>WATCH</span></a></div>
+      <nav class="pages" aria-label="Site sections" data-aria-en="Site sections" data-aria-id="Bagian situs">
+        <a href="./"><span class="l-en">News</span><span class="l-id" lang="id">Berita</span></a>
+        <a href="./equipment.html" class="active" aria-current="page"><span class="l-en">Equipment</span><span class="l-id" lang="id">Alutsista</span></a>
+        <a href="./about.html"><span class="l-en">About</span><span class="l-id" lang="id">Tentang</span></a>
+      </nav>
+      <div class="lang" id="lang-toggle" role="group" aria-label="Language" data-aria-en="Language" data-aria-id="Bahasa">
+        <button type="button" data-lang="en" class="active" aria-pressed="true" lang="en" title="English">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
+      </div>
+      <p class="tagline"><span class="l-en">Indonesian Defence &amp; Military Watch</span><span class="l-id" lang="id">Pantauan Pertahanan &amp; Militer Indonesia</span> <span class="branches"><span class="l-en">· Army · Navy · Air Force</span><span class="l-id" lang="id">· AD · AL · AU</span></span></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap eq-page">
+  <header class="eq-head">
+    <span class="eyebrow"><span class="l-en">Order of Battle · Major Platforms</span><span class="l-id" lang="id">Susunan Tempur · Platform Utama</span></span>
+    <h1><span class="l-en">Major Equipment of the Indonesian Armed Forces</span><span class="l-id" lang="id">Alutsista Utama Tentara Nasional Indonesia</span></h1>
+    <p class="dek"><span class="l-en">Principal warships, submarines, tanks, armour, artillery and front-line aircraft of the TNI, in service and on order. Patrol craft and small arms are excluded. Tap any platform for its spec sheet, or select up to three to compare.</span><span class="l-id" lang="id">Kapal perang utama, kapal selam, tank, kendaraan lapis baja, artileri, dan pesawat garis depan TNI, yang aktif maupun dipesan. Kapal patroli dan senjata ringan tidak dicantumkan. Ketuk alutsista untuk melihat spesifikasinya, atau pilih hingga tiga untuk dibandingkan.</span></p>
+  </header>
+
+  <section class="eq-stats" aria-live="polite">
+    <div class="st"><b id="st-shown" data-v="0">0</b><span data-t="shown">Platforms shown</span><small><span class="l-en">of</span><span class="l-id" lang="id">dari</span> <span id="st-total">—</span></small></div>
+    <div class="st"><b id="st-service" data-v="0">0</b><span data-t="inService">In service</span></div>
+    <div class="st st-order"><b id="st-order" data-v="0">0</b><span data-t="onOrder">On order</span></div>
+    <div class="st st-wide"><span class="st-lbl" data-t="byBranch">By branch</span><div id="st-branches" class="st-branches"></div></div>
+  </section>
+
+  <section class="eq-filters" aria-label="Filters" data-aria-en="Filters" data-aria-id="Filter">
+    <div class="tabs eq-tabs" role="tablist">
+      <button type="button" role="tab" data-eqbranch="all" class="active" aria-selected="true" data-t="all">All</button>
+      <button type="button" role="tab" data-eqbranch="Navy" aria-selected="false" data-t="Navy">Navy · TNI-AL</button>
+      <button type="button" role="tab" data-eqbranch="Army" aria-selected="false" data-t="Army">Army · TNI-AD</button>
+      <button type="button" role="tab" data-eqbranch="Air Force" aria-selected="false" data-t="Air Force">Air Force · TNI-AU</button>
+    </div>
+    <div class="eq-row">
+      <div id="eq-cats" class="pills" role="group" aria-label="Category" data-aria-en="Category" data-aria-id="Kategori"></div>
+      <div class="eq-tools">
+        <div class="seg" role="group" aria-label="Status" data-aria-en="Status" data-aria-id="Status">
+          <button type="button" data-status="all" class="active" aria-pressed="true" data-t="stAll">All</button>
+          <button type="button" data-status="service" aria-pressed="false" data-t="service">In Service</button>
+          <button type="button" data-status="order" aria-pressed="false" data-t="order">On Order</button>
+        </div>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="eq-q" type="search" autocomplete="off" placeholder="Search platforms, makers, roles…" aria-label="Search platforms"></label>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-head eq-sh"><span class="eq-count" id="eq-count"></span></div>
+  <div id="eq-grid" class="eq-grid"></div>
+  <p class="eq-note" id="eq-note"></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <div class="foot-logo">TNI <span>WATCH</span></div>
+    <p><span class="l-en">Independent open-source digest. Not affiliated with TNI or the Ministry of Defence. Photos via Wikimedia Commons; credits in each spec sheet.</span><span class="l-id" lang="id">Ringkasan sumber terbuka independen. Tidak berafiliasi dengan TNI atau Kementerian Pertahanan. Foto dari Wikimedia Commons; kredit di setiap lembar spesifikasi.</span></p>
+  </div>
+</footer>
+
+<div id="eq-drawer" class="reader" hidden>
+  <div class="reader-backdrop" data-close></div>
+  <article class="reader-panel eq-drawer" role="dialog" aria-modal="true" aria-labelledby="eq-drawer-title">
+    <button class="reader-close" data-close aria-label="Close" data-aria-en="Close" data-aria-id="Tutup">×</button>
+    <div id="eq-drawer-body"></div>
+  </article>
+</div>
+
+<div id="cmp-tray" class="cmp-tray" hidden>
+  <div class="wrap cmp-inner">
+    <ul id="cmp-chips" class="cmp-chips"></ul>
+    <div class="cmp-btns"><button type="button" id="cmp-clear" class="btn ghost">Clear</button><button type="button" id="cmp-go" class="btn" disabled>Compare</button></div>
+  </div>
+</div>
+
+<div id="cmp-modal" class="reader cmp-modal" hidden>
+  <div class="reader-backdrop" data-close-modal></div>
+  <section class="cmp-panel" role="dialog" aria-modal="true" aria-labelledby="cmp-title">
+    <button class="reader-close" data-close-modal aria-label="Close" data-aria-en="Close" data-aria-id="Tutup">×</button>
+    <span class="eyebrow"><span class="l-en">Compare</span><span class="l-id" lang="id">Bandingkan</span></span>
+    <h2 id="cmp-title">Side-by-side comparison</h2>
+    <div class="cmp-scroll"><table id="cmp-table" class="cmp-table"></table></div>
+  </section>
+</div>
+
+<script src="./lang.js" defer></script>
+<script src="./equipment.js" defer></script>
+</body>
+</html>

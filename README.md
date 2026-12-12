@@ -80,3 +80,14 @@ The update routine merges the new edition into `data/stories.json` (same schema,
 ---
 
 Not affiliated with TNI, Kemhan or any outlet credited. Always check the original source.
+
+## Pages
+
+- `index.html` — weekly news feed (`app.js`, `data/stories.json`).
+- `equipment.html` — interactive guide to the TNI's major equipment (`equipment.js`, `data/equipment.json`): branch / category / status filters, bilingual search, spec drawer and 2–3 item compare.
+- `about.html` — about, editorial standards, privacy policy, disclaimer and contact.
+- `lang.js` — shared EN | ID toggle for the secondary pages (same `tni-watch-lang` localStorage key and `?lang=` override as the news page).
+
+### `data/equipment.json`
+
+Top level: {updated, note_en, note_id, platforms[]}. Each platform has id, branch (Navy | Army | Air Force), category (submarines | frigates | amphibious | tanks | armour | artillery | fighters | transports | trainers), name, cls, status (service | order), inService, onOrder, count_en/id, origin_en/id, manufacturer, role_en/id, units?, summary_en/id, specs{}, key[], ref, image, imageAlt, imageCredit, imageSource, context?. Only major platforms are listed (no patrol craft or small arms). Photos are in `assets/equipment/<id>.jpg`; context: true marks a class photo that isn't an Indonesian unit.

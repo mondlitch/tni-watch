@@ -29,13 +29,16 @@
 <header class="masthead">
   <div class="wrap mast-inner">
     <div class="flagbar" aria-hidden="true"><span></span><span></span></div>
-    <div class="mast-text">
-      <div class="logo-row">
-        <h1 class="logo"><a href="./">TNI <span>WATCH</span></a></h1>
-        <div class="lang" id="lang-toggle" role="group" aria-label="Language" data-i18n-attr="aria-label:langLabel">
-          <button type="button" data-lang="en" class="active" aria-pressed="true" lang="en" title="English">EN</button>
-          <button type="button" data-lang="id" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
-        </div>
+    <div class="mast-text mast-grid">
+      <h1 class="logo"><a href="./">TNI <span>WATCH</span></a></h1>
+      <nav class="pages" aria-label="Site sections" data-aria-en="Site sections" data-aria-id="Bagian situs">
+        <a href="./" class="active" aria-current="page"><span class="l-en">News</span><span class="l-id" lang="id">Berita</span></a>
+        <a href="./equipment.html"><span class="l-en">Equipment</span><span class="l-id" lang="id">Alutsista</span></a>
+        <a href="./about.html"><span class="l-en">About</span><span class="l-id" lang="id">Tentang</span></a>
+      </nav>
+      <div class="lang" id="lang-toggle" role="group" aria-label="Language" data-i18n-attr="aria-label:langLabel">
+        <button type="button" data-lang="en" class="active" aria-pressed="true" lang="en" title="English">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
       </div>
       <p class="tagline"><span data-i18n="tagline">Indonesian Defence &amp; Military Watch</span> <span class="branches" data-i18n="branches">· Army · Navy · Air Force</span></p>
     </div>

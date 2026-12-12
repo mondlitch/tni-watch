@@ -30,6 +30,8 @@ No framework, no build step. All paths are relative, so it works from a domain r
       "lead": true,                // lead stories fill the front-page hero (1 main + 4 secondary)
       "headline": "…",
       "summary": "…",              // rewritten summary
+      "headline_id": "…",          // Bahasa Indonesia headline (optional, falls back to headline)
+      "summary_id": "…",           // Bahasa Indonesia summary (optional, falls back to summary)
       "source": "Pantau.com",      // outlet name, or "@handle (X)"
       "sourceType": "Outlet",      // "Outlet" | "X"
       "original": "…",             // original headline / post text
@@ -42,6 +44,12 @@ No framework, no build step. All paths are relative, so it works from a domain r
 ```
 
 Stories are sorted newest-first by `sortKey`. The first five `lead: true` stories (by date) make up the hero.
+
+## Languages (EN | ID)
+
+A compact **EN | ID** toggle in the masthead switches the whole UI between English and Bahasa Indonesia. The choice is saved in `localStorage` (key `tni-watch-lang`, default `en`) and `<html lang>` updates to match; `?lang=id` / `?lang=en` in the URL overrides it. UI strings live in the `I18N` table at the top of `app.js`.
+
+Each story carries optional Indonesian text in `headline_id` and `summary_id` (same facts, natural journalistic Bahasa Indonesia). If either is missing the site falls back to the English `headline` / `summary`. Search matches both languages. The weekly update should write both language versions for new stories.
 
 ## Rolling archive (1 year)
 

@@ -13,47 +13,53 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<a class="skip" href="#feed">Skip to stories</a>
+<a class="skip" href="#feed" data-i18n="skip">Skip to stories</a>
 
 <div class="edition-strip">
   <div class="wrap strip-inner">
-    <span class="item"><b class="lbl">Edition</b> <span class="val" id="ed-updated">—</span></span>
+    <span class="item"><b class="lbl" data-i18n="edition">Edition</b> <span class="val" id="ed-updated">—</span></span>
     <span class="sep cov-sep" aria-hidden="true"></span>
-    <span class="item cov"><b>Coverage</b> <span class="val" id="ed-window">—</span></span>
+    <span class="item cov"><b data-i18n="coverage">Coverage</b> <span class="val" id="ed-window">—</span></span>
     <span class="sep" aria-hidden="true"></span>
-    <span class="item"><span class="val"><span id="ed-count">0</span> stories<span id="ed-week" class="wk"></span></span></span>
-    <span class="live"><i class="dot" aria-hidden="true"></i> <span class="lg">Auto-Updated Weekly</span><span class="sh">Updated Weekly</span></span>
+    <span class="item"><span class="val"><span id="ed-count">0</span> <span data-i18n="stories">stories</span><span id="ed-week" class="wk"></span></span></span>
+    <span class="live"><i class="dot" aria-hidden="true"></i> <span class="lg" data-i18n="liveLg">Auto-Updated Weekly</span><span class="sh" data-i18n="liveSh">Updated Weekly</span></span>
   </div>
 </div>
 
 <header class="masthead">
   <div class="wrap mast-inner">
     <div class="flagbar" aria-hidden="true"><span></span><span></span></div>
-    <div>
-      <h1 class="logo"><a href="./">TNI <span>WATCH</span></a></h1>
-      <p class="tagline">Indonesian Defence &amp; Military Intelligence <span class="branches">· Army · Navy · Air Force</span></p>
+    <div class="mast-text">
+      <div class="logo-row">
+        <h1 class="logo"><a href="./">TNI <span>WATCH</span></a></h1>
+        <div class="lang" id="lang-toggle" role="group" aria-label="Language" data-i18n-attr="aria-label:langLabel">
+          <button type="button" data-lang="en" class="active" aria-pressed="true" lang="en" title="English">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
+        </div>
+      </div>
+      <p class="tagline"><span data-i18n="tagline">Indonesian Defence &amp; Military Watch</span> <span class="branches" data-i18n="branches">· Army · Navy · Air Force</span></p>
     </div>
   </div>
 </header>
 
-<nav class="navbar" aria-label="Filters">
+<nav class="navbar" aria-label="Filters" data-i18n-attr="aria-label:filters">
   <div class="wrap nav-inner">
     <div class="tabs" role="tablist" id="branch-tabs">
-      <button role="tab" data-branch="all" class="active" aria-selected="true">All</button>
-      <button role="tab" data-branch="Army" aria-selected="false">Army <small>TNI-AD</small></button>
-      <button role="tab" data-branch="Navy" aria-selected="false">Navy <small>TNI-AL</small></button>
-      <button role="tab" data-branch="Air Force" aria-selected="false">Air Force <small>TNI-AU</small></button>
-      <button role="tab" data-branch="Joint" aria-selected="false">Joint <small>Kemhan</small></button>
+      <button role="tab" data-branch="all" class="active" aria-selected="true"><span data-i18n="tabAll">All</span></button>
+      <button role="tab" data-branch="Army" aria-selected="false"><span data-i18n="tabArmy">Army</span> <small>TNI-AD</small></button>
+      <button role="tab" data-branch="Navy" aria-selected="false"><span data-i18n="tabNavy">Navy</span> <small>TNI-AL</small></button>
+      <button role="tab" data-branch="Air Force" aria-selected="false"><span data-i18n="tabAir">Air Force</span> <small>TNI-AU</small></button>
+      <button role="tab" data-branch="Joint" aria-selected="false"><span data-i18n="tabJoint">Joint</span> <small>Kemhan</small></button>
     </div>
     <div class="nav-tools">
-      <div class="seg" id="type-seg" role="group" aria-label="Source type">
-        <button data-type="all" class="active" aria-pressed="true">All</button>
-        <button data-type="Outlet" aria-pressed="false"><span class="lg">News Outlets</span><span class="sh">Outlets</span></button>
-        <button data-type="X" aria-pressed="false"><span class="lg">X Dispatches</span><span class="sh">X Posts</span></button>
+      <div class="seg" id="type-seg" role="group" aria-label="Source type" data-i18n-attr="aria-label:sourceType">
+        <button data-type="all" class="active" aria-pressed="true" data-i18n="typeAll">All</button>
+        <button data-type="Outlet" aria-pressed="false"><span class="lg" data-i18n="typeOutletLg">News Outlets</span><span class="sh" data-i18n="typeOutletSh">Outlets</span></button>
+        <button data-type="X" aria-pressed="false"><span class="lg" data-i18n="typeXLg">X Dispatches</span><span class="sh" data-i18n="typeXSh">X Posts</span></button>
       </div>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search stories…" autocomplete="off" aria-label="Search stories">
+        <input id="q" type="search" placeholder="Search stories…" autocomplete="off" aria-label="Search stories" data-i18n-attr="placeholder:searchPh,aria-label:searchAria">
       </label>
     </div>
   </div>
@@ -74,11 +80,11 @@
 
     <aside class="sidebar" aria-label="Briefing">
       <div class="panel">
-        <h3 class="panel-title">Edition Breakdown</h3>
+        <h3 class="panel-title" data-i18n="breakdown">Edition Breakdown</h3>
         <div id="breakdown"></div>
       </div>
       <div class="panel">
-        <h3 class="panel-title">Latest X Dispatches</h3>
+        <h3 class="panel-title" data-i18n="wire">Latest X Dispatches</h3>
         <ul id="wire" class="wire"></ul>
       </div>
     </aside>
@@ -88,14 +94,14 @@
 <footer class="footer">
   <div class="wrap foot-inner">
     <div class="foot-logo">TNI <span>WATCH</span></div>
-    <p>Independent digest of public Indonesian defence reporting. Every story links to its original source. Edition <span id="foot-updated"></span> · Refreshed weekly · Not affiliated with TNI or Kemhan.</p>
+    <p id="foot-text"></p>
   </div>
 </footer>
 
 <div id="reader" class="reader" hidden>
   <div class="reader-backdrop" data-close></div>
   <article class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title">
-    <button class="reader-close" data-close aria-label="Close">×</button>
+    <button class="reader-close" data-close aria-label="Close" data-i18n-attr="aria-label:close">×</button>
     <div id="reader-body"></div>
   </article>
 </div>

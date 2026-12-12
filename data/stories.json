@@ -17,7 +17,9 @@
       "image": "./assets/img/army-cenderawasih-standby.jpg",
       "imageAlt": "Army officers and troops of Kodam XVII/Cenderawasih in Papua",
       "imageCredit": "Pantau.com",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "TNI AD siagakan 13.751 prajurit di seluruh Papua setelah kerusuhan",
+      "summary_id": "Kodam XVII/Cenderawasih menyiagakan 13.751 prajurit di 17 kabupaten dan kota di Papua dan Papua Pegunungan untuk membantu memulihkan keamanan pascakerusuhan baru-baru ini. Juru bicara Kodam, Kolonel Tri Purwanto, mengatakan situasi berangsur pulih, tetapi TNI dan Polri tetap siaga. Penempatan itu menyusul kunjungan ke Wamena pada 2 Desember oleh Panglima TNI Jenderal Agus Subiyanto dan Kapolri Jenderal Suyudi Ario Seto."
     },
     {
       "id": "army-adri48-kdkmp",
@@ -34,7 +36,9 @@
       "image": "./assets/img/army-adri48-kdkmp.jpg",
       "imageAlt": "Army vessel ADRI 48 moored at port ahead of its cooperative-equipment delivery",
       "imageCredit": "Kompas.com",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Kapal TNI AD ADRI 48 angkut perlengkapan untuk 941 koperasi desa di Kalimantan",
+      "summary_id": "Kepala Staf Angkatan Darat Jenderal Tandyo Budi memberangkatkan kapal TNI AD ADRI 48 dari Tanjung Priok pada 11 Desember untuk mengirim perabot dan infrastruktur ke 941 gerai Koperasi Desa/Kelurahan Merah Putih (KDKMP) di Kalimantan Barat, Banjarmasin, dan Balikpapan. Ia mengatakan TNI AD membantu perusahaan Agrinas dan Kementerian Koperasi mengatasi keterlambatan pengiriman, serta berharap 941 gerai itu beroperasi bulan ini. Muatan untuk Kalimantan Barat mencakup 110 unit perabot, 50 rak, 201 unit internet, 201 unit CCTV, dan satu truk koperasi."
     },
     {
       "id": "army-wamena-kodam-polda",
@@ -51,7 +55,9 @@
       "image": "./assets/img/army-wamena-kodam-polda.jpg",
       "imageAlt": "Armoured TNI vehicle and security personnel on a street in Wamena, Papua",
       "imageCredit": "Beritasatu",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Pemerintah percepat pembentukan Kodam dan Polda baru di Wamena",
+      "summary_id": "Pemerintah mempercepat pembentukan Komando Daerah Militer (Kodam) dan Kepolisian Daerah (Polda) untuk Papua Pegunungan yang berpusat di Wamena, wilayah yang disebut pejabat sebagai pusat kerusuhan yang kerap terjadi. Kepala Badan Komunikasi Pemerintah Syahganda Nainggolan mengatakan rencana itu dibahas bersama menteri dalam negeri, gubernur, dan pimpinan TNI-Polri di Sentani pada 8 Desember. Pemerintah ingin wilayah itu tenang pada Natal 2026 dan Tahun Baru 2027."
     },
     {
       "id": "army-hari-juang-manado",
@@ -68,7 +74,9 @@
       "image": "./assets/img/army-hari-juang-manado.jpg",
       "imageAlt": "Army personnel assembled for the Hari Juang TNI-AD prayer gathering in Manado",
       "imageCredit": "Manado News",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Jelang Hari Juang TNI AD, Pangdam XIII/Merdeka soroti risiko geopolitik dan proyek desa",
+      "summary_id": "Kodam XIII/Merdeka menggelar doa bersama di Manado pada 11 Desember menjelang Hari Juang TNI AD pada 15 Desember, yang memperingati berdirinya TNI AD pada 1945. Pangdam Mayor Jenderal Anggit Exton Yustiawan menyebut konflik global dan terganggunya pasokan energi sebagai tekanan bagi Indonesia, serta menyinggung dukungan TNI AD untuk koperasi desa, jembatan, sumur bor, dan program renovasi rumah. Ia juga mengingatkan bahwa ancaman bisa datang dari dalam negeri, termasuk kerusuhan dan ketidakstabilan politik."
     },
     {
       "id": "army-x-padang-brahrang",
@@ -85,7 +93,9 @@
       "image": "./assets/img/army-x-padang-brahrang.jpg",
       "imageAlt": "Video still from the Army post on the operational Merah Putih cooperative in Padang Brahrang village",
       "imageCredit": "@tni_ad on X",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Akun resmi TNI AD tunjukkan koperasi desa Padang Brahrang siap beroperasi",
+      "summary_id": "Akun X resmi TNI AD mengunggah video pada 11 Desember yang menyebut koperasi desa di Padang Brahrang siap beroperasi. Unggahan itu bagian dari upaya TNI AD yang lebih luas untuk menjalankan koperasi Merah Putih, program yang sama dengan pengiriman ADRI 48 ke Kalimantan."
     },
     {
       "id": "navy-five-marine-battalions",
@@ -102,7 +112,9 @@
       "image": "./assets/img/navy-five-marine-battalions.jpg",
       "imageAlt": "Navy officers and marines at the naming ceremony for KRI Prabu Siliwangi-321",
       "imageCredit": "ANTARA News Sumsel",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "TNI AL kerahkan lima batalion Marinir ke Papua dan buka pangkalan bagi pengungsi",
+      "summary_id": "Kepala Staf Angkatan Laut Laksamana Muhammad Ali mengatakan lima batalion Marinir kini bertugas di Papua untuk melindungi warga dari kemungkinan kerusuhan susulan dan memberikan layanan, termasuk kesehatan. Ia menyampaikannya kepada wartawan di atas KRI Prabu Siliwangi-321 di Tanjung Priok pada 9 Desember, dan menyebut seluruh komandan pangkalan TNI AL di Papua telah diperintahkan menyediakan tempat berlindung, sementara Pangkalan Katapop di Sorong sudah menampung pengungsi."
     },
     {
       "id": "navy-marines-teach-papua",
@@ -119,7 +131,9 @@
       "image": "./assets/img/navy-marines-teach-papua.jpg",
       "imageAlt": "Armoured vehicle and personnel on a street in Papua during the security and education push",
       "imageCredit": "Kompas.com",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Marinir akan menggantikan guru yang meninggalkan Papua",
+      "summary_id": "Menteri Pendidikan Abdul Mu'ti mengatakan satu tim Korps Marinir telah dikirim ke Papua untuk misi keamanan, perdamaian, dan pendidikan, sebagai langkah sementara menggantikan guru yang pergi akibat kerusuhan. Marinir akan memberikan pengajaran dari tingkat sekolah dasar hingga sekolah menengah atas. Di sisi lain, anggota dewan meminta agar Papua diperlakukan sebagai daerah darurat pendidikan."
     },
     {
       "id": "navy-sriwijaya-bases",
@@ -136,7 +150,9 @@
       "image": "./assets/img/navy-sriwijaya-bases.jpg",
       "imageAlt": "Navy personnel in uniform at the KRI Prabu Siliwangi-321 naming ceremony",
       "imageCredit": "ANTARA News",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Kapal induk KRI Sriwijaya-100 akan punya pangkalan tambahan di Natuna dan Ambon",
+      "summary_id": "TNI AL berencana membangun dua lokasi sandar khusus tambahan untuk kapal induk KRI Sriwijaya-100, di Selat Lampa, wilayah Natuna, dan di Ambon, kata Laksamana Muhammad Ali pada 9 Desember. Pangkalan utama kapal induk di Pesawaran, Lampung, telah rampung 90 persen, dengan pipa bahan bakar dan tangki penyimpanan di lokasi masih dipasang. Dermaga akan diperpanjang agar kapal perang lain juga dapat memakai pangkalan itu."
     },
     {
       "id": "navy-ksal-smuggling",
@@ -153,7 +169,9 @@
       "image": "./assets/img/navy-ksal-smuggling.jpg",
       "imageAlt": "Navy chief of staff reviewing a line of Marines in red berets",
       "imageCredit": "Pantau.com",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "KSAL akui armada tak bisa jaga semua jalur laut, serukan upaya bersama cegah penyelundupan",
+      "summary_id": "Usai upacara Hari Armada ke-81 TNI AL di atas KRI Sriwijaya-100 pada 5 Desember, Laksamana Muhammad Ali mengatakan TNI AL akan memperdalam koordinasi dengan Bakamla, Kementerian Kelautan dan Perikanan, kepolisian, dan bea cukai untuk menghentikan penyelundupan, under-invoicing, dan transfer pricing. Ia mengakui jumlah kapal perang TNI AL saat ini belum cukup untuk menjaga seluruh jalur laut resmi maupun tidak resmi di Indonesia."
     },
     {
       "id": "navy-carat-2026",
@@ -170,7 +188,9 @@
       "image": "./assets/img/navy-carat-2026.jpg",
       "imageAlt": "A US Navy P-8A Poseidon maritime patrol aircraft taking off",
       "imageCredit": "U.S. Navy photo via Wikimedia Commons (context photo: P-8A Poseidon)",
-      "imageType": "context"
+      "imageType": "context",
+      "headline_id": "CARAT Indonesia 2026 ditutup di Surabaya setelah lima hari latihan",
+      "summary_id": "TNI AL dan Armada ke-7 AS menutup latihan Cooperation Afloat Readiness and Training (CARAT) Indonesia ke-32 dengan upacara di Surabaya pada 29 November. Pihak AS membawa pesawat patroli P-8A Poseidon dan kapal penanggulangan ranjau USS Warrior; TNI AL menurunkan tiga korvet kelas Sigma dan kapal penanggulangan ranjau kelas Fani. Latihan itu juga mencakup penjinakan bahan peledak, penyelaman penyelamatan, dan spesialis siber."
     },
     {
       "id": "navy-ksr-x33-geledek",
@@ -187,7 +207,9 @@
       "image": "./assets/img/navy-ksr-x33-geledek.jpg",
       "imageAlt": "The KSR-X33 Geledek missile-armed unmanned surface vessel on sea trials",
       "imageCredit": "Naval News",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "TNI AL terima kapal serang tanpa awak berkemampuan rudal 58 knot pertamanya",
+      "summary_id": "North Sea Boats menyerahkan Light Attack Craft KSR X33 pertama kepada TNI AL pada 25 November. Kini bertugas sebagai Patkamla Geledek, kapal serat karbon sepanjang 20 meter itu dapat beroperasi dengan awak maupun tanpa awak, mencapai 58 knot dalam uji coba dari persyaratan 50 knot, dan dikonfigurasi untuk dua rudal antikapal dengan jangkauan yang dilaporkan hingga 300 km. Jenis rudalnya belum diungkap. Tiga varian lebih besar berkemampuan empat rudal dipesan untuk dikirim pada 2027."
     },
     {
       "id": "air-wamena-evacuation",
@@ -204,7 +226,9 @@
       "image": "./assets/img/air-wamena-evacuation.jpg",
       "imageAlt": "Evacuees and military personnel beside a TNI-AU transport aircraft during the Wamena evacuation",
       "imageCredit": "JawaPos.com",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Armada Hercules TNI AU telah terbangkan 4.681 orang keluar dari Wamena dan Oksibil",
+      "summary_id": "Tiga pesawat C-130 Hercules dari Skadron Udara 31, 32, dan 33 mengevakuasi 1.150 orang dari Wamena dan Oksibil ke Jayapura pada gelombang penerbangan terbaru, sehingga total kumulatif TNI AU mencapai 4.681 orang. Sekitar 554 pengungsi berlindung di Lanud Silas Papare. Antara melaporkan 3.489 orang telah dipindahkan hingga 7 Desember, dan TNI AU juga menjalankan tim pemulihan trauma di Wamena."
     },
     {
       "id": "air-silas-papare-shelter",
@@ -221,7 +245,9 @@
       "image": "./assets/img/air-silas-papare-shelter.jpg",
       "imageAlt": "Displaced Wamena residents resting in a temporary shelter at Silas Papare air base",
       "imageCredit": "@_TNIAU on X",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Lanud Silas Papare tampung 662 pengungsi dan salurkan 18 ton bantuan",
+      "summary_id": "Dalam pembaruan di akun resminya, TNI AU menyebut dua pesawat Hercules dari Skadron 33 dan 31 mengangkut masing-masing 130 dan 176 orang ke Jayapura pada 9 Desember, total 306 orang. Lanud Silas Papare menampung 662 pengungsi di venue softball dan bisbolnya, dan posko bantuan kemanusiaannya telah menghimpun serta menyalurkan 18.310 kilogram bahan pokok, perlengkapan lapangan, air, obat-obatan, dan pakaian."
     },
     {
       "id": "air-pc21-order",
@@ -238,7 +264,9 @@
       "image": "./assets/img/air-pc21-order.jpg",
       "imageAlt": "A red Pilatus PC-21 turboprop trainer flying over a city skyline",
       "imageCredit": "Aviation International News",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Indonesia pesan 12 pesawat latih PC-21 versi terbaru sebagai pelanggan peluncur",
+      "summary_id": "TNI AU memesan 12 pesawat latih turboprop Pilatus PC-21 dan menjadi pelanggan peluncur (launch customer) Next Level Training System yang ditingkatkan, dengan layar kokpit area lebar yang dirancang menyerupai pesawat tempur modern. Pengiriman dijadwalkan mulai 2029. Pesawat itu kemungkinan akan berpangkalan di dekat Yogyakarta, dan tipe ini kemungkinan menggantikan KT-1B. Kontrak untuk 12 pesawat latih lanjut Leonardo M-346FA Block 20 telah ditandatangani pada Juli."
     },
     {
       "id": "air-philindo-jade",
@@ -255,7 +283,9 @@
       "image": "./assets/img/air-philindo-jade.jpg",
       "imageAlt": "Air Force personnel in formation at a ceremony, Indonesia Defense branding",
       "imageCredit": "Indonesia Defense Magazine",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "TNI AU dan Angkatan Udara Filipina jajaki latihan bersama pada 2028",
+      "summary_id": "Pada Philippine-Indonesia Joint Air Defense Engagement (PHILINDO JADE) pertama, yang digelar di Filipina pada 23–26 November, Angkatan Udara Filipina menyatakan ingin mengamati latihan Elang Thainesia di Manado dan mengusulkan membawa pesawat Super Tucano. Pembicaraan itu membuka peluang latihan bersama pada 2028 dan membahas keselamatan penerbangan, logistik, dan kedokteran penerbangan."
     },
     {
       "id": "air-sekkau-a119",
@@ -272,7 +302,9 @@
       "image": "./assets/img/air-sekkau-a119.jpg",
       "imageAlt": "Air Force Staff and Command School graduation ceremony hall at Jakarta",
       "imageCredit": "@_TNIAU on X",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Sekkau TNI AU luluskan 127 perwira, termasuk siswa asing",
+      "summary_id": "Sekolah Staf dan Komando (Sekkau) TNI AU menutup Kelas A-119 dan Kelas Penyetaraan A-2 di Jakarta pada 3 Desember, dengan meluluskan 127 perwira. Dari 103 lulusan A-119, terdapat 97 perwira TNI AU, empat perwira TNI AD, dan dua dari Malaysia dan Filipina. Tesis terbaik mengkaji pemangkasan waktu perputaran (turnaround) F-16 Skadron Udara 16 untuk meningkatkan jumlah sorti."
     },
     {
       "id": "joint-qatar",
@@ -289,7 +321,9 @@
       "image": "./assets/img/joint-qatar.jpg",
       "imageAlt": "Indonesian and Qatari officials meeting in a formal reception room",
       "imageCredit": "ANTARA News",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Menhan Sjafrie sepakati kerja sama kesehatan militer dan pelatihan dengan Qatar",
+      "summary_id": "Menteri Pertahanan Sjafrie Sjamsoeddin bertemu Wakil Perdana Menteri sekaligus Menteri Pertahanan Qatar Sheikh Saoud bin Abdulrahman Al Thani di Doha pada 8 Desember. Kedua pihak sepakat menjajaki kerja sama di bidang layanan kesehatan militer dan pelatihan pasukan. Qatar menyatakan akan menerima tenaga medis Indonesia untuk pendidikan dan pelatihan serta mendorong lebih banyak kursi studi bagi personel TNI dari ketiga matra. Belum ada tanggal mulai yang disebutkan."
     },
     {
       "id": "joint-belarus",
@@ -306,7 +340,9 @@
       "image": "./assets/img/joint-belarus.jpg",
       "imageAlt": "Indonesian defence delegation in talks in Belarus",
       "imageCredit": "Kompas.com",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Sjafrie kunjungi perusahaan satelit dan kedirgantaraan Belarus pada lawatan lanjutan",
+      "summary_id": "Melanjutkan lawatannya setelah Qatar, Sjafrie mengunjungi Paleng di Minsk pada 9 Desember, perusahaan Belarus yang bergerak di bidang sistem elektro-optik, industri pertahanan, serta teknologi satelit dan kedirgantaraan. Ia juga mengunjungi Institut Militer Universitas Kedokteran Negeri Belarus untuk menjajaki pelatihan spesialis bagi dokter militer di bidang kardiologi, penyakit dalam, dan bedah. Ia menyebut kunjungan itu bagian dari upaya Indonesia mewujudkan kemandirian industri pertahanan."
     },
     {
       "id": "joint-sesko",
@@ -323,7 +359,9 @@
       "image": "./assets/img/joint-sesko.jpg",
       "imageAlt": "Video still from the Puspen TNI post on the SESKO TNI education programme",
       "imageCredit": "@Puspen_TNI on X",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Panglima TNI tutup pendidikan Sesko untuk 174 perwira siswa dari tiga matra",
+      "summary_id": "Jenderal Agus Subiyanto secara resmi menutup Pendidikan Reguler (Dikreg) LVI di Sekolah Staf dan Komando (Sesko) TNI di Bandung pada 10 Desember. Sebanyak 174 perwira siswa terdiri dari 89 dari TNI AD, 51 dari TNI AL, dan 34 dari TNI AU."
     },
     {
       "id": "joint-imports-124",
@@ -340,7 +378,9 @@
       "image": "./assets/img/joint-imports-124.jpg",
       "imageAlt": "Rafale fighter jets and munitions displayed on an Indonesian air base apron",
       "imageCredit": "CNBC Indonesia",
-      "imageType": "source"
+      "imageType": "source",
+      "headline_id": "Kemhan bela lonjakan impor alutsista 124 persen",
+      "summary_id": "Kementerian Pertahanan menyatakan impor peralatan pertahanan naik 124 persen secara tahunan hingga Agustus 2026 karena sistem terbaru belum dapat dibuat di Indonesia. Kepala Biro Informasi Pertahanan Brigjen Rico Ricardo Sirait mengatakan pembelian dari luar negeri harus disertai kandungan lokal dan kewajiban offset, yang ia sebut sebagai investasi strategis bagi industri dalam negeri dan akan mengurangi ketergantungan seiring waktu. Kenaikan itu menuai sorotan dari Center of Reform on Economics (CORE)."
     }
   ]
 }

@@ -235,3 +235,32 @@ body.noscroll{overflow:hidden}
 .more-btn:hover{background:var(--red);color:#fff}
 .bd-sub{border-top:0;margin-top:2px;padding-top:0}
 @media (max-width:560px){.edition-strip .wk{display:none}.more-btn{width:100%}}
+
+/* Language toggle (EN | ID) */
+.mast-text{flex:1;min-width:0}
+.logo-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.lang{display:inline-flex;flex:none;border:1px solid var(--red);border-radius:4px;overflow:hidden;background:#fff}
+.lang button{border:0;background:#fff;color:var(--red);font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 12px;line-height:1.2;min-width:40px}
+.lang button + button{border-left:1px solid var(--red)}
+.lang button:hover{background:var(--red-soft)}
+.lang button.active{background:var(--red);color:#fff}
+.lang button:focus-visible{outline-offset:-3px}
+@media (max-width:560px){
+  .lang button{padding:5px 10px;font-size:11.5px;min-width:36px}
+}
+
+/* Narrow phones: keep strip + masthead on one line (EN and ID) */
+@media (max-width:560px){
+  html[lang="id"] .strip-inner .item:has(#ed-count),html[lang="id"] .strip-inner .sep:not(.cov-sep){display:none}
+}
+@media (max-width:380px){
+  .edition-strip{font-size:11px}
+  .strip-inner{gap:0 10px}
+  .live{letter-spacing:.02em;font-size:9.5px;gap:5px}
+  .logo{font-size:30px}
+  .lang button{padding:5px 8px;min-width:32px}
+  .mast-inner{gap:10px}
+}
+
+@media (max-width:900px){.strip-inner .cov,.strip-inner .cov-sep{display:none}}
+@media (max-width:380px){.strip-inner .item:has(#ed-count),.strip-inner .sep:not(.cov-sep){display:none}}

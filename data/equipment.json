@@ -1,5 +1,5 @@
 {
- "updated": "12 Dec 2026",
+ "updated": "13 Dec 2026",
  "note_en": "Covers the TNI's ships, submarines, armour, artillery, missiles, air defence, aircraft, helicopters and drones — everything except small arms. Fleet counts are best public estimates as of December 2026 (official, manufacturer and open sources); 'Planned' marks MoUs, reported deals or programmes without a confirmed firm contract. Specifications are approximate.",
  "note_id": "Mencakup kapal, kapal selam, kendaraan lapis baja, artileri, rudal, pertahanan udara, pesawat, helikopter, dan drone TNI — semuanya kecuali senjata ringan. Jumlah armada adalah perkiraan publik terbaik per Desember 2026 (sumber resmi, produsen, dan terbuka); 'Direncanakan' menandai MoU, kesepakatan yang dilaporkan, atau program tanpa kontrak pasti yang terkonfirmasi. Spesifikasi bersifat perkiraan.",
  "platforms": [
@@ -3010,16 +3010,16 @@
    "status": "service",
    "inService": 9,
    "onOrder": 0,
-   "count_en": "~9 in service",
-   "count_id": "~9 aktif",
+   "count_en": "9 (5 Mi-35P + 4 Mi-35M)",
+   "count_id": "9 (5 Mi-35P + 4 Mi-35M)",
    "origin_en": "Russia",
    "origin_id": "Rusia",
    "manufacturer": "Rostvertol",
    "role_en": "Assault helicopter",
    "role_id": "Helikopter serbu",
    "units": "Penerbad",
-   "summary_en": "Russian gunships with a twin 30 mm cannon, rockets and Ataka anti-tank missiles, complementing the AH-64E.",
-   "summary_id": "Helikopter serbu Rusia dengan kanon ganda 30 mm, roket, dan rudal antitank Ataka, melengkapi AH-64E.",
+   "summary_en": "Russian gunships with a twin 30 mm cannon, rockets and Ataka anti-tank missiles, complementing the AH-64E. Fleet: 5 Mi-35P + 4 Mi-35M (incl. 2 Mi-35M delivered in 2026).",
+   "summary_id": "Helikopter serbu Rusia dengan kanon ganda 30 mm, roket, dan rudal antitank Ataka, melengkapi AH-64E. Armada: 5 Mi-35P + 4 Mi-35M (termasuk 2 Mi-35M tiba 2026).",
    "specs": {
     "speed": {
      "en": "320 km/h max · 270 km/h cruise",
@@ -3086,10 +3086,10 @@
    "name": "Mi-17V-5",
    "cls": "Medium transport helicopter",
    "status": "service",
-   "inService": 11,
+   "inService": 10,
    "onOrder": 0,
-   "count_en": "c. 11 in service",
-   "count_id": "sekitar 11 aktif",
+   "count_en": "10 in service",
+   "count_id": "10 aktif",
    "origin_en": "Russia",
    "origin_id": "Rusia",
    "manufacturer": "Kazan Helicopters",
@@ -4564,8 +4564,8 @@
    "role_en": "Light transport",
    "role_id": "Pesawat angkut ringan",
    "units": "Skadron Udara 4",
-   "summary_en": "PTDI-built light transports for short strips, aerial photography and cloud seeding.",
-   "summary_id": "Pesawat angkut ringan buatan PTDI untuk landasan pendek, foto udara, dan modifikasi cuaca.",
+   "summary_en": "PTDI-built light transports for short strips, aerial photography and cloud seeding. The Army (TNI-AD) also operates 6 NC212-100/-220M transports.",
+   "summary_id": "Pesawat angkut ringan buatan PTDI untuk landasan pendek, foto udara, dan modifikasi cuaca. TNI-AD juga mengoperasikan 6 pesawat angkut NC212-100/-220M.",
    "specs": {
     "payload": "~2.8 t",
     "range": {
@@ -5341,6 +5341,2431 @@
    "imageCredit": "ZReW / Wikimedia Commons (CC BY 3.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:PUNA_Wulung_sedang_lepas_landas..jpg",
    "imageAlt": "Wulung & Aerostar"
+  },
+  {
+   "id": "altay",
+   "branch": "Army",
+   "category": "tanks",
+   "name": "BMC Altay",
+   "cls": "Main battle tank",
+   "status": "planned",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "100 reported (unconfirmed)",
+   "count_id": "100 dilaporkan (belum terkonfirmasi)",
+   "origin_en": "Türkiye",
+   "origin_id": "Turki",
+   "manufacturer": "BMC",
+   "role_en": "Main battle tank",
+   "role_id": "Tank tempur utama",
+   "units": "TNI-AD (prospective)",
+   "summary_en": "Turkish third-generation MBT. Indonesian media in Oct 2025 reported a 100-tank purchase based on a social-media post; no signed contract has been confirmed (Qatar is the only confirmed export customer), so it is listed as planned.",
+   "summary_id": "MBT generasi ketiga Turki. Media Indonesia pada Okt 2025 melaporkan pembelian 100 unit berdasarkan unggahan media sosial; belum ada kontrak resmi yang terkonfirmasi (Qatar satu-satunya pembeli ekspor yang pasti), sehingga dicatat sebagai rencana.",
+   "specs": {
+    "weight": "~65 t",
+    "speed": {
+     "en": "~65 km/h (road)",
+     "id": "~65 km/jam (jalan)"
+    },
+    "crew": "4",
+    "armament": {
+     "en": "120 mm L/55 smoothbore, 7.62 mm coax MG, 12.7 mm RWS",
+     "id": "Smoothbore 120 mm L/55, SMB koaksial 7,62 mm, RWS 12,7 mm"
+    },
+    "range": {
+     "en": "~450 km",
+     "id": "~450 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/altay.jpg",
+   "imageCredit": "Emir GEÇİR / Wikimedia Commons (CC0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Altay_Tank.jpg",
+   "imageAlt": "BMC Altay",
+   "tank": {
+    "cls": "mbt",
+    "sprite": "altay",
+    "lenM": 10.3,
+    "gunMm": 120,
+    "gun": {
+     "en": "120 mm L/55 smoothbore (MKE)",
+     "id": "Smoothbore 120 mm L/55 (MKE)"
+    },
+    "ammo": "APFSDS / HE",
+    "autoloader": false,
+    "weightT": 65,
+    "kmh": 65,
+    "rangeKm": 450,
+    "armour": 4,
+    "armourName": {
+     "en": "Modular composite + AKKOR active protection",
+     "id": "Komposit modular + proteksi aktif AKKOR"
+    },
+    "fcs": 3,
+    "fcsName": {
+     "en": "Aselsan Volkan-III hunter-killer FCS, thermal + laser rangefinder",
+     "id": "FCS hunter-killer Aselsan Volkan-III, termal + pengukur jarak laser"
+    },
+    "mg": {
+     "en": "7.62 mm coax + 12.7 mm RWS",
+     "id": "Koaksial 7,62 mm + RWS 12,7 mm"
+    },
+    "smoke": true,
+    "amphib": false,
+    "crew": 4,
+    "src": "CNBC Indonesia 30 Oct 2025 (reported, via Instagram); Envanter Medya May 2026 (Qatar first export; Indonesia only \"interested\"); Wikipedia Altay (65 t, 120 mm L/55, 65 km/h, 450 km)"
+   }
+  },
+  {
+   "id": "tarantula",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Hanwha Tarantula (Black Fox 6×6)",
+   "cls": "Amphibious fire-support vehicle",
+   "status": "service",
+   "inService": 22,
+   "onOrder": 0,
+   "count_en": "22 in service",
+   "count_id": "22 aktif",
+   "origin_en": "South Korea",
+   "origin_id": "Korea Selatan",
+   "manufacturer": "Hanwha Aerospace (Doosan DST)",
+   "role_en": "Fire-support vehicle",
+   "role_id": "Kendaraan bantuan tembakan",
+   "units": "Kavaleri",
+   "summary_en": "Korean 6×6 amphibious fire-support vehicles with a Cockerill 90 mm turret, used by Army cavalry units since 2014.",
+   "summary_id": "Kendaraan bantuan tembakan amfibi 6×6 Korea dengan turet Cockerill 90 mm, dipakai satuan kavaleri sejak 2014.",
+   "specs": {
+    "weight": "~20 t",
+    "speed": {
+     "en": "100 km/h (road)",
+     "id": "100 km/jam (jalan)"
+    },
+    "crew": "3 crew",
+    "armament": {
+     "en": "90 mm Cockerill CSE 90LP + 7.62 mm coax",
+     "id": "Cockerill CSE 90LP 90 mm + koaksial 7,62 mm"
+    },
+    "range": {
+     "en": "800 km",
+     "id": "800 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/tarantula.jpg",
+   "imageCredit": "AWG97 / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:6x6_Doosan_Tarantula_Amphibious_Armored_Fighting_Vehicles.jpg",
+   "imageAlt": "Hanwha Tarantula (Black Fox 6×6)",
+   "apc": {
+    "lenM": 7.4,
+    "drive": "wheeled",
+    "troops": 0,
+    "crew": 3,
+    "kmh": 100,
+    "rangeKm": 800,
+    "weightT": 20,
+    "armour": 2,
+    "armourName": {
+     "en": "Welded steel hull (STANAG 4569 class)",
+     "id": "Lambung baja las (kelas STANAG 4569)"
+    },
+    "armament": {
+     "en": "90 mm Cockerill CSE 90LP + 7.62 mm coax",
+     "id": "Cockerill CSE 90LP 90 mm + koaksial 7,62 mm"
+    },
+    "arm": 4,
+    "amphib": true,
+    "src": "Wikipedia Hanwha Tarantula / Doosan Black Fox (3 crew, ~20 t, 100 km/h, 10 km/h water, 800 km, 90 mm)",
+    "sprite": "tarantula",
+    "wheels": 6,
+    "waterKmh": 10
+   }
+  },
+  {
+   "id": "vab",
+   "branch": "Army",
+   "category": "armour",
+   "name": "VAB (Véhicule de l'Avant Blindé)",
+   "cls": "Armoured personnel carrier",
+   "status": "service",
+   "inService": 50,
+   "onOrder": 0,
+   "count_en": "50 in service",
+   "count_id": "50 aktif",
+   "origin_en": "France",
+   "origin_id": "Prancis",
+   "manufacturer": "Renault Trucks Defense",
+   "role_en": "Armoured personnel carrier",
+   "role_id": "Pengangkut personel lapis baja",
+   "units": "Infantry / UN contingents",
+   "summary_en": "French 4×4 APCs, many used by Indonesian peacekeeping contingents (Garuda) in Lebanon.",
+   "summary_id": "APC 4×4 Prancis, banyak dipakai kontingen Garuda di Lebanon.",
+   "specs": {
+    "weight": "~13.8 t",
+    "speed": {
+     "en": "92 km/h (road)",
+     "id": "92 km/jam (jalan)"
+    },
+    "crew": "2 crew + 10 troops",
+    "armament": {
+     "en": "12.7 mm or 7.62 mm MG",
+     "id": "SMB 12,7 mm atau SMU 7,62 mm"
+    },
+    "range": {
+     "en": "1000 km",
+     "id": "1000 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/vab.jpg",
+   "imageCredit": "Chin Yu Chu / Wikimedia Commons (CC BY-SA 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:V%C3%A9hicule_de_l%27Avant_Blind%C3%A9_(Brunei_2024)_03.jpg",
+   "imageAlt": "VAB (Véhicule de l'Avant Blindé)",
+   "apc": {
+    "lenM": 5.98,
+    "drive": "wheeled",
+    "troops": 10,
+    "crew": 2,
+    "kmh": 92,
+    "rangeKm": 1000,
+    "weightT": 13.8,
+    "armour": 1,
+    "armourName": {
+     "en": "Welded steel (small-arms / splinter)",
+     "id": "Baja las (tahan peluru kecil / serpihan)"
+    },
+    "armament": {
+     "en": "12.7 mm or 7.62 mm MG",
+     "id": "SMB 12,7 mm atau SMU 7,62 mm"
+    },
+    "arm": 2,
+    "amphib": true,
+    "src": "Wikipedia VAB (2 crew + 10, 13.8 t, 92 km/h, 7 km/h water, 1,000 km)",
+    "sprite": "vab",
+    "wheels": 4,
+    "waterKmh": 7
+   }
+  },
+  {
+   "id": "v-150",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Cadillac Gage Commando V-150",
+   "cls": "4×4 armoured car",
+   "status": "service",
+   "inService": 58,
+   "onOrder": 0,
+   "count_en": "58 in service",
+   "count_id": "58 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Cadillac Gage",
+   "role_en": "Armoured car / APC",
+   "role_id": "Panser / APC",
+   "units": "Kavaleri",
+   "summary_en": "Vietnam-era US amphibious armoured cars, still used by cavalry units after local refurbishment.",
+   "summary_id": "Panser amfibi AS era Vietnam yang masih dipakai satuan kavaleri setelah peremajaan lokal.",
+   "specs": {
+    "weight": "~9.8 t",
+    "speed": {
+     "en": "88 km/h (road)",
+     "id": "88 km/jam (jalan)"
+    },
+    "crew": "3 crew + 9 troops",
+    "armament": {
+     "en": "Twin 7.62 mm / 12.7 mm turret MG",
+     "id": "Turet SMB 7,62 mm ganda / 12,7 mm"
+    },
+    "range": {
+     "en": "643 km",
+     "id": "643 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/v-150.jpg",
+   "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:V-150_TNI-AD_2025_TNI_Fair_210925.jpg",
+   "imageAlt": "Cadillac Gage Commando V-150",
+   "apc": {
+    "lenM": 5.69,
+    "drive": "wheeled",
+    "troops": 9,
+    "crew": 3,
+    "kmh": 88,
+    "rangeKm": 643,
+    "weightT": 9.8,
+    "armour": 1,
+    "armourName": {
+     "en": "Cadaloy high-hardness steel 6–8 mm",
+     "id": "Baja keras Cadaloy 6–8 mm"
+    },
+    "armament": {
+     "en": "Twin 7.62 mm / 12.7 mm turret MG",
+     "id": "Turet SMB 7,62 mm ganda / 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": true,
+    "src": "Wikipedia Cadillac Gage Commando (3 crew + 9, 9.8 t, 88 km/h, 5 km/h water, 643 km)",
+    "sprite": "v-150",
+    "wheels": 4,
+    "waterKmh": 5
+   }
+  },
+  {
+   "id": "amx-vci",
+   "branch": "Army",
+   "category": "armour",
+   "name": "AMX-VCI / AMX-VTT Retrofit",
+   "cls": "Tracked armoured personnel carrier",
+   "status": "service",
+   "inService": 75,
+   "onOrder": 0,
+   "count_en": "75 (phasing out)",
+   "count_id": "75 (mulai dipensiunkan)",
+   "origin_en": "France",
+   "origin_id": "Prancis",
+   "manufacturer": "GIAT / Pindad retrofit",
+   "role_en": "Tracked APC",
+   "role_id": "APC rantai",
+   "units": "Kavaleri / Infantry",
+   "summary_en": "AMX-13-based tracked APCs, retrofitted with new diesel engines but being phased out.",
+   "summary_id": "APC rantai berbasis AMX-13, sudah diretrofit mesin diesel baru namun mulai dipensiunkan.",
+   "specs": {
+    "weight": "~15 t",
+    "speed": {
+     "en": "60 km/h (road)",
+     "id": "60 km/jam (jalan)"
+    },
+    "crew": "3 crew + 10 troops",
+    "armament": {
+     "en": "12.7 mm M2 MG",
+     "id": "SMB M2 12,7 mm"
+    },
+    "range": {
+     "en": "350 km",
+     "id": "350 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/amx-vci.jpg",
+   "imageCredit": "Kodam I/Bukit Barisan / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:AMX-VCI_Indonesian_Army.jpg",
+   "imageAlt": "AMX-VCI / AMX-VTT Retrofit",
+   "apc": {
+    "lenM": 5.7,
+    "drive": "tracked",
+    "troops": 10,
+    "crew": 3,
+    "kmh": 60,
+    "rangeKm": 350,
+    "weightT": 15,
+    "armour": 1,
+    "armourName": {
+     "en": "Steel 10–30 mm",
+     "id": "Baja 10–30 mm"
+    },
+    "armament": {
+     "en": "12.7 mm M2 MG",
+     "id": "SMB M2 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Wikipedia AMX-VCI (3 crew + 10, 15 t, 60 km/h, 350 km)",
+    "sprite": "amx-vci"
+   }
+  },
+  {
+   "id": "btr-40",
+   "branch": "Army",
+   "category": "armour",
+   "name": "BTR-40",
+   "cls": "Armoured scout car",
+   "status": "service",
+   "inService": 85,
+   "onOrder": 0,
+   "count_en": "85 (retrofitted)",
+   "count_id": "85 (diretrofit)",
+   "origin_en": "Soviet Union",
+   "origin_id": "Uni Soviet",
+   "manufacturer": "GAZ",
+   "role_en": "Armoured reconnaissance",
+   "role_id": "Pengintai lapis baja",
+   "units": "Kavaleri",
+   "summary_en": "Soviet open-topped scout cars delivered in the 1960s and kept running through local retrofits.",
+   "summary_id": "Panser intai terbuka Soviet dari 1960-an yang dipertahankan lewat retrofit lokal.",
+   "specs": {
+    "weight": "~5.3 t",
+    "speed": {
+     "en": "80 km/h (road)",
+     "id": "80 km/jam (jalan)"
+    },
+    "crew": "2 crew + 8 troops",
+    "armament": {
+     "en": "7.62 mm MG",
+     "id": "SMU 7,62 mm"
+    },
+    "range": {
+     "en": "285 km",
+     "id": "285 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/btr-40.jpg",
+   "imageCredit": "Kompi Kavaleri 12/Macan Dahan Cakti / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:BTR-40_Retrofit_TNI-AD.jpg",
+   "imageAlt": "BTR-40",
+   "apc": {
+    "lenM": 5.0,
+    "drive": "wheeled",
+    "troops": 8,
+    "crew": 2,
+    "kmh": 80,
+    "rangeKm": 285,
+    "weightT": 5.3,
+    "armour": 1,
+    "armourName": {
+     "en": "Steel 6–8 mm (open top)",
+     "id": "Baja 6–8 mm (atap terbuka)"
+    },
+    "armament": {
+     "en": "7.62 mm MG",
+     "id": "SMU 7,62 mm"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "Wikipedia BTR-40 (2 crew + 8, 5.3 t, 80 km/h, 285 km)",
+    "sprite": "btr-40",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "wz551",
+   "branch": "Army",
+   "category": "armour",
+   "name": "WZ551 (WMZ-551NB)",
+   "cls": "6×6 armoured personnel carrier",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "Small batch (Kostrad Tontaipur)",
+   "count_id": "Jumlah kecil (Tontaipur Kostrad)",
+   "origin_en": "China",
+   "origin_id": "Tiongkok",
+   "manufacturer": "NORINCO",
+   "role_en": "Armoured personnel carrier",
+   "role_id": "Pengangkut personel lapis baja",
+   "units": "Kostrad (Tontaipur)",
+   "summary_en": "Chinese 6×6 APCs used by Kostrad's Tontaipur reconnaissance troops.",
+   "summary_id": "APC 6×6 Tiongkok yang dipakai pasukan intai Tontaipur Kostrad.",
+   "specs": {
+    "weight": "~15.8 t",
+    "speed": {
+     "en": "85 km/h (road)",
+     "id": "85 km/jam (jalan)"
+    },
+    "crew": "3 crew + 9 troops",
+    "armament": {
+     "en": "12.7 mm MG or 25 mm cannon",
+     "id": "SMB 12,7 mm atau kanon 25 mm"
+    },
+    "range": {
+     "en": "800 km",
+     "id": "800 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/wz551.jpg",
+   "imageCredit": "Negi / Wikimedia Commons (CC BY-SA 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:PLA_Hong_Kong_Garrison_ZSL92B.JPG",
+   "imageAlt": "WZ551 (WMZ-551NB)",
+   "apc": {
+    "lenM": 6.73,
+    "drive": "wheeled",
+    "troops": 9,
+    "crew": 3,
+    "kmh": 85,
+    "rangeKm": 800,
+    "weightT": 15.8,
+    "armour": 1,
+    "armourName": {
+     "en": "Welded steel",
+     "id": "Baja las"
+    },
+    "armament": {
+     "en": "12.7 mm MG or 25 mm cannon",
+     "id": "SMB 12,7 mm atau kanon 25 mm"
+    },
+    "arm": 3,
+    "amphib": true,
+    "src": "Wikipedia WZ551 (3 crew + 9, 15.8 t, 85 km/h, 8 km/h water, 800 km)",
+    "sprite": "wz551",
+    "wheels": 6,
+    "waterKmh": 8
+   }
+  },
+  {
+   "id": "vbl",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Panhard VBL",
+   "cls": "Light armoured scout car",
+   "status": "service",
+   "inService": 18,
+   "onOrder": 0,
+   "count_en": "18 in service",
+   "count_id": "18 aktif",
+   "origin_en": "France",
+   "origin_id": "Prancis",
+   "manufacturer": "Panhard",
+   "role_en": "Light scout car",
+   "role_id": "Panser intai ringan",
+   "units": "Kostrad / Kopassus",
+   "summary_en": "Very small French 4×4 scout cars bought for reconnaissance and peacekeeping units.",
+   "summary_id": "Panser intai 4×4 Prancis berukuran sangat kecil untuk satuan intai dan pasukan perdamaian.",
+   "specs": {
+    "weight": "~3.6 t",
+    "speed": {
+     "en": "95 km/h (road)",
+     "id": "95 km/jam (jalan)"
+    },
+    "crew": "3 crew",
+    "armament": {
+     "en": "7.62 mm or 12.7 mm MG",
+     "id": "SMU 7,62 mm atau SMB 12,7 mm"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/vbl.jpg",
+   "imageCredit": "Budiman Nabil / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Panhard_VBL_TNI-AD,_Koarmada_II.jpg",
+   "imageAlt": "Panhard VBL",
+   "apc": {
+    "lenM": 3.87,
+    "drive": "wheeled",
+    "troops": 0,
+    "crew": 3,
+    "kmh": 95,
+    "rangeKm": 600,
+    "weightT": 3.6,
+    "armour": 1,
+    "armourName": {
+     "en": "Steel 5–11.5 mm",
+     "id": "Baja 5–11,5 mm"
+    },
+    "armament": {
+     "en": "7.62 mm or 12.7 mm MG",
+     "id": "SMU 7,62 mm atau SMB 12,7 mm"
+    },
+    "arm": 1,
+    "amphib": true,
+    "src": "Wikipedia Panhard VBL (2–3 crew, 3.6 t, 95 km/h, 5.4 km/h water, 600 km)",
+    "sprite": "vbl",
+    "wheels": 4,
+    "waterKmh": 5.4
+   }
+  },
+  {
+   "id": "commando-scout",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Cadillac Gage Commando Scout",
+   "cls": "Light armoured scout car",
+   "status": "service",
+   "inService": 28,
+   "onOrder": 0,
+   "count_en": "28 in service",
+   "count_id": "28 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Cadillac Gage",
+   "role_en": "Light scout car",
+   "role_id": "Panser intai ringan",
+   "units": "Kavaleri",
+   "summary_en": "Low-profile US 4×4 scout cars with a small machine-gun turret, used for cavalry reconnaissance.",
+   "summary_id": "Panser intai 4×4 AS berprofil rendah dengan turet senapan mesin kecil untuk pengintaian kavaleri.",
+   "specs": {
+    "weight": "~7.2 t",
+    "speed": {
+     "en": "96 km/h (road)",
+     "id": "96 km/jam (jalan)"
+    },
+    "crew": "2 crew",
+    "armament": {
+     "en": "Twin 7.62 mm or 12.7 mm turret MG",
+     "id": "Turet SMU 7,62 mm ganda atau SMB 12,7 mm"
+    },
+    "range": {
+     "en": "800 km",
+     "id": "800 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/commando-scout.jpg",
+   "imageCredit": "Top-down illustration (Grok Imagine) — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "imageAlt": "Cadillac Gage Commando Scout",
+   "apc": {
+    "lenM": 4.7,
+    "drive": "wheeled",
+    "troops": 0,
+    "crew": 2,
+    "kmh": 96,
+    "rangeKm": 800,
+    "weightT": 7.2,
+    "armour": 1,
+    "armourName": {
+     "en": "High-hardness steel",
+     "id": "Baja keras"
+    },
+    "armament": {
+     "en": "Twin 7.62 mm or 12.7 mm turret MG",
+     "id": "Turet SMU 7,62 mm ganda atau SMB 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Wikipedia Cadillac Gage Commando Scout (2 crew, 7.2 t, 96 km/h, 800 km)",
+    "sprite": "commando-scout",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "maung",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Pindad Maung",
+   "cls": "4×4 light tactical vehicle",
+   "status": "service",
+   "inService": 947,
+   "onOrder": 4553,
+   "count_en": "947 delivered · 5,500 ordered",
+   "count_id": "947 dikirim · 5.500 dipesan",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "Pindad",
+   "role_en": "Light tactical vehicle",
+   "role_id": "Kendaraan taktis ringan",
+   "units": "All Army units",
+   "summary_en": "Pindad's home-grown 4×4 light tactical vehicle, ordered in thousands to replace older jeeps.",
+   "summary_id": "Kendaraan taktis ringan 4×4 buatan Pindad, dipesan ribuan unit untuk menggantikan jip lama.",
+   "specs": {
+    "weight": "~2.5 t",
+    "speed": {
+     "en": "120 km/h (road)",
+     "id": "120 km/jam (jalan)"
+    },
+    "crew": "1 crew + 3 troops",
+    "armament": {
+     "en": "Optional 7.62 mm pintle MG",
+     "id": "Opsional SMU 7,62 mm"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/maung.jpg",
+   "imageCredit": "Pindad (Official photo by Pindad, which is a division of the / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Tactical_vehicle_4%C3%974_Maung_without_top_canvas.jpg",
+   "imageAlt": "Pindad Maung",
+   "apc": {
+    "lenM": 4.9,
+    "drive": "wheeled",
+    "troops": 3,
+    "crew": 1,
+    "kmh": 120,
+    "rangeKm": 600,
+    "weightT": 2.5,
+    "armour": 0,
+    "armourName": {
+     "en": "Unarmoured (soft-skin)",
+     "id": "Tanpa lapis baja"
+    },
+    "armament": {
+     "en": "Optional 7.62 mm pintle MG",
+     "id": "Opsional SMU 7,62 mm"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "Pindad Maung (4 seats, 120 km/h claimed); range approx.",
+    "sprite": "maung",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "bushmaster",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Thales Bushmaster (Pindad Sanca)",
+   "cls": "4×4 MRAP",
+   "status": "service",
+   "inService": 18,
+   "onOrder": 0,
+   "count_en": "18 in service",
+   "count_id": "18 aktif",
+   "origin_en": "Australia / Indonesia",
+   "origin_id": "Australia / Indonesia",
+   "manufacturer": "Thales Australia / Pindad",
+   "role_en": "Protected mobility vehicle",
+   "role_id": "Kendaraan angkut terlindung",
+   "units": "Kopassus / Kostrad",
+   "summary_en": "Australian mine-protected vehicles; Pindad is licensed to build them as the Sanca.",
+   "summary_id": "Kendaraan tahan ranjau Australia; Pindad memegang lisensi produksi sebagai Sanca.",
+   "specs": {
+    "weight": "~15.4 t",
+    "speed": {
+     "en": "100 km/h (road)",
+     "id": "100 km/jam (jalan)"
+    },
+    "crew": "1 crew + 9 troops",
+    "armament": {
+     "en": "7.62 mm / 12.7 mm MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "range": {
+     "en": "800 km",
+     "id": "800 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/bushmaster.jpg",
+   "imageCredit": "Mohamad Munaf Adi / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Bushmaster_TNI_AD.jpg",
+   "imageAlt": "Thales Bushmaster (Pindad Sanca)",
+   "apc": {
+    "lenM": 7.18,
+    "drive": "wheeled",
+    "troops": 9,
+    "crew": 1,
+    "kmh": 100,
+    "rangeKm": 800,
+    "weightT": 15.4,
+    "armour": 3,
+    "armourName": {
+     "en": "V-hull, mine-blast protected (STANAG 4569 L3)",
+     "id": "Lambung-V tahan ranjau (STANAG 4569 L3)"
+    },
+    "armament": {
+     "en": "7.62 mm / 12.7 mm MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Wikipedia Bushmaster PMV (1 + 9, 15.4 t, 100 km/h, 800 km)",
+    "sprite": "bushmaster",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "vamtac",
+   "branch": "Army",
+   "category": "armour",
+   "name": "URO VAMTAC",
+   "cls": "4×4 tactical vehicle / SAM carrier",
+   "status": "service",
+   "inService": 57,
+   "onOrder": 0,
+   "count_en": "57 in service",
+   "count_id": "57 aktif",
+   "origin_en": "Spain",
+   "origin_id": "Spanyol",
+   "manufacturer": "URO Vehículos Especiales",
+   "role_en": "Tactical vehicle / Starstreak carrier",
+   "role_id": "Kendaraan taktis / pembawa Starstreak",
+   "units": "Arhanud",
+   "summary_en": "Spanish 4×4 tactical vehicles, many carrying Starstreak/LML launchers for Army air defence.",
+   "summary_id": "Kendaraan taktis 4×4 Spanyol, banyak membawa peluncur Starstreak/LML untuk Arhanud.",
+   "specs": {
+    "weight": "~4.1 t",
+    "speed": {
+     "en": "135 km/h (road)",
+     "id": "135 km/jam (jalan)"
+    },
+    "crew": "2 crew + 2 troops",
+    "armament": {
+     "en": "Starstreak / LMM launcher or MG",
+     "id": "Peluncur Starstreak / LMM atau SMB"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/vamtac.jpg",
+   "imageCredit": "Kodam 1 Bukit Barisan / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_URO_VAMTAC.jpg",
+   "imageAlt": "URO VAMTAC",
+   "apc": {
+    "lenM": 4.97,
+    "drive": "wheeled",
+    "troops": 2,
+    "crew": 2,
+    "kmh": 135,
+    "rangeKm": 600,
+    "weightT": 4.1,
+    "armour": 0,
+    "armourName": {
+     "en": "Unarmoured (armour kit optional)",
+     "id": "Tanpa lapis baja (kit opsional)"
+    },
+    "armament": {
+     "en": "Starstreak / LMM launcher or MG",
+     "id": "Peluncur Starstreak / LMM atau SMB"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Wikipedia URO VAMTAC (4 seats, 135 km/h, 600 km, ~4.1 t curb)",
+    "sprite": "vamtac",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "sherpa",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Renault Sherpa Light",
+   "cls": "4×4 tactical vehicle",
+   "status": "service",
+   "inService": 18,
+   "onOrder": 0,
+   "count_en": "18 in service",
+   "count_id": "18 aktif",
+   "origin_en": "France",
+   "origin_id": "Prancis",
+   "manufacturer": "Arquus (Renault Trucks Defense)",
+   "role_en": "Tactical patrol vehicle",
+   "role_id": "Kendaraan patroli taktis",
+   "units": "Kopassus / UN contingents",
+   "summary_en": "French protected 4×4 patrol vehicles used by special forces and peacekeeping contingents.",
+   "summary_id": "Kendaraan patroli 4×4 terlindung Prancis untuk pasukan khusus dan kontingen perdamaian.",
+   "specs": {
+    "weight": "~7.9 t",
+    "speed": {
+     "en": "110 km/h (road)",
+     "id": "110 km/jam (jalan)"
+    },
+    "crew": "2 crew + 3 troops",
+    "armament": {
+     "en": "7.62 mm / 12.7 mm MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "range": {
+     "en": "1000 km",
+     "id": "1000 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/sherpa.jpg",
+   "imageCredit": "U.S. Army photo by Master Sgt. Timothy Lawn, U.S. Army Centr / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Sherpa_light_tactical_vehicle_in_Kuwaiti_service,_2021.jpg",
+   "imageAlt": "Renault Sherpa Light",
+   "apc": {
+    "lenM": 4.9,
+    "drive": "wheeled",
+    "troops": 3,
+    "crew": 2,
+    "kmh": 110,
+    "rangeKm": 1000,
+    "weightT": 7.9,
+    "armour": 2,
+    "armourName": {
+     "en": "Armoured cab (STANAG 4569 L1–3)",
+     "id": "Kabin lapis baja (STANAG 4569 L1–3)"
+    },
+    "armament": {
+     "en": "7.62 mm / 12.7 mm MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Arquus Sherpa Light (4–5 seats, 110 km/h, 1,000 km, 7.9 t GVW)",
+    "sprite": "sherpa",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "p6-atav",
+   "branch": "Army",
+   "category": "armour",
+   "name": "P6 ATAV",
+   "cls": "Light strike vehicle",
+   "status": "service",
+   "inService": 100,
+   "onOrder": 0,
+   "count_en": "100+ in service",
+   "count_id": "100+ aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT Sarandi Karya Nugraha",
+   "role_en": "Light strike vehicle",
+   "role_id": "Kendaraan serbu ringan",
+   "units": "Kopassus / Raider",
+   "summary_en": "Locally built buggy-style all-terrain strike vehicles for rapid raids.",
+   "summary_id": "Kendaraan serbu segala medan bergaya buggy buatan lokal untuk serangan cepat.",
+   "specs": {
+    "weight": "~1.8 t",
+    "speed": {
+     "en": "140 km/h (road)",
+     "id": "140 km/jam (jalan)"
+    },
+    "crew": "1 crew + 3 troops",
+    "armament": {
+     "en": "7.62 mm / 12.7 mm pintle MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "range": {
+     "en": "400 km",
+     "id": "400 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/p6-atav.jpg",
+   "imageCredit": "Sulthan Naufal / Wikimedia Commons (CC BY 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:P6_ATAV_Military_Vehicles_of_Indonesia.jpg",
+   "imageAlt": "P6 ATAV",
+   "apc": {
+    "lenM": 4.2,
+    "drive": "wheeled",
+    "troops": 3,
+    "crew": 1,
+    "kmh": 140,
+    "rangeKm": 400,
+    "weightT": 1.8,
+    "armour": 0,
+    "armourName": {
+     "en": "Unarmoured space frame",
+     "id": "Rangka terbuka tanpa lapis baja"
+    },
+    "armament": {
+     "en": "7.62 mm / 12.7 mm pintle MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "Sarandi Karya Nugraha P6 ATAV (4 seats, 140 km/h claimed); range approx.",
+    "sprite": "p6-atav",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "ilsv",
+   "branch": "Army",
+   "category": "armour",
+   "name": "ILSV (J-Forces)",
+   "cls": "4×4 light armoured vehicle",
+   "status": "service",
+   "inService": 100,
+   "onOrder": 0,
+   "count_en": "100+ in service",
+   "count_id": "100+ aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT Jala Berikat Nusantara",
+   "role_en": "Light armoured tactical vehicle",
+   "role_id": "Kendaraan taktis lapis baja ringan",
+   "units": "Kostrad / Kopassus",
+   "summary_en": "Indonesian Light Strike Vehicle with an armoured body and roof weapon ring.",
+   "summary_id": "Indonesian Light Strike Vehicle berbodi lapis baja dengan cincin senjata di atap.",
+   "specs": {
+    "weight": "~6.5 t",
+    "speed": {
+     "en": "120 km/h (road)",
+     "id": "120 km/jam (jalan)"
+    },
+    "crew": "1 crew + 5 troops",
+    "armament": {
+     "en": "7.62 mm / 12.7 mm MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "range": {
+     "en": "700 km",
+     "id": "700 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/ilsv.jpg",
+   "imageCredit": "Dinas Penerangan TNI Angkatan Udara / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Dua_Rantis_ILSV_J-Force_Korpaskhas.jpg",
+   "imageAlt": "ILSV (J-Forces)",
+   "apc": {
+    "lenM": 5.5,
+    "drive": "wheeled",
+    "troops": 5,
+    "crew": 1,
+    "kmh": 120,
+    "rangeKm": 700,
+    "weightT": 6.5,
+    "armour": 2,
+    "armourName": {
+     "en": "Armoured body (B6-class ballistic)",
+     "id": "Bodi lapis baja (balistik kelas B6)"
+    },
+    "armament": {
+     "en": "7.62 mm / 12.7 mm MG",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Jala Berikat ILSV (6 seats, ~120 km/h); weight/range approx.",
+    "sprite": "ilsv",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "buffel",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Bergepanzer 3 Büffel",
+   "cls": "Armoured recovery vehicle",
+   "status": "service",
+   "inService": 3,
+   "onOrder": 0,
+   "count_en": "3 in service",
+   "count_id": "3 aktif",
+   "origin_en": "Germany",
+   "origin_id": "Jerman",
+   "manufacturer": "Rheinmetall (MaK)",
+   "role_en": "Armoured recovery vehicle",
+   "role_id": "Kendaraan pemulih lapis baja",
+   "units": "Kavaleri (Leopard units)",
+   "summary_en": "Leopard 2-based recovery vehicles with a 30 t crane and 35 t winch to support the Leopard fleet.",
+   "summary_id": "Kendaraan pemulih berbasis Leopard 2 dengan derek 30 t dan winch 35 t untuk mendukung armada Leopard.",
+   "specs": {
+    "weight": "~54.3 t",
+    "speed": {
+     "en": "68 km/h (road)",
+     "id": "68 km/jam (jalan)"
+    },
+    "crew": "3 crew",
+    "armament": {
+     "en": "7.62 mm MG3",
+     "id": "SMU MG3 7,62 mm"
+    },
+    "range": {
+     "en": "650 km",
+     "id": "650 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/buffel.jpg",
+   "imageCredit": "Boevaya mashina / Wikimedia Commons (CC BY-SA 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Bergepanzer_3_Bueffel_Bad_Salzungen_2016.jpg",
+   "imageAlt": "Bergepanzer 3 Büffel",
+   "apc": {
+    "lenM": 9.07,
+    "drive": "tracked",
+    "troops": 0,
+    "crew": 3,
+    "kmh": 68,
+    "rangeKm": 650,
+    "weightT": 54.3,
+    "armour": 3,
+    "armourName": {
+     "en": "Leopard 2 hull armour",
+     "id": "Lapis baja lambung Leopard 2"
+    },
+    "armament": {
+     "en": "7.62 mm MG3",
+     "id": "SMU MG3 7,62 mm"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "Wikipedia Bergepanzer 3 (3 crew, 54.3 t, 68 km/h, 650 km)",
+    "sprite": "buffel"
+   }
+  },
+  {
+   "id": "biber",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Panzerschnellbrücke Biber",
+   "cls": "Armoured bridge-layer",
+   "status": "service",
+   "inService": 3,
+   "onOrder": 0,
+   "count_en": "3 in service",
+   "count_id": "3 aktif",
+   "origin_en": "Germany",
+   "origin_id": "Jerman",
+   "manufacturer": "MaK / Krupp",
+   "role_en": "Armoured vehicle-launched bridge",
+   "role_id": "Kendaraan peluncur jembatan",
+   "units": "Zeni (Engineers)",
+   "summary_en": "Leopard 1-based bridge-layers that launch a 22 m bridge across gaps for the Leopard tanks.",
+   "summary_id": "Peluncur jembatan berbasis Leopard 1 yang membentangkan jembatan 22 m bagi tank Leopard.",
+   "specs": {
+    "weight": "~45.3 t",
+    "speed": {
+     "en": "62 km/h (road)",
+     "id": "62 km/jam (jalan)"
+    },
+    "crew": "2 crew",
+    "armament": {
+     "en": "None (22 m MLC 50 bridge)",
+     "id": "Tidak ada (jembatan 22 m MLC 50)"
+    },
+    "range": {
+     "en": "550 km",
+     "id": "550 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/biber.jpg",
+   "imageCredit": "Bundeswehr-Fotos / Wikimedia Commons (CC BY 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Panzerschnellbr%C3%BCcke_Biber_of_the_German_Army.jpg",
+   "imageAlt": "Panzerschnellbrücke Biber",
+   "apc": {
+    "lenM": 11.82,
+    "drive": "tracked",
+    "troops": 0,
+    "crew": 2,
+    "kmh": 62,
+    "rangeKm": 550,
+    "weightT": 45.3,
+    "armour": 1,
+    "armourName": {
+     "en": "Leopard 1 hull armour",
+     "id": "Lapis baja lambung Leopard 1"
+    },
+    "armament": {
+     "en": "None (22 m MLC 50 bridge)",
+     "id": "Tidak ada (jembatan 22 m MLC 50)"
+    },
+    "arm": 0,
+    "amphib": false,
+    "src": "Wikipedia Biber (2 crew, 45.3 t, 62 km/h, 550 km, 22 m bridge)",
+    "sprite": "biber"
+   }
+  },
+  {
+   "id": "dachs",
+   "branch": "Army",
+   "category": "armour",
+   "name": "Pionierpanzer 2 Dachs",
+   "cls": "Armoured engineering vehicle",
+   "status": "service",
+   "inService": 3,
+   "onOrder": 0,
+   "count_en": "3 in service",
+   "count_id": "3 aktif",
+   "origin_en": "Germany",
+   "origin_id": "Jerman",
+   "manufacturer": "MaK / Rheinmetall",
+   "role_en": "Armoured engineering vehicle",
+   "role_id": "Kendaraan zeni lapis baja",
+   "units": "Zeni (Engineers)",
+   "summary_en": "Leopard 1-based combat engineer vehicles with a telescopic excavator arm and dozer blade.",
+   "summary_id": "Kendaraan zeni tempur berbasis Leopard 1 dengan lengan ekskavator teleskopik dan bilah dozer.",
+   "specs": {
+    "weight": "~43 t",
+    "speed": {
+     "en": "62 km/h (road)",
+     "id": "62 km/jam (jalan)"
+    },
+    "crew": "3 crew",
+    "armament": {
+     "en": "7.62 mm MG3",
+     "id": "SMU MG3 7,62 mm"
+    },
+    "range": {
+     "en": "650 km",
+     "id": "650 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/dachs.jpg",
+   "imageCredit": "Penkostrad / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_Pionierpanzer_2_Dachs_AEV.jpg",
+   "imageAlt": "Pionierpanzer 2 Dachs",
+   "apc": {
+    "lenM": 8.98,
+    "drive": "tracked",
+    "troops": 0,
+    "crew": 3,
+    "kmh": 62,
+    "rangeKm": 650,
+    "weightT": 43,
+    "armour": 2,
+    "armourName": {
+     "en": "Leopard 1 hull armour",
+     "id": "Lapis baja lambung Leopard 1"
+    },
+    "armament": {
+     "en": "7.62 mm MG3",
+     "id": "SMU MG3 7,62 mm"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "Wikipedia Pionierpanzer 2 (3 crew, ~43 t, 62 km/h, 650 km)",
+    "sprite": "dachs"
+   }
+  },
+  {
+   "id": "m3-rig",
+   "branch": "Army",
+   "category": "armour",
+   "name": "M3 Amphibious Rig",
+   "cls": "Amphibious bridging vehicle",
+   "status": "service",
+   "inService": 18,
+   "onOrder": 0,
+   "count_en": "18 in service",
+   "count_id": "18 aktif",
+   "origin_en": "Germany",
+   "origin_id": "Jerman",
+   "manufacturer": "General Dynamics European Land Systems",
+   "role_en": "Amphibious bridge / ferry",
+   "role_id": "Jembatan / feri amfibi",
+   "units": "Zeni (Engineers)",
+   "summary_en": "Self-propelled amphibious rigs that link together to ferry or bridge tanks across rivers.",
+   "summary_id": "Rig amfibi swagerak yang dapat dirangkai menjadi feri atau jembatan untuk menyeberangkan tank.",
+   "specs": {
+    "weight": "~26 t",
+    "speed": {
+     "en": "80 km/h (road)",
+     "id": "80 km/jam (jalan)"
+    },
+    "crew": "3 crew",
+    "armament": {
+     "en": "None",
+     "id": "Tidak ada"
+    },
+    "range": {
+     "en": "725 km",
+     "id": "725 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/m3-rig.jpg",
+   "imageCredit": "玄史生 / Wikimedia Commons (CC0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:M3_Amphibious_Rig_Moving_on_Keelung_River_20150204.jpg",
+   "imageAlt": "M3 Amphibious Rig",
+   "apc": {
+    "lenM": 12.82,
+    "drive": "wheeled",
+    "troops": 0,
+    "crew": 3,
+    "kmh": 80,
+    "rangeKm": 725,
+    "weightT": 26,
+    "armour": 0,
+    "armourName": {
+     "en": "Unarmoured aluminium hull",
+     "id": "Lambung aluminium tanpa lapis baja"
+    },
+    "armament": {
+     "en": "None",
+     "id": "Tidak ada"
+    },
+    "arm": 0,
+    "amphib": true,
+    "src": "Wikipedia M3 Amphibious Rig (3 crew, 26 t, 80 km/h road, 14 km/h water, 725 km)",
+    "sprite": "m3-rig",
+    "wheels": 4,
+    "waterKmh": 14
+   }
+  },
+  {
+   "id": "m101",
+   "branch": "Army",
+   "category": "artillery",
+   "name": "M101 / M2A2 105 mm",
+   "cls": "Towed howitzer",
+   "status": "service",
+   "inService": 180,
+   "onOrder": 0,
+   "count_en": "~180 in service",
+   "count_id": "~180 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Rock Island Arsenal",
+   "role_en": "Towed howitzer",
+   "role_id": "Howitzer tarik",
+   "units": "Armed (field artillery)",
+   "summary_en": "WWII-era 105 mm towed howitzers that remain the most numerous Army field gun.",
+   "summary_id": "Howitzer tarik 105 mm era Perang Dunia II yang masih menjadi meriam lapangan terbanyak TNI-AD.",
+   "specs": {
+    "range": {
+     "en": "11.3 km HE",
+     "id": "11,3 km HE"
+    },
+    "crew": "8",
+    "calibre": {
+     "en": "105 mm L/22",
+     "id": "105 mm L/22"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/m101.jpg",
+   "imageCredit": "Kodim 0726/Sukoharjo (Military District Command 0726 Sukohar / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Meriam_M101_di_Mall_The_Park_Solo_Baru_Desember_2014.jpg",
+   "imageAlt": "M101 / M2A2 105 mm",
+   "context": true,
+   "arty": {
+    "type": "towed",
+    "lenM": 5.94,
+    "calMm": 105,
+    "calibre": {
+     "en": "105 mm L/22",
+     "id": "105 mm L/22"
+    },
+    "maxRangeKm": 11.3,
+    "rangeTxt": {
+     "en": "11.3 km HE",
+     "id": "11,3 km HE"
+    },
+    "rof": {
+     "en": "10 rds/min burst · 3 sustained",
+     "id": "10 butir/menit kejut · 3 berkelanjutan"
+    },
+    "salvo": 6,
+    "mobility": {
+     "en": "Towed (truck)",
+     "id": "Ditarik (truk)"
+    },
+    "crew": "8",
+    "weightT": 2.26,
+    "src": "Wikipedia M101 howitzer (2.26 t, crew 8, 11.3 km, 10/3 rpm)",
+    "sprite": "m101"
+   }
+  },
+  {
+   "id": "amx-mk61",
+   "branch": "Army",
+   "category": "artillery",
+   "name": "AMX Mk 61 105 mm",
+   "cls": "Self-propelled howitzer",
+   "status": "service",
+   "inService": 54,
+   "onOrder": 0,
+   "count_en": "54 (retrofitted)",
+   "count_id": "54 (diretrofit)",
+   "origin_en": "France",
+   "origin_id": "Prancis",
+   "manufacturer": "AMX / GIAT",
+   "role_en": "Self-propelled howitzer",
+   "role_id": "Howitzer swagerak",
+   "units": "Armed (field artillery)",
+   "summary_en": "AMX-13-based self-propelled howitzers with a fixed casemate, retrofitted with diesel engines.",
+   "summary_id": "Howitzer swagerak berbasis AMX-13 dengan kasemat tetap, diretrofit mesin diesel.",
+   "specs": {
+    "range": {
+     "en": "15 km HE",
+     "id": "15 km HE"
+    },
+    "crew": "5",
+    "calibre": {
+     "en": "105 mm L/30",
+     "id": "105 mm L/30"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/amx-mk61.jpg",
+   "imageCredit": "TNI Angkatan Darat, Pusdikarmed / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_AMX-13_Mk61.jpg",
+   "imageAlt": "AMX Mk 61 105 mm",
+   "context": true,
+   "arty": {
+    "type": "sph",
+    "lenM": 5.7,
+    "calMm": 105,
+    "calibre": {
+     "en": "105 mm L/30",
+     "id": "105 mm L/30"
+    },
+    "maxRangeKm": 15,
+    "rangeTxt": {
+     "en": "15 km HE",
+     "id": "15 km HE"
+    },
+    "rof": {
+     "en": "~5 rds/min",
+     "id": "~5 butir/menit"
+    },
+    "salvo": 5,
+    "mobility": {
+     "en": "Tracked AMX-13 chassis · 60 km/h",
+     "id": "Sasis rantai AMX-13 · 60 km/jam"
+    },
+    "kmh": 60,
+    "crew": "5",
+    "weightT": 16.5,
+    "src": "Wikipedia Mk 61 105 mm SPH (16.5 t, crew 5, 15 km, 60 km/h)",
+    "sprite": "amx-mk61"
+   }
+  },
+  {
+   "id": "fh-2000",
+   "branch": "Army",
+   "category": "artillery",
+   "name": "FH-2000 155 mm",
+   "cls": "Towed howitzer (APU-assisted)",
+   "status": "service",
+   "inService": 8,
+   "onOrder": 0,
+   "count_en": "8 (training)",
+   "count_id": "8 (latihan)",
+   "origin_en": "Singapore",
+   "origin_id": "Singapura",
+   "manufacturer": "ST Kinetics",
+   "role_en": "Towed howitzer",
+   "role_id": "Howitzer tarik",
+   "units": "Pusdikarmed (training)",
+   "summary_en": "Singapore-built 155 mm L/52 howitzers with an auxiliary power unit for short self-propelled moves; used for training.",
+   "summary_id": "Howitzer 155 mm L/52 buatan Singapura dengan unit daya bantu untuk bergerak sendiri jarak pendek; dipakai latihan.",
+   "specs": {
+    "range": {
+     "en": "30 km HE · 40 km ERFB-BB",
+     "id": "30 km HE · 40 km ERFB-BB"
+    },
+    "crew": "8",
+    "calibre": {
+     "en": "155 mm L/52",
+     "id": "155 mm L/52"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/fh-2000.jpg",
+   "imageCredit": "Seloloving / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:FH-2000_AOH_2022_300522.jpg",
+   "imageAlt": "FH-2000 155 mm",
+   "context": true,
+   "arty": {
+    "type": "towed",
+    "lenM": 12,
+    "calMm": 155,
+    "calibre": {
+     "en": "155 mm L/52",
+     "id": "155 mm L/52"
+    },
+    "maxRangeKm": 40,
+    "rangeTxt": {
+     "en": "30 km HE · 40 km ERFB-BB",
+     "id": "30 km HE · 40 km ERFB-BB"
+    },
+    "rof": {
+     "en": "3 rds in 20 s burst · 6 rds/min intense",
+     "id": "3 butir dalam 20 dtk · 6 butir/menit intens"
+    },
+    "salvo": 3,
+    "mobility": {
+     "en": "Towed · APU 16 km/h self-move",
+     "id": "Ditarik · APU gerak sendiri 16 km/jam"
+    },
+    "kmh": 16,
+    "crew": "8",
+    "weightT": 13.2,
+    "src": "Wikipedia FH-2000 (L/52, 13.2 t, 8 crew, 30/40 km, 3 rds/20 s, 16 km/h APU)",
+    "sprite": "fh-2000"
+   }
+  },
+  {
+   "id": "m-48",
+   "branch": "Army",
+   "category": "artillery",
+   "name": "M-48 (B-1) 76 mm",
+   "cls": "Mountain gun",
+   "status": "service",
+   "inService": 126,
+   "onOrder": 0,
+   "count_en": "~126 (retiring)",
+   "count_id": "~126 (akan pensiun)",
+   "origin_en": "Yugoslavia",
+   "origin_id": "Yugoslavia",
+   "manufacturer": "Zastava Arms",
+   "role_en": "Mountain gun",
+   "role_id": "Meriam gunung",
+   "units": "Armed (field artillery)",
+   "summary_en": "Light Yugoslav 76 mm pack guns that can be broken down for difficult terrain; being retired.",
+   "summary_id": "Meriam ringan 76 mm buatan Yugoslavia yang dapat dibongkar untuk medan sulit; akan dipensiunkan.",
+   "specs": {
+    "range": {
+     "en": "8.75 km HE",
+     "id": "8,75 km HE"
+    },
+    "crew": "6",
+    "calibre": {
+     "en": "76.2 mm L/16",
+     "id": "76,2 mm L/16"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/m-48.jpg",
+   "imageCredit": "Crisco 1492 / Wikimedia Commons (CC BY-SA 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:76_mm_mountain_gun_M48_at_Monumen_Jogja_Kembali_1.jpg",
+   "imageAlt": "M-48 (B-1) 76 mm",
+   "context": true,
+   "arty": {
+    "type": "towed",
+    "lenM": 2.42,
+    "calMm": 76,
+    "calibre": {
+     "en": "76.2 mm L/16",
+     "id": "76,2 mm L/16"
+    },
+    "maxRangeKm": 8.75,
+    "rangeTxt": {
+     "en": "8.75 km HE",
+     "id": "8,75 km HE"
+    },
+    "rof": {
+     "en": "up to 25 rds/min",
+     "id": "hingga 25 butir/menit"
+    },
+    "salvo": 8,
+    "mobility": {
+     "en": "Towed / pack (8 loads)",
+     "id": "Ditarik / dibongkar (8 muatan)"
+    },
+    "crew": "6",
+    "weightT": 0.705,
+    "src": "Wikipedia 76 mm mountain gun M48 (705 kg, crew 6, 8.75 km, 25 rpm)",
+    "sprite": "m-48"
+   }
+  },
+  {
+   "id": "qw-3",
+   "branch": "Army",
+   "category": "airdef",
+   "name": "QW-3 / TD2000B",
+   "cls": "Missile-gun air defence system",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 battery",
+   "count_id": "1 baterai",
+   "origin_en": "China",
+   "origin_id": "Tiongkok",
+   "manufacturer": "CPMIEC",
+   "role_en": "SHORAD missile + gun system",
+   "role_id": "Sistem hanud rudal + meriam",
+   "units": "Arhanud (Army air defence)",
+   "summary_en": "Chinese QW-3 short-range missiles integrated with twin 23 mm guns and fire control in the TD2000B system.",
+   "summary_id": "Rudal jarak pendek QW-3 Tiongkok terintegrasi dengan meriam 23 mm ganda dan kendali tembak dalam sistem TD2000B.",
+   "specs": {
+    "range": {
+     "en": "~8 km (QW-3) · 2.5 km (23 mm)",
+     "id": "~8 km (QW-3) · 2,5 km (23 mm)"
+    },
+    "speed": {
+     "en": "Mach 2+ (missile)",
+     "id": "Mach 2+ (rudal)"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/qw-3.jpg",
+   "imageCredit": "TNI AD - Kodam Iskandar Muda / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:TD-2000B_TNI_AD.jpg",
+   "imageAlt": "QW-3 / TD2000B",
+   "context": true
+  },
+  {
+   "id": "martlet",
+   "branch": "Army",
+   "category": "airdef",
+   "name": "Thales LMM Martlet",
+   "cls": "Lightweight multirole missile",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service (ForceShield)",
+   "count_id": "Aktif (ForceShield)",
+   "origin_en": "United Kingdom",
+   "origin_id": "Inggris",
+   "manufacturer": "Thales",
+   "role_en": "Lightweight multirole missile",
+   "role_id": "Rudal ringan multiperan",
+   "units": "Arhanud (Army air defence)",
+   "summary_en": "Laser-beam-riding lightweight missiles fired from the Starstreak launchers within Thales ForceShield.",
+   "summary_id": "Rudal ringan pemandu sinar laser yang ditembakkan dari peluncur Starstreak dalam sistem Thales ForceShield.",
+   "specs": {
+    "range": {
+     "en": "~8 km",
+     "id": "~8 km"
+    },
+    "speed": {
+     "en": "Mach 1.5",
+     "id": "Mach 1,5"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/martlet.jpg",
+   "imageCredit": "Arhanud 14 / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Persiapan_Pengecekan_Rudal_MMS_(Multi_Mission_System)_dan_Misil_Martlet.jpg",
+   "imageAlt": "Thales LMM Martlet",
+   "context": true
+  },
+  {
+   "id": "s-60",
+   "branch": "Army",
+   "category": "airdef",
+   "name": "S-60 57 mm",
+   "cls": "Towed anti-aircraft gun",
+   "status": "service",
+   "inService": 236,
+   "onOrder": 0,
+   "count_en": "188 + 48 retrofitted",
+   "count_id": "188 + 48 diretrofit",
+   "origin_en": "Soviet Union",
+   "origin_id": "Uni Soviet",
+   "manufacturer": "Soviet state factories",
+   "role_en": "Towed AA gun",
+   "role_id": "Meriam hanud tarik",
+   "units": "Arhanud (Army air defence)",
+   "summary_en": "Soviet 57 mm autocannons, part of them retrofitted with modern fire control.",
+   "summary_id": "Kanon otomatis 57 mm Soviet, sebagian diretrofit dengan kendali tembak modern.",
+   "specs": {
+    "range": {
+     "en": "~6 km effective",
+     "id": "~6 km efektif"
+    },
+    "speed": {
+     "en": "105–120 rds/min",
+     "id": "105–120 butir/menit"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/s-60.jpg",
+   "imageCredit": "Staff Sgt. Jonathan Snyder / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Romanian_S-60_AA_gun_firing.jpg",
+   "imageAlt": "S-60 57 mm",
+   "context": true
+  },
+  {
+   "id": "bofors-l70",
+   "branch": "Army",
+   "category": "airdef",
+   "name": "Bofors L-70 40 mm",
+   "cls": "Towed anti-aircraft gun",
+   "status": "service",
+   "inService": 90,
+   "onOrder": 0,
+   "count_en": "~90 in service",
+   "count_id": "~90 aktif",
+   "origin_en": "Sweden",
+   "origin_id": "Swedia",
+   "manufacturer": "Bofors",
+   "role_en": "Towed AA gun",
+   "role_id": "Meriam hanud tarik",
+   "units": "Arhanud (Army air defence)",
+   "summary_en": "Swedish 40 mm L/70 autocannons used for point air defence.",
+   "summary_id": "Kanon otomatis 40 mm L/70 Swedia untuk pertahanan udara titik.",
+   "specs": {
+    "range": {
+     "en": "~4 km effective",
+     "id": "~4 km efektif"
+    },
+    "speed": {
+     "en": "240–330 rds/min",
+     "id": "240–330 butir/menit"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/bofors-l70.jpg",
+   "imageCredit": "Batalyon Arhanud 3 Yudha Bhuana Yakca / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Meriam_40_mm_L-70.jpg",
+   "imageAlt": "Bofors L-70 40 mm",
+   "context": true
+  },
+  {
+   "id": "rh-202",
+   "branch": "Army",
+   "category": "airdef",
+   "name": "Rheinmetall Rh-202 20 mm (twin)",
+   "cls": "Towed anti-aircraft gun",
+   "status": "service",
+   "inService": 121,
+   "onOrder": 0,
+   "count_en": "~121 twin mounts",
+   "count_id": "~121 dudukan ganda",
+   "origin_en": "Germany",
+   "origin_id": "Jerman",
+   "manufacturer": "Rheinmetall",
+   "role_en": "Twin 20 mm AA gun",
+   "role_id": "Meriam hanud ganda 20 mm",
+   "units": "Arhanud (Army air defence)",
+   "summary_en": "German twin 20 mm light AA guns for very short-range defence.",
+   "summary_id": "Meriam hanud ringan 20 mm ganda Jerman untuk pertahanan jarak sangat pendek.",
+   "specs": {
+    "range": {
+     "en": "~2 km effective",
+     "id": "~2 km efektif"
+    },
+    "speed": {
+     "en": "2 × 1,000 rds/min",
+     "id": "2 × 1.000 butir/menit"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/rh-202.jpg",
+   "imageCredit": "Avron / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Rh_202_IWM.jpg",
+   "imageAlt": "Rheinmetall Rh-202 20 mm (twin)",
+   "context": true
+  },
+  {
+   "id": "zur-23",
+   "branch": "Army",
+   "category": "airdef",
+   "name": "ZUR-23-2KG & Giant Bow II 23 mm",
+   "cls": "Twin 23 mm AA gun / missile hybrid",
+   "status": "service",
+   "inService": 42,
+   "onOrder": 0,
+   "count_en": "24 ZUR-23-2KG + 18 Giant Bow II",
+   "count_id": "24 ZUR-23-2KG + 18 Giant Bow II",
+   "origin_en": "Poland / China",
+   "origin_id": "Polandia / Tiongkok",
+   "manufacturer": "ZM Tarnów / NORINCO",
+   "role_en": "Twin 23 mm AA gun",
+   "role_id": "Meriam hanud ganda 23 mm",
+   "units": "Arhanud (Army air defence)",
+   "summary_en": "Twin 23 mm guns: Polish ZUR-23-2KG (with Grom missile rails) and Chinese Giant Bow II with radar fire control.",
+   "summary_id": "Meriam 23 mm ganda: ZUR-23-2KG Polandia (dengan rel rudal Grom) dan Giant Bow II Tiongkok dengan kendali tembak radar.",
+   "specs": {
+    "range": {
+     "en": "~2.5 km (guns) · 5.5 km (Grom)",
+     "id": "~2,5 km (meriam) · 5,5 km (Grom)"
+    },
+    "speed": {
+     "en": "2 × 400 rds/min",
+     "id": "2 × 400 butir/menit"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/zur-23.jpg",
+   "imageCredit": "Fathan Yuda / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_ZU-23_with_Grom_MANPADS.jpg",
+   "imageAlt": "ZUR-23-2KG & Giant Bow II 23 mm",
+   "context": true
+  },
+  {
+   "id": "ad-radars",
+   "branch": "Army",
+   "category": "airdef",
+   "name": "TNI-AD Air Defence Radars",
+   "cls": "Surveillance & fire-control radars",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "Giraffe AMB · SR-74 · Super Fledermaus · AS901A",
+   "count_id": "Giraffe AMB · SR-74 · Super Fledermaus · AS901A",
+   "origin_en": "Sweden / China / Switzerland",
+   "origin_id": "Swedia / Tiongkok / Swiss",
+   "manufacturer": "Saab / Oerlikon / CETC",
+   "role_en": "Air defence radar",
+   "role_id": "Radar hanud",
+   "units": "Arhanud (Army air defence)",
+   "summary_en": "Search and fire-control radars cueing Arhanud guns and missiles, from Saab Giraffe AMB to legacy Super Fledermaus.",
+   "summary_id": "Radar pencari dan kendali tembak untuk meriam dan rudal Arhanud, dari Saab Giraffe AMB hingga Super Fledermaus lama.",
+   "specs": {
+    "range": {
+     "en": "~75–100 km detection (Giraffe AMB)",
+     "id": "Deteksi ~75–100 km (Giraffe AMB)"
+    },
+    "speed": {
+     "en": "3D G/H-band (Giraffe AMB)",
+     "id": "3D pita G/H (Giraffe AMB)"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/ad-radars.jpg",
+   "imageCredit": "Swadim / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:GIRAFFE_AMB.jpg",
+   "imageAlt": "TNI-AD Air Defence Radars",
+   "context": true
+  },
+  {
+   "id": "bo-105",
+   "branch": "Army",
+   "category": "helicopters",
+   "name": "MBB/IPTN NBO-105 CB",
+   "cls": "Light utility helicopter",
+   "status": "service",
+   "inService": 12,
+   "onOrder": 0,
+   "count_en": "12 in service",
+   "count_id": "12 aktif",
+   "origin_en": "Germany / Indonesia",
+   "origin_id": "Jerman / Indonesia",
+   "manufacturer": "IPTN (PTDI) under MBB licence",
+   "role_en": "Light utility / observation helicopter",
+   "role_id": "Helikopter serbaguna / observasi ringan",
+   "units": "Penerbad",
+   "summary_en": "Licence-built Bo 105s used by Army Aviation for liaison, observation and training.",
+   "summary_id": "Bo 105 produksi lisensi yang dipakai Penerbad untuk penghubung, observasi, dan latihan.",
+   "specs": {
+    "speed": {
+     "en": "242 km/h max · 204 km/h cruise",
+     "id": "242 km/jam maks. · 204 km/jam jelajah"
+    },
+    "range": {
+     "en": "575 km",
+     "id": "575 km"
+    },
+    "crew": "1–2",
+    "payload": {
+     "en": "3 passengers",
+     "id": "3 penumpang"
+    },
+    "ceiling": "5,180 m",
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    }
+   },
+   "key": [
+    "speed",
+    "payload",
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/bo-105.jpg",
+   "imageCredit": "M Radzi Desa / Wikimedia Commons (GFDL 1.2)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_-_MBB_(IPTN)_NBO-105CB-4.jpg",
+   "imageAlt": "MBB/IPTN NBO-105 CB",
+   "rotor": {
+    "cls": "utility",
+    "model": "bo105",
+    "liv": "army",
+    "maxKmh": 242,
+    "cruiseKmh": 204,
+    "rangeKm": 575,
+    "ceilingM": 5180,
+    "pax": 3,
+    "crew": "1–2",
+    "radar": "none",
+    "radarName": "No radar",
+    "cm": false,
+    "blades": 4,
+    "engines": 2,
+    "tail": "rotor"
+   }
+  },
+  {
+   "id": "ka-32",
+   "branch": "Army",
+   "category": "helicopters",
+   "name": "Kamov Ka-32T",
+   "cls": "Coaxial-rotor utility helicopter",
+   "status": "service",
+   "inService": 2,
+   "onOrder": 0,
+   "count_en": "2 in service",
+   "count_id": "2 aktif",
+   "origin_en": "Russia",
+   "origin_id": "Rusia",
+   "manufacturer": "Kumertau Aviation (Kamov)",
+   "role_en": "Utility / firefighting helicopter",
+   "role_id": "Helikopter serbaguna / pemadam",
+   "units": "Penerbad",
+   "summary_en": "Coaxial-rotor Kamovs with no tail rotor, used for heavy utility and disaster relief.",
+   "summary_id": "Helikopter Kamov rotor koaksial tanpa rotor ekor, untuk angkut berat dan bantuan bencana.",
+   "specs": {
+    "speed": {
+     "en": "260 km/h max · 230 km/h cruise",
+     "id": "260 km/jam maks. · 230 km/jam jelajah"
+    },
+    "range": {
+     "en": "800 km",
+     "id": "800 km"
+    },
+    "crew": "2–3",
+    "payload": {
+     "en": "16 passengers",
+     "id": "16 penumpang"
+    },
+    "ceiling": "5,000 m",
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    }
+   },
+   "key": [
+    "speed",
+    "payload",
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/ka-32.jpg",
+   "imageCredit": "Timofeich at Russian Wikipedia / Wikimedia Commons (CC BY-SA 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Kamov_Ka-32T_(1).jpg",
+   "imageAlt": "Kamov Ka-32T",
+   "rotor": {
+    "cls": "utility",
+    "model": "ka32",
+    "liv": "army",
+    "maxKmh": 260,
+    "cruiseKmh": 230,
+    "rangeKm": 800,
+    "ceilingM": 5000,
+    "pax": 16,
+    "crew": "2–3",
+    "radar": "none",
+    "radarName": "Weather radar",
+    "cm": false,
+    "blades": 3,
+    "engines": 2,
+    "tail": "coax"
+   }
+  },
+  {
+   "id": "mi-8amt",
+   "branch": "Army",
+   "category": "helicopters",
+   "name": "Mil Mi-8AMT",
+   "cls": "Medium transport helicopter",
+   "status": "service",
+   "inService": 2,
+   "onOrder": 0,
+   "count_en": "2 in service",
+   "count_id": "2 aktif",
+   "origin_en": "Russia",
+   "origin_id": "Rusia",
+   "manufacturer": "Ulan-Ude Aviation Plant",
+   "role_en": "Transport helicopter",
+   "role_id": "Helikopter angkut",
+   "units": "Penerbad",
+   "summary_en": "Ulan-Ude-built Mi-8AMT (Mi-171) transports flying alongside the Mi-17V-5s.",
+   "summary_id": "Helikopter angkut Mi-8AMT (Mi-171) buatan Ulan-Ude yang terbang bersama Mi-17V-5.",
+   "specs": {
+    "speed": {
+     "en": "250 km/h max · 230 km/h cruise",
+     "id": "250 km/jam maks. · 230 km/jam jelajah"
+    },
+    "range": {
+     "en": "610 km",
+     "id": "610 km"
+    },
+    "crew": "3",
+    "payload": {
+     "en": "26 passengers",
+     "id": "26 penumpang"
+    },
+    "ceiling": "6,000 m",
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    }
+   },
+   "key": [
+    "speed",
+    "payload",
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/mi-8amt.jpg",
+   "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Mi-8AMT_Penerbad_090626.jpg",
+   "imageAlt": "Mil Mi-8AMT",
+   "rotor": {
+    "cls": "utility",
+    "model": "mi8amt",
+    "liv": "army",
+    "maxKmh": 250,
+    "cruiseKmh": 230,
+    "rangeKm": 610,
+    "ceilingM": 6000,
+    "pax": 26,
+    "crew": "3",
+    "radar": "none",
+    "radarName": "Weather radar",
+    "cm": false,
+    "blades": 5,
+    "engines": 2,
+    "tail": "rotor"
+   }
+  },
+  {
+   "id": "hughes-300",
+   "branch": "Army",
+   "category": "helicopters",
+   "name": "Hughes 300C",
+   "cls": "Training helicopter",
+   "status": "service",
+   "inService": 20,
+   "onOrder": 0,
+   "count_en": "20 in service",
+   "count_id": "20 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Hughes / Schweizer",
+   "role_en": "Primary training helicopter",
+   "role_id": "Helikopter latih dasar",
+   "units": "Penerbad",
+   "summary_en": "Small piston trainers used for primary rotary-wing pilot training at Pusdikpenerbad.",
+   "summary_id": "Helikopter latih bermesin piston untuk pendidikan dasar penerbang di Pusdikpenerbad.",
+   "specs": {
+    "speed": {
+     "en": "169 km/h max · 153 km/h cruise",
+     "id": "169 km/jam maks. · 153 km/jam jelajah"
+    },
+    "range": {
+     "en": "360 km",
+     "id": "360 km"
+    },
+    "crew": "1",
+    "payload": {
+     "en": "2 passengers",
+     "id": "2 penumpang"
+    },
+    "ceiling": "3,110 m",
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    }
+   },
+   "key": [
+    "speed",
+    "payload",
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/hughes-300.jpg",
+   "imageCredit": "Pusat Pendidikan Pusat Penerbangan Angkatan Darat / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_Aviation_Sikorsky_S-300.jpg",
+   "imageAlt": "Hughes 300C",
+   "rotor": {
+    "cls": "utility",
+    "model": "h300",
+    "liv": "trainer",
+    "maxKmh": 169,
+    "cruiseKmh": 153,
+    "rangeKm": 360,
+    "ceilingM": 3110,
+    "pax": 2,
+    "crew": "1",
+    "radar": "none",
+    "radarName": "No radar",
+    "cm": false,
+    "blades": 3,
+    "engines": 1,
+    "tail": "rotor"
+   }
+  },
+  {
+   "id": "premier-1",
+   "branch": "Army",
+   "category": "transports",
+   "name": "Beechcraft Premier I",
+   "cls": "VIP light jet",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Raytheon / Beechcraft",
+   "role_en": "VIP transport",
+   "role_id": "Angkut VIP",
+   "units": "Penerbad",
+   "summary_en": "A single Premier I light business jet used by Army Aviation for VIP and liaison flights.",
+   "summary_id": "Satu jet bisnis ringan Premier I yang dipakai Penerbad untuk penerbangan VIP dan penghubung.",
+   "specs": {
+    "speed": {
+     "en": "~854 km/h max (Mach 0.8)",
+     "id": "~854 km/jam maks. (Mach 0,8)"
+    },
+    "range": {
+     "en": "~2,700 km range",
+     "id": "Jangkauan ~2.700 km"
+    },
+    "crew": "1–2 + 6 pax",
+    "ceiling": "12,497 m (41,000 ft)",
+    "radar": {
+     "en": "Weather radar (no fire control)",
+     "id": "Radar cuaca (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/premier-1.jpg",
+   "imageCredit": "YSSYguy at English Wikipedia / Wikimedia Commons (CC BY-SA 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Sydney_Jet_Charter_(VH-VHP)_Beechcraft-Raytheon_390_Premier_IA_at_Sydney_Airport.jpg",
+   "imageAlt": "Beechcraft Premier I",
+   "flight": {
+    "maxKmh": 854,
+    "mach": 0.8,
+    "cruiseKmh": 830,
+    "rangeKm": 2722,
+    "ceilingM": 12497,
+    "radar": "wx",
+    "radarName": "Weather",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tf"
+   }
+  },
+  {
+   "id": "v-bat",
+   "branch": "Army",
+   "category": "uavs",
+   "name": "Shield AI MQ-35 V-BAT",
+   "cls": "VTOL reconnaissance UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service (Kopassus)",
+   "count_id": "Aktif (Kopassus)",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Shield AI",
+   "role_en": "Reconnaissance UAV",
+   "role_id": "UAV pengintai",
+   "units": "Kopassus",
+   "summary_en": "Tail-sitting VTOL drones that launch and land vertically without a runway.",
+   "summary_id": "Drone VTOL tail-sitter yang lepas landas dan mendarat vertikal tanpa landasan.",
+   "specs": {
+    "range": {
+     "en": "~150 km datalink",
+     "id": "Datalink ~150 km"
+    },
+    "endurance": {
+     "en": "~10+ h",
+     "id": "~10+ jam"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/v-bat.jpg",
+   "imageCredit": "U.S. Navy photo by Mass Communication Specialist 3rd Class M / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:V-BAT_is_prepared_for_launch_from_USS_Michael_Monsoor_during_RIMPAC_2022.jpg",
+   "imageAlt": "Shield AI MQ-35 V-BAT"
+  },
+  {
+   "id": "black-hornet",
+   "branch": "Army",
+   "category": "uavs",
+   "name": "Black Hornet Nano",
+   "cls": "Nano reconnaissance UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Norway",
+   "origin_id": "Norwegia",
+   "manufacturer": "Teledyne FLIR",
+   "role_en": "Reconnaissance UAV",
+   "role_id": "UAV pengintai",
+   "units": "Infantry / special forces",
+   "summary_en": "Palm-sized 33 g helicopter drones that give squads a private look over walls and buildings.",
+   "summary_id": "Drone helikopter seukuran telapak tangan (33 g) untuk mengintip dari balik tembok dan gedung.",
+   "specs": {
+    "range": {
+     "en": "~2 km",
+     "id": "~2 km"
+    },
+    "endurance": {
+     "en": "~25 min",
+     "id": "~25 menit"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/black-hornet.jpg",
+   "imageCredit": "Richard Watt / Wikimedia Commons (OGL v1.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Black_Hornet_Nano_Helicopter_UAV.jpg",
+   "imageAlt": "Black Hornet Nano"
+  },
+  {
+   "id": "alpha-a900",
+   "branch": "Army",
+   "category": "uavs",
+   "name": "Alpha A900",
+   "cls": "Unmanned helicopter",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service (field artillery)",
+   "count_id": "Aktif (armed)",
+   "origin_en": "Spain",
+   "origin_id": "Spanyol",
+   "manufacturer": "Alpha Unmanned Systems",
+   "role_en": "Reconnaissance UAV",
+   "role_id": "UAV pengintai",
+   "units": "Armed (field artillery)",
+   "summary_en": "Small unmanned helicopters used by field artillery for target spotting and fire correction.",
+   "summary_id": "Helikopter nirawak kecil yang dipakai armed untuk pengamatan sasaran dan koreksi tembakan.",
+   "specs": {
+    "range": {
+     "en": "~30 km datalink",
+     "id": "Datalink ~30 km"
+    },
+    "endurance": {
+     "en": "~3 h",
+     "id": "~3 jam"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/alpha-a900.jpg",
+   "imageCredit": "Indonesian Army Field Artillery Weapons Center (Pussenarmed) / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Danpussenarmed_tinjau_uji_coba_UAV_ALPHA_A900_(2).jpg",
+   "imageAlt": "Alpha A900"
+  },
+  {
+   "id": "elang-laut-25",
+   "branch": "Army",
+   "category": "uavs",
+   "name": "Elang Laut 25",
+   "cls": "Mapping / survey UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service (Dittopad)",
+   "count_id": "Aktif (Dittopad)",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "Indonesian industry",
+   "role_en": "Reconnaissance UAV",
+   "role_id": "UAV pengintai",
+   "units": "Army Directorate of Topography (Dittopad)",
+   "summary_en": "Survey drone used by the Army Directorate of Topography for aerial mapping.",
+   "summary_id": "Drone survei yang dipakai Direktorat Topografi TNI-AD untuk pemetaan udara.",
+   "specs": {
+    "range": {
+     "en": "Mapping missions (local)",
+     "id": "Misi pemetaan (lokal)"
+    },
+    "endurance": {
+     "en": "n/a publicly",
+     "id": "tidak dipublikasikan"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/elang-laut-25.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "imageAlt": "Elang Laut 25"
+  },
+  {
+   "id": "adri",
+   "branch": "Army",
+   "category": "amphibious",
+   "name": "ADRI landing ships",
+   "cls": "Army landing ship / logistics",
+   "status": "service",
+   "inService": 8,
+   "onOrder": 2,
+   "count_en": "8 active + 2 × ADRI-LIII building",
+   "count_id": "8 aktif + 2 × ADRI-LIII dibangun",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "Indonesian shipyards",
+   "role_en": "Logistics landing ship",
+   "role_id": "Kapal pendarat logistik",
+   "units": "Pusbekangad",
+   "summary_en": "The Army's own landing ships (up to 1,500 DWT) for moving troops and vehicles between islands; two 2,500 DWT ADRI-LIII class are under construction.",
+   "summary_id": "Kapal pendarat milik TNI-AD (hingga 1.500 DWT) untuk memindahkan pasukan dan kendaraan antarpulau; dua kapal kelas ADRI-LIII 2.500 DWT sedang dibangun.",
+   "specs": {
+    "displacement": {
+     "en": "Up to 1,500 DWT (2,500 DWT ADRI-LIII)",
+     "id": "Hingga 1.500 DWT (2.500 DWT ADRI-LIII)"
+    },
+    "role": {
+     "en": "Troop, vehicle & cargo sealift",
+     "id": "Angkut laut pasukan, kendaraan & logistik"
+    }
+   },
+   "key": [
+    "displacement"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/adri.jpg",
+   "imageCredit": "Penerangan Pusbekangad / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KM_ADRI_LI_dikerahkan_Kasad_Bantu_Bencana_Alam_Banjir_di_NTB_dan_NTT.jpg",
+   "imageAlt": "ADRI landing ships"
+  },
+  {
+   "id": "kmc-komando",
+   "branch": "Army",
+   "category": "patrol",
+   "name": "KMC Komando",
+   "cls": "Fast assault / transport boat",
+   "status": "service",
+   "inService": 13,
+   "onOrder": 0,
+   "count_en": "13 in service",
+   "count_id": "13 aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT Tesco Indomaritim",
+   "role_en": "Fast assault boat",
+   "role_id": "Kapal motor cepat serbu",
+   "units": "Kodam / Kopassus",
+   "summary_en": "Army fast boats (Kapal Motor Cepat) for coastal patrol, troop insertion and border security.",
+   "summary_id": "Kapal Motor Cepat TNI-AD untuk patroli pesisir, penyusupan pasukan, dan pengamanan perbatasan.",
+   "specs": {
+    "speed": {
+     "en": "~40 knots",
+     "id": "~40 knot"
+    },
+    "armament": {
+     "en": "12.7 mm MG",
+     "id": "SMB 12,7 mm"
+    }
+   },
+   "key": [
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
+   "image": "./assets/equipment/kmc-komando.jpg",
+   "imageCredit": "TNI AD / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Kodam_Wirabuana_Diperkuat_KMC_Komando.jpg",
+   "imageAlt": "KMC Komando"
   }
  ],
  "flight_note_en": "Aircraft performance figures are publicly documented manufacturer / reference values (max vs cruise marked); they vary with load, altitude and variant.",

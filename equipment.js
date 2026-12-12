@@ -392,7 +392,7 @@
     "super-tucano": { s: "tprop", e: 1, k: "tp" }, "kt-1b": { s: "tprop", e: 1, k: "tp" }, "g120tp": { s: "tprop", e: 1, k: "tp" }, "pc-21": { s: "tprop", e: 1, k: "tp" },
     "a400m": { s: "quad", e: 4, k: "tp" }, "c-130j": { s: "quad", e: 4, k: "tp" }, "c-130h": { s: "quad", e: 4, k: "tp" },
     "cn235-mpa": { s: "twintp", e: 2, k: "tp" }, "cn235-c295": { s: "twintp", e: 2, k: "tp" }, "nc212": { s: "twintp", e: 2, k: "tp" }, "n219": { s: "twintp", e: 2, k: "tp" },
-    "b737-mpa": { s: "airliner", e: 2, k: "tf" }, "pc-24": { s: "bizjet", e: 2, k: "tf" }, "falcon-8x": { s: "bizjet", e: 3, k: "tf" }
+    "b737-mpa": { s: "airliner", e: 2, k: "tf" }, "pc-24": { s: "bizjet", e: 2, k: "tf" }, "premier-1": { s: "bizjet", e: 2, k: "tf" }, "falcon-8x": { s: "bizjet", e: 3, k: "tf" }
   };
   // right-half outlines, nose at y=-50 pointing up; mirrored at draw time
   var SHAPES = {
@@ -867,7 +867,7 @@
     vip: { a: "#FFFFFF", b: "#EDF1F5", c: "#B3BDC9", stripe: "#1E3A8A", vip: 1, seam: "rgba(51,65,85,.3)", rim: "rgba(51,65,85,.55)" }
   };
   var LIV_BY_ID = { "kaan": "stealth", "kf-21": "stealth", "super-tucano": "camo", "kt-1b": "trainer", "g120tp": "trainer", "pc-21": "trainer", "a400m": "transport", "c-130j": "transport", "c-130h": "transport",
-    "cn235-c295": "transport", "nc212": "transport", "n219": "transport", "cn235-mpa": "vip", "b737-mpa": "vip", "pc-24": "vip", "falcon-8x": "vip" };
+    "cn235-c295": "transport", "nc212": "transport", "n219": "transport", "cn235-mpa": "vip", "b737-mpa": "vip", "pc-24": "vip", "falcon-8x": "vip", "premier-1": "vip" };
   function rrect(x, a, b, w, h, r) { r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   function pent(x, cx, cy, r) { x.beginPath(); for (var n = 0; n < 5; n++) { var a = -Math.PI / 2 + n * 1.2566; x[n ? "lineTo" : "moveTo"](cx + Math.cos(a) * r, cy + Math.sin(a) * r); } x.closePath(); }
   function dfDraw() {
@@ -1000,7 +1000,7 @@
 
   // ===== Grok Imagine top-down plane sprites (1-to-1, nose up, longest side = 100 units); procedural fallback until loaded =====
   // ar = width/height, tip = starboard wingtip (nav light) in sprite units, m = largest real dimension (span or length) in metres
-  var PSPR = { "a400m": { ar: 1.0159, tip: [49.8,3.9], m: 45.1 }, "b737-mpa": { ar: 0.9219, tip: [45.9,17.8], m: 30.5 }, "c-130h": { ar: 1.147, tip: [49.8,-2.9], m: 40.4 }, "c-130j": { ar: 1.0667, tip: [49.8,-5.2], m: 40.4 }, "cn235-c295": { ar: 1.0667, tip: [49.5,-1.2], m: 25.8 }, "cn235-mpa": { ar: 1.2261, tip: [49.5,-3.4], m: 25.8 }, "f-15ex": { ar: 0.7438, tip: [37,21.7], m: 19.4 }, "f-16": { ar: 0.8094, tip: [40.2,22], m: 15.1 }, "falcon-8x": { ar: 1.0127, tip: [49.8,29.6], m: 26.3 }, "flanker": { ar: 0.875, tip: [43.6,24.8], m: 21.9 }, "g120tp": { ar: 1.1073, tip: [49.8,-14.8], m: 10.2 }, "hawk-209": { ar: 0.8562, tip: [42.7,20.5], m: 11.4 }, "j-10ce": { ar: 0.6813, tip: [33.9,28.6], m: 16.9 }, "kaan": { ar: 0.775, tip: [38.6,22.7], m: 21 }, "kf-21": { ar: 0.7438, tip: [37,22.4], m: 16.9 }, "kt-1b": { ar: 0.9688, tip: [48.3,1.2], m: 10.6 }, "m-346f": { ar: 0.8031, tip: [40,22.8], m: 11.5 }, "n219": { ar: 1.1228, tip: [49.8,-1.7], m: 19.5 }, "nc212": { ar: 1.0884, tip: [49.8,-3.6], m: 20.3 }, "pc-21": { ar: 1.0356, tip: [49.8,-0.8], m: 11.2 }, "pc-24": { ar: 0.9594, tip: [47.8,15.5], m: 17.2 }, "rafale": { ar: 0.7438, tip: [37,31.3], m: 15.3 }, "super-tucano": { ar: 1.0224, tip: [49.8,-8.4], m: 11.4 }, "t-50i": { ar: 0.7375, tip: [36.7,19.7], m: 13.1 } };
+  var PSPR = { "a400m": { ar: 1.0159, tip: [49.8,3.9], m: 45.1 }, "b737-mpa": { ar: 0.9219, tip: [45.9,17.8], m: 30.5 }, "c-130h": { ar: 1.147, tip: [49.8,-2.9], m: 40.4 }, "c-130j": { ar: 1.0667, tip: [49.8,-5.2], m: 40.4 }, "cn235-c295": { ar: 1.0667, tip: [49.5,-1.2], m: 25.8 }, "cn235-mpa": { ar: 1.2261, tip: [49.5,-3.4], m: 25.8 }, "f-15ex": { ar: 0.7438, tip: [37,21.7], m: 19.4 }, "f-16": { ar: 0.8094, tip: [40.2,22], m: 15.1 }, "falcon-8x": { ar: 1.0127, tip: [49.8,29.6], m: 26.3 }, "flanker": { ar: 0.875, tip: [43.6,24.8], m: 21.9 }, "g120tp": { ar: 1.1073, tip: [49.8,-14.8], m: 10.2 }, "hawk-209": { ar: 0.8562, tip: [42.7,20.5], m: 11.4 }, "j-10ce": { ar: 0.6813, tip: [33.9,28.6], m: 16.9 }, "kaan": { ar: 0.775, tip: [38.6,22.7], m: 21 }, "kf-21": { ar: 0.7438, tip: [37,22.4], m: 16.9 }, "kt-1b": { ar: 0.9688, tip: [48.3,1.2], m: 10.6 }, "m-346f": { ar: 0.8031, tip: [40,22.8], m: 11.5 }, "n219": { ar: 1.1228, tip: [49.8,-1.7], m: 19.5 }, "nc212": { ar: 1.0884, tip: [49.8,-3.6], m: 20.3 }, "pc-21": { ar: 1.0356, tip: [49.8,-0.8], m: 11.2 }, "pc-24": { ar: 0.9594, tip: [47.8,15.5], m: 17.2 }, "premier-1": { ar: 0.9938, tip: [49.6,22], m: 14.0 }, "rafale": { ar: 0.7438, tip: [37,31.3], m: 15.3 }, "super-tucano": { ar: 1.0224, tip: [49.8,-8.4], m: 11.4 }, "t-50i": { ar: 0.7375, tip: [36.7,19.7], m: 13.1 } };
   // lazy: only the two airframes on screen are fetched
   function loadPlaneSprites(ids) {
     ids.forEach(function (k) {
@@ -1269,7 +1269,11 @@
     bell412: { fw: 7.8, ce: 12, bw: 2.6, can: "wide", nw: 4.8, rr: 44, ry: -12, st: 8, tail: "rotor" },
     aw189: { fw: 8.8, ce: 14, bw: 2.8, can: "wide", sp: 1, nw: 5.4, rr: 45, ry: -10, st: 8, tail: "rotor", nose: "wx" },
     panther: { fw: 7.4, ce: 10, bw: 2.4, can: "wide", wg: 10, wy: -4, py: [[10, "torp"]], nw: 4.6, rr: 40, ry: -12, st: 6, tail: "fen", nose: "wx" },
-    ec120: { fw: 6.6, ce: 6, bw: 2, can: "bubble", nw: 3.6, rr: 40, ry: -14, st: 6, tail: "fen" }
+    ec120: { fw: 6.6, ce: 6, bw: 2, can: "bubble", nw: 3.6, rr: 40, ry: -14, st: 6, tail: "fen" },
+    bo105: { fw: 6.6, ce: 6, bw: 2, can: "bubble", nw: 3.8, rr: 41, ry: -14, st: 6, tail: "rotor" },
+    ka32: { fw: 9, ce: 16, bw: 4.2, can: "wide", nw: 5.4, rr: 40, ry: -8, st: 8, tail: "coax", coax: 1 },
+    mi8amt: { fw: 10, ce: 22, bw: 3.4, can: "wide", nw: 6.5, rr: 50, ry: -8, st: 8, tail: "rotor", ramp: 1 },
+    h300: { fw: 5, ce: 4, bw: 1.2, can: "bubble", nw: 2.8, rr: 36, ry: -20, st: 5, tail: "rotor" }
   };
   var HLIV = {
     armyDark: { a: "#6A7458", b: "#454E39", c: "#272D21", seam: "rgba(0,0,0,.32)", rim: "rgba(10,14,8,.8)" },
@@ -1588,10 +1592,12 @@
     aw189: { f: "heli-aw189.png", hub: .36, tail: .97 }, h225m: { f: "heli-h225m.png", hub: .40, tail: .94 },
     mi17: { f: "heli-mi17.png", hub: .29, tail: .94 }, puma: { f: "heli-superpuma.png", hub: .35, tail: .93 },
     panther: { f: "heli-panther.png", hub: .37, tail: 0 }, fennec: { f: "heli-fennec.png", hub: .32, tail: .95 },
-    ec120: { f: "heli-ec120.png", hub: .33, tail: 0 }
+    ec120: { f: "heli-ec120.png", hub: .33, tail: 0 },
+    bo105: { f: "heli-bo-105.png", hub: .30, tail: .93 }, ka32: { f: "heli-ka-32.png", hub: .37, tail: 0 },
+    mi8amt: { f: "heli-mi-8amt.png", hub: .28, tail: .95 }, h300: { f: "heli-hughes-300.png", hub: .22, tail: .93 }
   };
   // 1-to-1: every helicopter model has its own dedicated sprite
-  var HSMAP = { apache: "apache", mi35: "mi35", h225m: "h225m", mi17: "mi17", puma: "puma", blackhawk: "blackhawk", bell412: "bell412", aw189: "aw189", fennec: "fennec", panther: "panther", ec120: "ec120" };
+  var HSMAP = { apache: "apache", mi35: "mi35", h225m: "h225m", mi17: "mi17", puma: "puma", blackhawk: "blackhawk", bell412: "bell412", aw189: "aw189", fennec: "fennec", panther: "panther", ec120: "ec120", bo105: "bo105", ka32: "ka32", mi8amt: "mi8amt", h300: "h300" };
   var TERR = { img: null, ok: false, tile: null, tk: "" };
   function assetRedraw() { if (hf.live && !hf.raf && hf.ctx) { try { hfDraw(); } catch (e) {} } }
   function loadHeliAssets() {
@@ -1658,6 +1664,11 @@
       x.strokeStyle = "rgba(20,22,18," + (g ? .1 : .55).toFixed(2) + ")"; x.lineWidth = g ? 2.8 : 2.2;
       x.beginPath(); x.moveTo(Math.cos(ba) * 3, hy + Math.sin(ba) * 3); x.lineTo(Math.cos(ba) * rr * .97, hy + Math.sin(ba) * rr * .97); x.stroke();
       if (!g) { x.strokeStyle = "rgba(250,204,21,.6)"; x.lineWidth = 2.2; x.beginPath(); x.moveTo(Math.cos(ba) * rr * .9, hy + Math.sin(ba) * rr * .9); x.lineTo(Math.cos(ba) * rr * .97, hy + Math.sin(ba) * rr * .97); x.stroke(); }
+    }
+    if (M.coax) for (var b2 = 0; b2 < nb; b2++) for (var g2 = 3; g2 >= 0; g2--) {
+      var bb = -rot + .5 + b2 * 6.283 / nb + g2 * 0.11 * p.rpm;
+      x.strokeStyle = "rgba(20,22,18," + (g2 ? .1 : .5).toFixed(2) + ")"; x.lineWidth = g2 ? 2.8 : 2.2;
+      x.beginPath(); x.moveTo(Math.cos(bb) * 3, hy + Math.sin(bb) * 3); x.lineTo(Math.cos(bb) * rr * .97, hy + Math.sin(bb) * rr * .97); x.stroke();
     }
     var hg4 = x.createRadialGradient(lx * 1.2, hy + ly * 1.2, 0, 0, hy, 3.8); hg4.addColorStop(0, "#E5E7EB"); hg4.addColorStop(1, "#1F2937");
     x.fillStyle = hg4; x.beginPath(); x.arc(0, hy, 3.6, 0, 6.283); x.fill();
@@ -1991,7 +2002,7 @@
       tkNoRange: "angka lambung 2A4", tkWater: "{n} km/jam di air" }
   };
   Object.keys(TKT).forEach(function (l) { Object.keys(TKT[l]).forEach(function (k) { T[l][k] = TKT[l][k]; }); });
-  var TSHORT = { "leopard-2": "Leopard 2RI", "leopard-2a4": "Leopard 2A4+", "harimau": "Harimau", "amx-13": "AMX-13", "scorpion": "Scorpion 90", "pt-76": "PT-76M" };
+  var TSHORT = { "leopard-2": "Leopard 2RI", "leopard-2a4": "Leopard 2A4+", "harimau": "Harimau", "amx-13": "AMX-13", "scorpion": "Scorpion 90", "pt-76": "PT-76M", "altay": "Altay" };
   var TSPR = {};
   var TTERR = { img: null, ok: false, tile: null, tk: "" };
   function TK(it) { return (it && it.tank) || {}; }
@@ -2169,9 +2180,9 @@
       var s = TSPR[f] = { ok: false }, im = new Image(); s.img = im;
       im.onload = function () { var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#16120A"; g.fillRect(0, 0, c.width, c.height); s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; tkAssetRedraw(); };
       im.onerror = function () { s.ok = false; };
-      im.src = "./assets/sprites/tank-" + f + ".png?v=20261213b";
+      im.src = "./assets/sprites/tank-" + f + ".png?v=20261213c";
     });
-    if (!TTERR.img) { var ti = new Image(); TTERR.img = ti; ti.onload = function () { TTERR.ok = true; TTERR.tk = ""; tkAssetRedraw(); }; ti.onerror = function () { TTERR.ok = false; }; ti.src = "./assets/sprites/terrain-tank-field.jpg?v=20261213b"; }
+    if (!TTERR.img) { var ti = new Image(); TTERR.img = ti; ti.onload = function () { TTERR.ok = true; TTERR.tk = ""; tkAssetRedraw(); }; ti.onerror = function () { TTERR.ok = false; }; ti.src = "./assets/sprites/terrain-tank-field.jpg?v=20261213c"; }
   }
   function tkTerr(x, W, H, d) {
     if (!TTERR.ok) { x.fillStyle = "#6B5E43"; x.fillRect(0, 0, W, H); return; }
@@ -2312,8 +2323,8 @@
       eRange: "+Jarak", eCal: "+Kaliber", eSalvo: "+Salvo", eSp: "+Gerak sendiri" }
   };
   [APT, ART].forEach(function (D) { Object.keys(D).forEach(function (l) { Object.keys(D[l]).forEach(function (k) { if (!T[l][k] || /^(ap|ar|ty|w)/.test(k)) T[l][k] = D[l][k]; }); }); });
-  var ASHORT = { "bmp-3f": "BMP-3F", "aav7": "AAV7", "btr-4": "BTR-4M", "marder": "Marder", "anoa": "Anoa", "badak": "Badak", "pandur": "Pandur II", "komodo": "Komodo", "m113": "M113", "stormer": "Stormer",
-    "caesar": "CAESAR", "astros": "Astros", "m109": "M109A4", "kh-179": "KH-179", "rm-70": "RM-70", "brahmos": "BrahMos", "khan": "Khan" };
+  var ASHORT = { "bmp-3f": "BMP-3F", "aav7": "AAV7", "btr-4": "BTR-4M", "marder": "Marder", "anoa": "Anoa", "badak": "Badak", "pandur": "Pandur II", "komodo": "Komodo", "m113": "M113", "stormer": "Stormer", "tarantula": "Tarantula", "vab": "VAB", "v-150": "V-150", "amx-vci": "AMX-VCI", "btr-40": "BTR-40", "wz551": "WZ551", "vbl": "VBL", "commando-scout": "Cmdo Scout", "maung": "Maung", "bushmaster": "Bushmaster", "vamtac": "VAMTAC", "sherpa": "Sherpa", "p6-atav": "P6 ATAV", "ilsv": "ILSV", "buffel": "Büffel", "biber": "Biber", "dachs": "Dachs", "m3-rig": "M3 Rig",
+    "caesar": "CAESAR", "astros": "Astros", "m109": "M109A4", "kh-179": "KH-179", "rm-70": "RM-70", "brahmos": "BrahMos", "khan": "Khan", "m101": "M101", "amx-mk61": "AMX Mk 61", "fh-2000": "FH-2000", "m-48": "M-48" };
   var XSPR = {};
   function AP(it) { return (it && it.apc) || {}; }
   function AR(it) { return (it && it.arty) || {}; }
@@ -2326,7 +2337,7 @@
     var s = XSPR[f] = { ok: false }, im = new Image(); s.img = im;
     im.onload = function () { var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#16120A"; g.fillRect(0, 0, c.width, c.height); s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; xRedraw(); };
     im.onerror = function () { s.ok = false; };
-    im.src = "./assets/sprites/" + f + ".png?v=20261213b";
+    im.src = "./assets/sprites/" + f + ".png?v=20261213c";
     return s;
   }
   function xTerr() { loadTankAssets([]); }

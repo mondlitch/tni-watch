@@ -458,3 +458,16 @@ img,svg,video,table{max-width:100%}
   .cmp-tray,.cmp-inner,.cmp-chips{max-width:100%;min-width:0}
   .mast-grid,.mast-text,.strip-inner{min-width:0;max-width:100%}
 }
+
+/* v20261212c: Planned status + 4-stat strip + wrapping status control */
+.eq-stats{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr)}
+.st-planned b{color:#9A6400}
+.eq-badge.planned{background:#FFF6E0;color:#7A4F00;border:1px dashed #C08A1E}
+@media (max-width:900px){.eq-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){
+  .eq-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eq-tools{flex-wrap:wrap;gap:8px}
+  .eq-tools .seg{flex:1 1 100%;display:flex;min-width:0}
+  .eq-tools .seg button{flex:1 1 0;min-width:0;padding:7px 4px;text-align:center}
+  .eq-tools .search{flex:1 1 100%;min-width:0}
+}

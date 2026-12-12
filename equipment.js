@@ -5,11 +5,11 @@
     en: {
       all: "All", Navy: "Navy · TNI-AL", Army: "Army · TNI-AD", "Air Force": "Air Force · TNI-AU",
       NavyShort: "Navy", ArmyShort: "Army", "Air ForceShort": "Air Force",
-      submarines: "Submarines", frigates: "Frigates & Corvettes", amphibious: "Amphibious & Capital",
-      tanks: "Tanks", armour: "Armoured Vehicles", artillery: "Artillery & Helicopters",
-      fighters: "Fighters", transports: "Transports", trainers: "Trainers",
-      service: "In Service", order: "On Order", stAll: "All",
-      shown: "Platforms shown", inService: "In service", onOrder: "On order", byBranch: "By branch",
+      submarines: "Submarines", frigates: "Frigates & Corvettes", patrol: "Fast Attack & Patrol", amphibious: "Amphibious & Carrier",
+      support: "Auxiliaries & MCM", tanks: "Tanks", armour: "Armoured Vehicles", artillery: "Artillery & Missiles", airdef: "Air Defence",
+      fighters: "Fighters", transports: "Transports & MPA", helicopters: "Helicopters", trainers: "Trainers", uavs: "Drones",
+      service: "In Service", order: "On Order", planned: "Planned", stAll: "All",
+      shown: "Platforms shown", inService: "In service", onOrder: "On order", onPlanned: "Planned / MoU", byBranch: "By branch",
       searchPh: "Search platforms, makers, roles…",
       viewSpecs: "View specs", compare: "Compare", added: "Added",
       fleet: "Fleet", units: "Units", origin: "Origin", maker: "Manufacturer", role: "Role",
@@ -26,11 +26,11 @@
     id: {
       all: "Semua", Navy: "AL · TNI-AL", Army: "AD · TNI-AD", "Air Force": "AU · TNI-AU",
       NavyShort: "TNI AL", ArmyShort: "TNI AD", "Air ForceShort": "TNI AU",
-      submarines: "Kapal Selam", frigates: "Fregat & Korvet", amphibious: "Amfibi & Kapal Induk",
-      tanks: "Tank", armour: "Kendaraan Lapis Baja", artillery: "Artileri & Helikopter",
-      fighters: "Pesawat Tempur", transports: "Pesawat Angkut", trainers: "Pesawat Latih",
-      service: "Aktif", order: "Dipesan", stAll: "Semua",
-      shown: "Alutsista ditampilkan", inService: "Aktif", onOrder: "Dipesan", byBranch: "Per matra",
+      submarines: "Kapal Selam", frigates: "Fregat & Korvet", patrol: "Kapal Cepat & Patroli", amphibious: "Amfibi & Kapal Induk",
+      support: "Kapal Bantu & Ranjau", tanks: "Tank", armour: "Kendaraan Lapis Baja", artillery: "Artileri & Rudal", airdef: "Pertahanan Udara",
+      fighters: "Pesawat Tempur", transports: "Angkut & Patroli", helicopters: "Helikopter", trainers: "Pesawat Latih", uavs: "Drone",
+      service: "Aktif", order: "Dipesan", planned: "Direncanakan", stAll: "Semua",
+      shown: "Alutsista ditampilkan", inService: "Aktif", onOrder: "Dipesan", onPlanned: "Direncanakan / MoU", byBranch: "Per matra",
       searchPh: "Cari alutsista, produsen, peran…",
       viewSpecs: "Lihat spesifikasi", compare: "Bandingkan", added: "Ditambahkan",
       fleet: "Armada", units: "Unit", origin: "Asal", maker: "Produsen", role: "Peran",
@@ -45,8 +45,8 @@
       count: "{n} ditampilkan"
     }
   };
-  var CATS = { Navy: ["submarines", "frigates", "amphibious"], Army: ["tanks", "armour", "artillery"], "Air Force": ["fighters", "transports", "trainers"] };
-  var ALLCATS = ["submarines", "frigates", "amphibious", "tanks", "armour", "artillery", "fighters", "transports", "trainers"];
+  var ALLCATS = ["submarines", "frigates", "patrol", "amphibious", "support", "tanks", "armour", "artillery", "airdef", "fighters", "transports", "helicopters", "trainers", "uavs"];
+  var CATS = {};
   var SPEC_ORDER = ["displacement", "weight", "length", "speed", "range", "payload", "crew", "propulsion", "engine", "aircraft", "armament"];
   // light-touch translation of unit words inside spec values
   var VAL_ID = [[/\(surfaced\)/g, "(di permukaan)"], [/\(submerged\)/g, "(menyelam)"], [/\(full load, class est\.\)/g, "(muatan penuh, perkiraan kelas)"], [/\(full load\)/g, "(muatan penuh)"],
@@ -56,7 +56,7 @@
     [/torpedo tubes/g, "tabung torpedo"], [/helicopters/g, "helikopter"], [/Helicopter deck; well deck for landing craft/g, "Dek helikopter; dek basah untuk kapal pendarat"],
     [/full missile fit not detailed publicly/g, "konfigurasi rudal lengkap belum dipublikasikan"], [/Diesel-electric, full lithium-ion batteries/g, "Diesel-listrik, baterai litium-ion penuh"],
     [/Scorpène family: 6 tubes/g, "keluarga Scorpène: 6 tabung"], [/Remote weapon station or Mistral Atlas launcher \(variant\)/g, "Senjata kendali jarak jauh atau peluncur Mistral Atlas (tergantung varian)"],
-    [/torpedoes/g, "torpedo"], [/ or /g, " atau "], [/gun/g, "meriam"], [/rockets/g, "roket"], [/bombs/g, "bom"], [/wing guns/g, "senapan sayap"]];
+    [/\(design\)/g, "(desain)"], [/ batteries/g, " baterai"], [/ passengers/g, " penumpang"], [/ fuel/g, " bahan bakar"], [/missiles/g, "rudal"], [/ warhead/g, " hulu ledak"], [/Helicopter deck; hangar on some ships/g, "Dek helikopter; hanggar di sebagian kapal"], [/Helicopter deck/g, "Dek helikopter"], [/ cadets/g, " taruna"], [/\(initial\)/g, "(awal)"], [/\(line of sight\)/g, "(garis pandang)"], [/torpedoes/g, "torpedo"], [/ or /g, " atau "], [/gun/g, "meriam"], [/rockets/g, "roket"], [/bombs/g, "bom"], [/wing guns/g, "senapan sayap"]];
 
   var state = { branch: "all", cat: "all", status: "all", q: "", cmp: [] };
   var data = null, items = [], prevStats = {}, openId = null, lastFocus = null;
@@ -77,7 +77,8 @@
     VAL_ID.forEach(function (p) { s = s.replace(p[0], p[1]); });
     return s;
   }
-  function isOrder(it) { return it.status === "order" || (it.onOrder || 0) > 0; }
+  function isOrder(it) { return it.status === "order" || (it.status === "service" && (it.onOrder || 0) > 0); }
+  function isPlanned(it) { return it.status === "planned"; }
   function specLabel(k) { return t(k); }
 
   function matches(it) {
@@ -85,6 +86,7 @@
     if (state.cat !== "all" && it.category !== state.cat) return false;
     if (state.status === "service" && it.status !== "service") return false;
     if (state.status === "order" && !isOrder(it)) return false;
+    if (state.status === "planned" && !isPlanned(it)) return false;
     var q = state.q.trim().toLowerCase();
     if (!q) return true;
     return [it.name, it.cls, it.manufacturer, it.units, it.role_en, it.role_id, it.origin_en, it.origin_id,
@@ -111,6 +113,7 @@
     animate($("st-shown"), list.length);
     animate($("st-service"), list.filter(function (i) { return i.status === "service"; }).length);
     animate($("st-order"), list.filter(isOrder).length);
+    animate($("st-planned"), list.filter(isPlanned).length);
     var max = 1;
     var c = {};
     ["Navy", "Army", "Air Force"].forEach(function (b) { c[b] = list.filter(function (i) { return i.branch === b; }).length; if (c[b] > max) max = c[b]; });
@@ -126,7 +129,8 @@
       '</figure>';
   }
   function statusBadge(it) {
-    var s = '<span class="eq-badge ' + (it.status === "order" ? "order" : "service") + '">' + esc(t(it.status === "order" ? "order" : "service")) + '</span>';
+    var st = it.status === "order" || it.status === "planned" ? it.status : "service";
+    var s = '<span class="eq-badge ' + st + '">' + esc(t(st)) + '</span>';
     if (it.status === "service" && it.onOrder > 0) s += '<span class="eq-badge order">+' + it.onOrder + ' ' + esc(t("order")) + '</span>';
     return s;
   }
@@ -152,7 +156,7 @@
   }
 
   function renderPills() {
-    var cats = state.branch === "all" ? ALLCATS : CATS[state.branch];
+    var cats = state.branch === "all" ? ALLCATS.filter(function (c) { return items.some(function (i) { return i.category === c; }); }) : (CATS[state.branch] || []);
     if (state.cat !== "all" && cats.indexOf(state.cat) === -1) state.cat = "all";
     $("eq-cats").innerHTML = ["all"].concat(cats).map(function (c) {
       var on = state.cat === c;
@@ -335,6 +339,7 @@
     .then(function (d) {
       data = d;
       items = d.platforms || [];
+      ["Navy", "Army", "Air Force"].forEach(function (b) { CATS[b] = ALLCATS.filter(function (c) { return items.some(function (i) { return i.branch === b && i.category === c; }); }); });
       $("st-total").textContent = items.length;
       applyStatic();
       render();

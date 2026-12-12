@@ -38,6 +38,17 @@
 
   var EXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 
+  function pic(s, cls, eager) {
+    var ok = s.image ? "" : " pic-fallback";
+    return '<figure class="pic ' + cls + ok + '" data-branch="' + esc(s.branch) + '">' +
+      (s.image ? '<img src="' + esc(s.image) + '" alt="' + esc(s.imageAlt || s.headline) + '"' +
+        (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>' : "") +
+      '<span class="pic-tag">' + esc(label(s.branch)) + '</span>' +
+      '<span class="pic-plate" aria-hidden="true">' + esc(s.branch) + '</span>' +
+      (s.imageCredit ? '<figcaption>Photo: ' + esc(s.imageCredit) + '</figcaption>' : "") +
+      '</figure>';
+  }
+
   function sourceBadge(s) {
     return isX(s)
       ? '<span class="badge x">𝕏 Dispatch</span>'
@@ -79,16 +90,15 @@
     hero.hidden = false;
     hero.innerHTML =
       '<article class="lead-main">' +
-        '<div class="plate" aria-hidden="true"><span class="plate-sub">Lead Story · ' + esc(main.published) + '</span>' +
-        '<span class="plate-label">' + esc(main.branch) + '</span><span class="plate-mark">TNI Watch</span></div>' +
+        pic(main, 'pic-hero', true) +
         '<span class="eyebrow">' + esc(label(main.branch)) + '</span>' +
         '<h2><button class="hl-link" data-open="' + esc(main.id) + '">' + esc(main.headline) + '</button></h2>' +
         '<p class="dek">' + esc(main.summary) + '</p>' + metaLine(main) + actions(main) +
       '</article>' +
       '<div class="lead-side">' + side.map(function (s) {
-        return '<article class="mini"><span class="eyebrow">' + esc(label(s.branch)) + '</span>' +
+        return '<article class="mini">' + pic(s, 'pic-thumb') + '<div><span class="eyebrow">' + esc(label(s.branch)) + '</span>' +
           '<h3><button class="hl-link" data-open="' + esc(s.id) + '">' + esc(s.headline) + '</button></h3>' +
-          metaLine(s) + '</article>';
+          metaLine(s) + '</div></article>';
       }).join("") + '</div>';
     return [main].concat(side);
   }
@@ -111,7 +121,7 @@
       return;
     }
     $("feed").innerHTML = list.map(function (s) {
-      return '<article class="card' + (isX(s) ? " is-x" : "") + '"><div class="rail" aria-hidden="true"></div><div>' +
+      return '<article class="card' + (isX(s) ? " is-x" : "") + '">' + pic(s, 'pic-card') + '<div>' +
         '<span class="eyebrow">' + esc(label(s.branch)) + '</span>' +
         '<h3><button class="hl-link" data-open="' + esc(s.id) + '">' + highlight(s.headline) + '</button></h3>' +
         '<p>' + highlight(s.summary) + '</p>' + metaLine(s) + actions(s) + '</div></article>';
@@ -160,7 +170,7 @@
     var s = stories.filter(function (x) { return x.id === id; })[0];
     if (!s) return;
     lastFocus = document.activeElement;
-    $("reader-body").innerHTML =
+    $("reader-body").innerHTML = pic(s, 'pic-reader') +
       '<span class="eyebrow">' + esc(label(s.branch)) + '</span>' +
       '<h2 id="reader-title">' + esc(s.headline) + '</h2>' + metaLine(s) +
       '<div class="body">' + esc(s.summary) + '</div>' +
@@ -243,6 +253,14 @@
     var hash = decodeURIComponent(location.hash.slice(1));
     if (hash) openReader(hash);
   }
+
+  document.addEventListener("error", function (e) {
+    var el = e.target;
+    if (el && el.tagName === "IMG" && el.closest && el.closest(".pic")) {
+      el.closest(".pic").classList.add("pic-fallback");
+      el.remove();
+    }
+  }, true);
 
   bind();
   fetch("./data/stories.json", { cache: "no-cache" })

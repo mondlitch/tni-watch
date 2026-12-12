@@ -13,7 +13,11 @@
       "original": "Kodam Cenderawasih Siagakan 13.751 Prajurit untuk Pulihkan Keamanan Pascakerusuhan di Papua",
       "url": "https://www.pantau.com/nasional/383215/kodam-cenderawasih-siagakan-13751-prajurit-untuk-pulihkan-keamanan-pascakerusuhan-di-papua",
       "published": "3 Dec 2026, 2:50 pm NZDT",
-      "sortKey": "2026-12-03T14:50:00+13:00"
+      "sortKey": "2026-12-03T14:50:00+13:00",
+      "image": "./assets/img/army-cenderawasih-standby.jpg",
+      "imageAlt": "Army officers and troops of Kodam XVII/Cenderawasih in Papua",
+      "imageCredit": "Pantau.com",
+      "imageType": "source"
     },
     {
       "id": "army-adri48-kdkmp",
@@ -26,7 +30,11 @@
       "original": "TNI AD Kerahkan Kapal ADRI 48 Kirim Perlengkapan ke 941 Kopdes Merah Putih di Kalimantan",
       "url": "https://nasional.kompas.com/read/2026/12/11/16464891/tni-ad-kerahkan-kapal-adri-48-kirim-perlengkapan-ke-941-kopdes-merah-putih",
       "published": "11 Dec 2026, 10:46 pm NZDT",
-      "sortKey": "2026-12-11T22:46:00+13:00"
+      "sortKey": "2026-12-11T22:46:00+13:00",
+      "image": "./assets/img/army-adri48-kdkmp.jpg",
+      "imageAlt": "Army vessel ADRI 48 moored at port ahead of its cooperative-equipment delivery",
+      "imageCredit": "Kompas.com",
+      "imageType": "source"
     },
     {
       "id": "army-wamena-kodam-polda",
@@ -39,7 +47,11 @@
       "original": "Pemerintah Segera Bangun Kodam dan Polda Papua Pegunungan di Wamena",
       "url": "https://www.beritasatu.com/nasional/3047292/pemerintah-segera-bangun-kodam-dan-polda-papua-pegunungan-di-wamena",
       "published": "10 Dec 2026, 9:21 pm NZDT",
-      "sortKey": "2026-12-10T21:21:00+13:00"
+      "sortKey": "2026-12-10T21:21:00+13:00",
+      "image": "./assets/img/army-wamena-kodam-polda.jpg",
+      "imageAlt": "Armoured TNI vehicle and security personnel on a street in Wamena, Papua",
+      "imageCredit": "Beritasatu",
+      "imageType": "source"
     },
     {
       "id": "army-hari-juang-manado",
@@ -52,7 +64,11 @@
       "original": "Gelar Doa Bersama Hari Juang TNI AD, Pangdam XIII/Merdeka Soroti Tantangan Geopolitik dan Pembangunan Desa",
       "url": "https://www.manadonews.co.id/2026/12/11/gelar-doa-bersama-hari-juang-tni-ad-pangdam-xiii-merdeka-soroti-tantangan-geopolitik-dan-pembangunan-desa/",
       "published": "11 Dec 2026 (time not stated)",
-      "sortKey": "2026-12-11T12:00:00+13:00"
+      "sortKey": "2026-12-11T12:00:00+13:00",
+      "image": "./assets/img/army-hari-juang-manado.jpg",
+      "imageAlt": "Army personnel assembled for the Hari Juang TNI-AD prayer gathering in Manado",
+      "imageCredit": "Manado News",
+      "imageType": "source"
     },
     {
       "id": "army-x-padang-brahrang",
@@ -65,7 +81,11 @@
       "original": "Post by @tni_ad, 11 Dec 2026",
       "url": "https://x.com/tni_ad/status/2131313050351497519",
       "published": "11 Dec 2026, 10:00 pm NZDT",
-      "sortKey": "2026-12-11T22:00:00+13:00"
+      "sortKey": "2026-12-11T22:00:00+13:00",
+      "image": "./assets/img/army-x-padang-brahrang.jpg",
+      "imageAlt": "Video still from the Army post on the operational Merah Putih cooperative in Padang Brahrang village",
+      "imageCredit": "@tni_ad on X",
+      "imageType": "source"
     },
     {
       "id": "navy-five-marine-battalions",
@@ -78,7 +98,11 @@
       "original": "TNI AL kerahkan lima batalion Marinir ke Papua",
       "url": "https://sumsel.antaranews.com/berita/830031/tni-al-kerahkan-lima-batalion-marinir-ke-papua",
       "published": "9 Dec 2026, 7:54 pm NZDT",
-      "sortKey": "2026-12-09T19:54:00+13:00"
+      "sortKey": "2026-12-09T19:54:00+13:00",
+      "image": "./assets/img/navy-five-marine-battalions.jpg",
+      "imageAlt": "Navy officers and marines at the naming ceremony for KRI Prabu Siliwangi-321",
+      "imageCredit": "ANTARA News Sumsel",
+      "imageType": "source"
     },
     {
       "id": "navy-marines-teach-papua",
@@ -91,7 +115,11 @@
       "original": "Papua is Restructuring: Education and Security as Starting Points for Recovery",
       "url": "https://go.kompas.com/read/2026/12/11/084656574/papua-is-restructuring-education-and-security-as-starting-points-for-recovery",
       "published": "11 Dec 2026, 2:46 pm NZDT",
-      "sortKey": "2026-12-11T14:46:00+13:00"
+      "sortKey": "2026-12-11T14:46:00+13:00",
+      "image": "./assets/img/navy-marines-teach-papua.jpg",
+      "imageAlt": "Armoured vehicle and personnel on a street in Papua during the security and education push",
+      "imageCredit": "Kompas.com",
+      "imageType": "source"
     },
     {
       "id": "navy-sriwijaya-bases",
@@ -104,7 +132,11 @@
       "original": "Indonesia to establish KRI Sriwijaya-100 bases in Natuna, Ambon",
       "url": "https://en.antaranews.com/news/448691/indonesia-to-establish-kri-sriwijaya-100-bases-in-natuna-ambon",
       "published": "9 Dec 2026, 7:31 pm NZDT",
-      "sortKey": "2026-12-09T19:31:00+13:00"
+      "sortKey": "2026-12-09T19:31:00+13:00",
+      "image": "./assets/img/navy-sriwijaya-bases.jpg",
+      "imageAlt": "Navy personnel in uniform at the KRI Prabu Siliwangi-321 naming ceremony",
+      "imageCredit": "ANTARA News",
+      "imageType": "source"
     },
     {
       "id": "navy-ksal-smuggling",
@@ -117,7 +149,11 @@
       "original": "KSAL Muhammad Ali Perkuat Sinergi Lintas Instansi untuk Cegah Penyelundupan di Perairan Indonesia",
       "url": "https://www.pantau.com/nasional/383691/ksal-muhammad-ali-perkuat-sinergi-lintas-instansi-untuk-cegah-penyelundupan-di-perairan-indonesia",
       "published": "5 Dec 2026, 6:19 pm NZDT",
-      "sortKey": "2026-12-05T18:19:00+13:00"
+      "sortKey": "2026-12-05T18:19:00+13:00",
+      "image": "./assets/img/navy-ksal-smuggling.jpg",
+      "imageAlt": "Navy chief of staff reviewing a line of Marines in red berets",
+      "imageCredit": "Pantau.com",
+      "imageType": "source"
     },
     {
       "id": "navy-carat-2026",
@@ -130,7 +166,11 @@
       "original": "Latihan Gabungan Armada ke-7 AS dan TNI AL, Libatkan P-8A Poseidon hingga Kapal Pemburu Ranjau",
       "url": "https://kumparan.com/kumparannews/latihan-gabungan-armada-ke-7-as-dan-tni-al-libatkan-p-8a-poseidon-hingga-kapal-pemburu-ranjau-28fplKwJODk",
       "published": "30 Nov 2026, 10:54 pm NZDT",
-      "sortKey": "2026-11-30T22:54:00+13:00"
+      "sortKey": "2026-11-30T22:54:00+13:00",
+      "image": "./assets/img/navy-carat-2026.jpg",
+      "imageAlt": "A US Navy P-8A Poseidon maritime patrol aircraft taking off",
+      "imageCredit": "U.S. Navy photo via Wikimedia Commons (context photo: P-8A Poseidon)",
+      "imageType": "context"
     },
     {
       "id": "navy-ksr-x33-geledek",
@@ -143,7 +183,11 @@
       "original": "Indonesian Navy Takes Delivery of 58-Knot Missile-Capable USV",
       "url": "https://www.navalnews.com/naval-news/2026/11/indonesian-navy-ksr-x33-missile-usv/",
       "published": "26 Nov 2026 (time not stated)",
-      "sortKey": "2026-11-26T12:00:00+13:00"
+      "sortKey": "2026-11-26T12:00:00+13:00",
+      "image": "./assets/img/navy-ksr-x33-geledek.jpg",
+      "imageAlt": "The KSR-X33 Geledek missile-armed unmanned surface vessel on sea trials",
+      "imageCredit": "Naval News",
+      "imageType": "source"
     },
     {
       "id": "air-wamena-evacuation",
@@ -156,7 +200,11 @@
       "original": "TNI AU Lanjutkan Evakuasi Pengungsi Wamena, 4.681 Orang Telah Diterbangkan",
       "url": "https://www.jawapos.com/nasional/2612100197/tni-au-lanjutkan-evakuasi-pengungsi-wamena-4681-orang-telah-diterbangkan?page=all",
       "published": "10 Dec 2026, 4:54 pm NZDT",
-      "sortKey": "2026-12-10T16:54:00+13:00"
+      "sortKey": "2026-12-10T16:54:00+13:00",
+      "image": "./assets/img/air-wamena-evacuation.jpg",
+      "imageAlt": "Evacuees and military personnel beside a TNI-AU transport aircraft during the Wamena evacuation",
+      "imageCredit": "JawaPos.com",
+      "imageType": "source"
     },
     {
       "id": "air-silas-papare-shelter",
@@ -169,7 +217,11 @@
       "original": "Post by @_TNIAU, 11 Dec 2026",
       "url": "https://x.com/_TNIAU/status/2131272419138576595",
       "published": "11 Dec 2026, 7:18 pm NZDT",
-      "sortKey": "2026-12-11T19:18:00+13:00"
+      "sortKey": "2026-12-11T19:18:00+13:00",
+      "image": "./assets/img/air-silas-papare-shelter.jpg",
+      "imageAlt": "Displaced Wamena residents resting in a temporary shelter at Silas Papare air base",
+      "imageCredit": "@_TNIAU on X",
+      "imageType": "source"
     },
     {
       "id": "air-pc21-order",
@@ -182,7 +234,11 @@
       "original": "Indonesian Air Force Orders Next-Gen Pilatus PC-21 Trainer",
       "url": "https://www.ainonline.com/aviation-news/defense/2026-12-05/indonesia-orders-next-gen-pc-21",
       "published": "5 Dec 2026 (time not stated)",
-      "sortKey": "2026-12-05T12:00:00+13:00"
+      "sortKey": "2026-12-05T12:00:00+13:00",
+      "image": "./assets/img/air-pc21-order.jpg",
+      "imageAlt": "A red Pilatus PC-21 turboprop trainer flying over a city skyline",
+      "imageCredit": "Aviation International News",
+      "imageType": "source"
     },
     {
       "id": "air-philindo-jade",
@@ -195,7 +251,11 @@
       "original": "TNI AU Buka Peluang Latihan Bersama Angkatan Udara Filipina pada 2028",
       "url": "https://indonesiadefense.com/tni-au-buka-peluang-latihan-bersama-angkatan-udara-filipina-pada-2028",
       "published": "29 Nov 2026, 4:01 am NZDT",
-      "sortKey": "2026-11-29T04:01:00+13:00"
+      "sortKey": "2026-11-29T04:01:00+13:00",
+      "image": "./assets/img/air-philindo-jade.jpg",
+      "imageAlt": "Air Force personnel in formation at a ceremony, Indonesia Defense branding",
+      "imageCredit": "Indonesia Defense Magazine",
+      "imageType": "source"
     },
     {
       "id": "air-sekkau-a119",
@@ -208,7 +268,11 @@
       "original": "Post by @_TNIAU, 6 Dec 2026",
       "url": "https://x.com/_TNIAU/status/2129446681406312881",
       "published": "6 Dec 2026, 6:23 pm NZDT",
-      "sortKey": "2026-12-06T18:23:00+13:00"
+      "sortKey": "2026-12-06T18:23:00+13:00",
+      "image": "./assets/img/air-sekkau-a119.jpg",
+      "imageAlt": "Air Force Staff and Command School graduation ceremony hall at Jakarta",
+      "imageCredit": "@_TNIAU on X",
+      "imageType": "source"
     },
     {
       "id": "joint-qatar",
@@ -221,7 +285,11 @@
       "original": "Indonesia, Qatar agree to expand military training cooperation",
       "url": "https://en.antaranews.com/news/448983/indonesia-qatar-agree-to-expand-military-training-cooperation",
       "published": "10 Dec 2026, 2:21 pm NZDT",
-      "sortKey": "2026-12-10T14:21:00+13:00"
+      "sortKey": "2026-12-10T14:21:00+13:00",
+      "image": "./assets/img/joint-qatar.jpg",
+      "imageAlt": "Indonesian and Qatari officials meeting in a formal reception room",
+      "imageCredit": "ANTARA News",
+      "imageType": "source"
     },
     {
       "id": "joint-belarus",
@@ -234,7 +302,11 @@
       "original": "In Belarus, Defense Minister Sjafrie Explores Satellite and Aerospace Technologies",
       "url": "https://go.kompas.com/read/2026/12/11/091121174/in-belarus-defense-minister-sjafrie-explores-satellite-and-aerospace-technologies",
       "published": "11 Dec 2026, 3:11 pm NZDT",
-      "sortKey": "2026-12-11T15:11:00+13:00"
+      "sortKey": "2026-12-11T15:11:00+13:00",
+      "image": "./assets/img/joint-belarus.jpg",
+      "imageAlt": "Indonesian defence delegation in talks in Belarus",
+      "imageCredit": "Kompas.com",
+      "imageType": "source"
     },
     {
       "id": "joint-sesko",
@@ -247,7 +319,11 @@
       "original": "Post by @Puspen_TNI, 11 Dec 2026",
       "url": "https://x.com/Puspen_TNI/status/2131184569068183655",
       "published": "11 Dec 2026, 1:29 pm NZDT",
-      "sortKey": "2026-12-11T13:29:00+13:00"
+      "sortKey": "2026-12-11T13:29:00+13:00",
+      "image": "./assets/img/joint-sesko.jpg",
+      "imageAlt": "Video still from the Puspen TNI post on the SESKO TNI education programme",
+      "imageCredit": "@Puspen_TNI on X",
+      "imageType": "source"
     },
     {
       "id": "joint-imports-124",
@@ -260,7 +336,11 @@
       "original": "Kemenhan Ungkap Penyebab Impor Alutsista RI Naik 124% di 2026",
       "url": "https://www.cnbcindonesia.com/news/20261202081109-4-790304/kemenhan-ungkap-penyebab-impor-alutsista-ri-naik-124-di-2026",
       "published": "2 Dec 2026, 2:50 pm NZDT",
-      "sortKey": "2026-12-02T14:50:00+13:00"
+      "sortKey": "2026-12-02T14:50:00+13:00",
+      "image": "./assets/img/joint-imports-124.jpg",
+      "imageAlt": "Rafale fighter jets and munitions displayed on an Indonesian air base apron",
+      "imageCredit": "CNBC Indonesia",
+      "imageType": "source"
     }
   ]
 }

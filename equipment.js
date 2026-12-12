@@ -310,6 +310,10 @@
       if ((el = e.target.closest("[data-df]"))) { dfAction(el); return; }
       if ((el = e.target.closest("[data-hf]"))) { hfAction(el); return; }
       if ((el = e.target.closest("[data-tk]"))) { tkAction(el); return; }
+      if ((el = e.target.closest("[data-ap]"))) { apAction(el); return; }
+      if ((el = e.target.closest("[data-ar]"))) { arAction(el); return; }
+      if ((el = e.target.closest("[data-apsel]"))) { apSelect(+el.getAttribute("data-apsel")); return; }
+      if ((el = e.target.closest("[data-arsel]"))) { arSelect(+el.getAttribute("data-arsel")); return; }
       if ((el = e.target.closest("[data-tksel]"))) { tkSelect(+el.getAttribute("data-tksel")); return; }
       if ((el = e.target.closest("[data-hfsel]"))) { hfSelect(+el.getAttribute("data-hfsel")); return; }
       if ((el = e.target.closest("[data-dfsel]"))) { dfSelect(+el.getAttribute("data-dfsel")); return; }
@@ -544,6 +548,8 @@
     var sel = state.cmp.map(byId);
     if (sel.length >= 2 && sel.every(isHeli)) { dfStop(); df.key = ""; hfRender(wrap, sel); return; }
     if (sel.length >= 2 && sel.every(isTank)) { dfStop(); df.key = ""; tkRender(wrap, sel); return; }
+    if (sel.length >= 2 && sel.every(isApc)) { dfStop(); df.key = ""; apRender(wrap, sel); return; }
+    if (sel.length >= 2 && sel.every(isArty)) { dfStop(); df.key = ""; arRender(wrap, sel); return; }
     if (sel.length < 2 || !sel.every(isPlane)) { dfStop(); wrap.innerHTML = ""; wrap.hidden = true; df.key = ""; return; }
     var key = state.cmp.join("|");
     if (key !== df.key) { df.key = key; df.pair = [0, 1]; df.swap = false; df.sel = -1; df.eng = null; df.parts = []; df.tracers = []; df.nextAuto = df.t + 1.4; df.attacker = 0;
@@ -610,7 +616,7 @@
   }
   function dfHalt() { if (df.raf) window.cancelAnimationFrame(df.raf); df.raf = 0; }
   function dfStop() {
-    hfStop(); tkStop();
+    hfStop(); tkStop(); apStop(); arStop();
     dfHalt(); df.live = false;
     if (df.ro) { df.ro.disconnect(); df.ro = null; }
     if (df.cv) df.cv.removeEventListener("click", dfCanvasClick);
@@ -2163,9 +2169,9 @@
       var s = TSPR[f] = { ok: false }, im = new Image(); s.img = im;
       im.onload = function () { var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#16120A"; g.fillRect(0, 0, c.width, c.height); s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; tkAssetRedraw(); };
       im.onerror = function () { s.ok = false; };
-      im.src = "./assets/sprites/tank-" + f + ".png?v=20261213a";
+      im.src = "./assets/sprites/tank-" + f + ".png?v=20261213b";
     });
-    if (!TTERR.img) { var ti = new Image(); TTERR.img = ti; ti.onload = function () { TTERR.ok = true; TTERR.tk = ""; tkAssetRedraw(); }; ti.onerror = function () { TTERR.ok = false; }; ti.src = "./assets/sprites/terrain-tank-field.jpg?v=20261213a"; }
+    if (!TTERR.img) { var ti = new Image(); TTERR.img = ti; ti.onload = function () { TTERR.ok = true; TTERR.tk = ""; tkAssetRedraw(); }; ti.onerror = function () { TTERR.ok = false; }; ti.src = "./assets/sprites/terrain-tank-field.jpg?v=20261213b"; }
   }
   function tkTerr(x, W, H, d) {
     if (!TTERR.ok) { x.fillStyle = "#6B5E43"; x.fillRect(0, 0, W, H); return; }
@@ -2257,6 +2263,420 @@
   document.addEventListener("keydown", function (e) {
     var el = e.target && e.target.closest && e.target.closest("[data-tksel]");
     if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tkSelect(+el.getAttribute("data-tksel")); }
+  });
+
+
+  /* ================= Top-down armoured-vehicle view (troop dismount) ================= */
+  var APT = {
+    en: { apEb: "Top-down view · Mechanised troop dismount", apMode: "Roll-in & 360° dismount", apDeploy: "Replay / Deploy",
+      apTroopsL: "Dismount troops", apArmL: "Armament", apArmrL: "Armour", apSpdL: "Speed", apRngL: "Range", apWtL: "Weight", apDrvL: "Drive",
+      apTracked: "Tracked", apWheeled: "Wheeled {n}×{n}", apAmphOn: "amphibious", apNone: "No dismounts — {c} crew (fire support)",
+      apHint: "Each vehicle rolls in at a pace set by its listed road speed, halts, drops its rear ramp/doors and unloads its exact listed dismount count into a 360° defensive perimeter. Tap Replay / Deploy to run it again.",
+      apNote: "Spec-based visual illustration of listed figures — not a real-world combat prediction.",
+      apAria: "Animated top-down armoured vehicle comparison: {a} (1) and {b} (2) roll in and dismount troops.",
+      apIn: "Rolling in — {a} {na} troops vs {b} {nb} troops", apHalt: "Halt — ramps & rear doors open", apDis: "Troops dismounting — {a} {ca}/{na} · {b} {cb}/{nb}",
+      apSet: "360° perimeter set — {a} {na} vs {b} {nb} troops", apSetD: "Perimeter set — {w} puts {d} more troops on the ground ({a} {na} vs {b} {nb})",
+      apOut: "{c}/{n} troops out", apDone: "{n} troops deployed", apZero: "0 dismounts · {c} crew",
+      eTroops: "+Troops", eArmA: "+Armament", eArm: "+Armour", eAmph: "+Amphibious", apWater: "{n} km/h water", apTr: "{n} troops", apTrN: "{n} troops ({m})" },
+    id: { apEb: "Tampilan atas · Pendaratan pasukan ranpur", apMode: "Masuk & turun 360°", apDeploy: "Ulangi / Turunkan",
+      apTroopsL: "Pasukan turun", apArmL: "Persenjataan", apArmrL: "Lapis baja", apSpdL: "Kecepatan", apRngL: "Jangkauan", apWtL: "Bobot", apDrvL: "Penggerak",
+      apTracked: "Rantai", apWheeled: "Roda {n}×{n}", apAmphOn: "amfibi", apNone: "Tanpa pasukan — {c} awak (bantuan tembakan)",
+      apHint: "Setiap kendaraan masuk dengan laju sesuai kecepatan jalan tercatat, berhenti, menurunkan rampa/pintu belakang, lalu menurunkan jumlah pasukan sesuai kapasitas tercatat ke perimeter pertahanan 360°. Ketuk Ulangi / Turunkan untuk memutar lagi.",
+      apNote: "Ilustrasi visual berbasis spesifikasi tercatat — bukan prediksi pertempuran nyata.",
+      apAria: "Animasi perbandingan kendaraan lapis baja tampak atas: {a} (1) dan {b} (2) masuk dan menurunkan pasukan.",
+      apIn: "Bergerak masuk — {a} {na} pasukan vs {b} {nb} pasukan", apHalt: "Berhenti — rampa & pintu belakang dibuka", apDis: "Pasukan turun — {a} {ca}/{na} · {b} {cb}/{nb}",
+      apSet: "Perimeter 360° terbentuk — {a} {na} vs {b} {nb} pasukan", apSetD: "Perimeter terbentuk — {w} menurunkan {d} pasukan lebih banyak ({a} {na} vs {b} {nb})",
+      apOut: "{c}/{n} pasukan turun", apDone: "{n} pasukan siaga", apZero: "0 pasukan · {c} awak",
+      eTroops: "+Pasukan", eArmA: "+Persenjataan", eArm: "+Lapis baja", eAmph: "+Amfibi", apWater: "{n} km/jam di air", apTr: "{n} pasukan", apTrN: "{n} pasukan ({m})" }
+  };
+  var ART = {
+    en: { arEb: "Top-down view · Ballistic range strike", arMode: "Listed max range onto a target base", arFireB: "Fire salvo",
+      arCalL: "Calibre", arRngL: "Max range", arRofL: "Rate of fire / salvo", arTypeL: "Type", arMobL: "Mobility",
+      tySph: "Self-propelled howitzer", tyMlrs: "Multiple rocket launcher", tyTowed: "Towed howitzer", tyMsl: "Missile launcher",
+      arHint: "Range rings, the km scale and where each round lands come from each system's listed maximum range; the target base sits near the longer reach. Rocket launchers ripple-fire salvos, howitzers fire heavy rounds, missile launchers fire from their TEL. Tap Fire salvo to run it again.",
+      arNote: "Spec-based visual illustration of listed figures — not a real-world combat prediction.",
+      arAria: "Animated top-down artillery range comparison: {a} (1) and {b} (2) fire at a target base {d} km away.",
+      arIdle: "Laying on target — base at {d} km · {a} {ra} km vs {b} {rb} km", arFire: "{a} fires — {w}", arFly: "Rounds in flight — {a} {ra} km vs {b} {rb} km",
+      arBoth: "Impact — both systems strike the base at {d} km", arShort: "Impact — {a} hits the base at {d} km · {b} max {r} km falls {s} km short",
+      wMlrs: "{n}-rocket ripple salvo", wSph: "{n}-round {c} volley", wTowed: "{n}-round {c} volley", wMsl: "{n} × {c}", arBase: "TARGET BASE",
+      eRange: "+Range", eCal: "+Calibre", eSalvo: "+Salvo", eSp: "+Self-propelled" },
+    id: { arEb: "Tampilan atas · Serangan jarak artileri", arMode: "Jarak maksimum tercatat ke sasaran markas", arFireB: "Tembak salvo",
+      arCalL: "Kaliber", arRngL: "Jarak maks.", arRofL: "Laju tembak / salvo", arTypeL: "Jenis", arMobL: "Mobilitas",
+      tySph: "Howitzer gerak sendiri", tyMlrs: "Peluncur roket multilaras", tyTowed: "Howitzer tarik", tyMsl: "Peluncur rudal",
+      arHint: "Cincin jarak, skala km, dan titik jatuh setiap munisi berasal dari jarak maksimum tercatat tiap sistem; sasaran markas berada dekat jangkauan terjauh. Peluncur roket menembakkan salvo beruntun, howitzer menembakkan peluru berat, peluncur rudal menembak dari TEL. Ketuk Tembak salvo untuk memutar lagi.",
+      arNote: "Ilustrasi visual berbasis spesifikasi tercatat — bukan prediksi pertempuran nyata.",
+      arAria: "Animasi perbandingan jarak artileri tampak atas: {a} (1) dan {b} (2) menembak sasaran markas sejauh {d} km.",
+      arIdle: "Membidik sasaran — markas di {d} km · {a} {ra} km vs {b} {rb} km", arFire: "{a} menembak — {w}", arFly: "Munisi melayang — {a} {ra} km vs {b} {rb} km",
+      arBoth: "Hantaman — kedua sistem mengenai markas di {d} km", arShort: "Hantaman — {a} mengenai markas di {d} km · {b} maks. {r} km jatuh {s} km sebelum sasaran",
+      wMlrs: "salvo beruntun {n} roket", wSph: "rentetan {n} peluru {c}", wTowed: "rentetan {n} peluru {c}", wMsl: "{n} × {c}", arBase: "MARKAS SASARAN",
+      eRange: "+Jarak", eCal: "+Kaliber", eSalvo: "+Salvo", eSp: "+Gerak sendiri" }
+  };
+  [APT, ART].forEach(function (D) { Object.keys(D).forEach(function (l) { Object.keys(D[l]).forEach(function (k) { if (!T[l][k] || /^(ap|ar|ty|w)/.test(k)) T[l][k] = D[l][k]; }); }); });
+  var ASHORT = { "bmp-3f": "BMP-3F", "aav7": "AAV7", "btr-4": "BTR-4M", "marder": "Marder", "anoa": "Anoa", "badak": "Badak", "pandur": "Pandur II", "komodo": "Komodo", "m113": "M113", "stormer": "Stormer",
+    "caesar": "CAESAR", "astros": "Astros", "m109": "M109A4", "kh-179": "KH-179", "rm-70": "RM-70", "brahmos": "BrahMos", "khan": "Khan" };
+  var XSPR = {};
+  function AP(it) { return (it && it.apc) || {}; }
+  function AR(it) { return (it && it.arty) || {}; }
+  function isApc(it) { return !!(it && it.apc && it.apc.sprite); }
+  function isArty(it) { return !!(it && it.arty && it.arty.sprite); }
+  function xsh(it) { return ASHORT[it.id] || it.name; }
+  function xRedraw() { if (ap.live && !ap.raf && ap.ctx) { try { apDraw(); } catch (e) {} } if (ar.live && !ar.raf && ar.ctx) { try { arDraw(); } catch (e) {} } }
+  function xLoad(f) {
+    if (XSPR[f]) return XSPR[f];
+    var s = XSPR[f] = { ok: false }, im = new Image(); s.img = im;
+    im.onload = function () { var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#16120A"; g.fillRect(0, 0, c.width, c.height); s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; xRedraw(); };
+    im.onerror = function () { s.ok = false; };
+    im.src = "./assets/sprites/" + f + ".png?v=20261213b";
+    return s;
+  }
+  function xTerr() { loadTankAssets([]); }
+  function xHead(cls, eb, p, mode, pre, pairSel, fireLbl) {
+    var sel = state.cmp, pairs = sel.length === 3 ? [[0, 1], [0, 2], [1, 2]] : [];
+    return '<section class="df tk ' + cls + '" aria-label="' + esc(t(eb)) + '">' +
+      '<div class="df-head"><div class="df-ttl"><span class="df-eb">' + esc(t(eb)) + '</span><strong>' + esc(p[0].name) + ' <i>vs</i> ' + esc(p[1].name) + '</strong><span class="df-mode">' + esc(t(mode)) + '</span></div>' +
+      (pairs.length ? '<div class="df-pairs" role="group" aria-label="' + esc(t("dfPairs")) + '">' + pairs.map(function (q) {
+        var on = q[0] === pairSel[0] && q[1] === pairSel[1];
+        return '<button type="button" data-' + pre + '="pair" data-' + pre + 'p="' + q.join(",") + '" class="' + (on ? "on" : "") + '" aria-pressed="' + on + '">' + (q[0] + 1) + ' vs ' + (q[1] + 1) + '</button>';
+      }).join("") + '</div>' : "") +
+      '<div class="df-tools"><button type="button" class="df-btn df-fire" data-' + pre + '="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>' + esc(t(fireLbl)) + '</button>' +
+      '<button type="button" class="df-btn" data-' + pre + '="play" aria-pressed="' + (pre === "ap" ? ap.playing : ar.playing) + '">' + playBtn(pre === "ap" ? ap.playing : ar.playing) + '</button>' +
+      '<button type="button" class="df-btn" data-' + pre + '="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v16M3 7l4-4 4 4M17 21V5M13 17l4 4 4-4"/></svg>' + esc(t("dfSwap")) + '</button></div></div>';
+  }
+  function xCall(it, idx, rows, E2, pre, on, sub) {
+    return '<div class="df-call df-c' + (idx + 1) + (on ? " on" : "") + '" data-' + pre + 'sel="' + idx + '" role="button" tabindex="0" aria-pressed="' + on + '">' +
+      '<div class="df-call-hd"><span class="df-num" aria-hidden="true">' + (idx + 1) + '</span><div class="df-nm"><strong>' + esc(it.name) + '</strong><span>' + esc(sub) + '</span></div></div>' +
+      '<div class="df-st">' + statusBadge(it) + '</div>' +
+      '<dl class="df-specs">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="w"' : "") + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("") + '</dl>' +
+      '<div class="df-leads"><span class="df-leads-h">' + esc(t("dfEdge")) + '</span>' + (E2.length ? E2.map(function (l) { return '<span class="df-edge">' + esc(l) + '</span>'; }).join("") : '<span class="df-chip muted">' + esc(t("dfNoLead")) + '</span>') + '</div></div>';
+  }
+  function xResize(o) {
+    var st = $("df-stage"); if (!st || !o.cv) return false;
+    var W = st.offsetWidth, H = st.offsetHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (!W || !H) return false;
+    if (o.cv.width !== Math.round(W * dpr) || o.cv.height !== Math.round(H * dpr)) { o.cv.width = Math.round(W * dpr); o.cv.height = Math.round(H * dpr); }
+    o.w = W; o.hh = H; o.dpr = dpr;
+    var c = st.querySelectorAll(".df-call"), colW = c[0] ? c[0].offsetLeft : W / 2; if (colW < 60) colW = W; o.colW = colW;
+    o.cards = [0, 1].map(function (i) { return c[i] ? [c[i].offsetTop, c[i].offsetHeight] : [i ? H * .6 : 0, H * .4]; });
+    return true;
+  }
+  function xLoop(o, step, draw) {
+    if (o.raf || !o.live) return; o.last = 0;
+    var loop = function (ts) { if (!o.live) { o.raf = 0; return; } var dt = o.last ? Math.min(0.05, (ts - o.last) / 1000) : 0.016; o.last = ts; step(dt); draw(); o.raf = window.requestAnimationFrame(loop); };
+    o.raf = window.requestAnimationFrame(loop);
+  }
+  function xHalt(o) { if (o.raf) window.cancelAnimationFrame(o.raf); o.raf = 0; }
+  function xL2W(v, lx, ly) { var k = v.sz / 100, c = Math.cos(v.ang), s = Math.sin(v.ang); return [v.x + (lx * c - ly * s) * k, v.y + (lx * s + ly * c) * k]; }
+  function xSprite(x, v, i, sel, f) {
+    var S = XSPR[f], k = v.sz / 100;
+    if (S && S.ok) {
+      var Lh = 100, Lw = Lh * S.ar;
+      x.save(); x.translate(v.x + 4, v.y + 5); x.rotate(v.ang); x.scale(k, k); x.globalAlpha = .45; x.filter = "blur(2px)"; x.drawImage(S.sh, -Lw / 2, -50, Lw, Lh); x.filter = "none"; x.globalAlpha = 1; x.restore();
+      x.save(); x.translate(v.x, v.y); x.rotate(v.ang); x.scale(k, k); x.shadowColor = hexA(GLOW[i], sel ? .95 : .5); x.shadowBlur = sel ? 16 : 5; x.drawImage(S.img, -Lw / 2, -50, Lw, Lh); x.shadowBlur = 0; x.restore();
+    } else { x.save(); x.translate(v.x, v.y); x.rotate(v.ang); x.scale(k, k); x.fillStyle = "#4E5636"; x.fillRect(-14, -46, 28, 92); x.restore(); }
+  }
+  function xNum(x, px, py, i) {
+    x.shadowColor = "rgba(4,14,32,.5)"; x.shadowBlur = 6; x.fillStyle = COL[i]; x.beginPath(); x.arc(px, py, 10, 0, 6.283); x.fill(); x.shadowBlur = 0;
+    x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = i ? "#0B1626" : "#fff"; x.font = "800 11px Inter,system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(i + 1), px, py + .5); x.textBaseline = "alphabetic";
+  }
+  function xBadge(x, lbl, cx, cy, i, done, maxX) {
+    x.font = "800 10.5px Inter,system-ui,sans-serif"; var tw = x.measureText(lbl).width + 16, bx = Math.max(6, Math.min(maxX - tw - 6, cx - tw / 2));
+    x.fillStyle = "rgba(11,22,38,.84)"; rrect(x, bx, cy, tw, 18, 9); x.fill(); x.strokeStyle = hexA(COL[i], .9); x.lineWidth = 1; x.stroke();
+    x.fillStyle = done ? "#86EFAC" : "#F1F5F9"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(lbl, bx + 8, cy + 9.5); x.textBaseline = "alphabetic";
+  }
+  function xHud(o, k, txt, a1) { k += lang(); if (k === o.hudKey) return; o.hudKey = k; var h = $("df-hud"); if (h) { h.className = "df-hud" + (a1 ? " hot a" + a1 : ""); h.innerHTML = '<span class="df-blip" aria-hidden="true"></span>' + esc(txt); } }
+  function xVignette(x, W, H) { var vg = x.createRadialGradient(W * .35, H / 2, Math.min(W, H) * .35, W * .35, H / 2, Math.max(W, H) * .8); vg.addColorStop(0, "rgba(20,16,8,0)"); vg.addColorStop(1, "rgba(20,16,8,.3)"); x.fillStyle = vg; x.fillRect(0, 0, W, H); }
+
+  // ---------- armoured vehicles ----------
+  var ap = { key: "", pair: [0, 1], swap: false, sel: -1, playing: true, raf: 0, ro: null, cv: null, ctx: null, w: 0, hh: 0, dpr: 1, t: 0, T: 0, last: 0, v: [], parts: [], hudKey: "", live: false, colW: 0 };
+  var AROLL = 3.2, AHALT = 0.8;
+  function apPair() { var sel = state.cmp.map(byId), p = [sel[ap.pair[0]], sel[ap.pair[1]]]; return ap.swap ? [p[1], p[0]] : p; }
+  function apDrv(it) { var k = AP(it); return (k.drive === "tracked" ? t("apTracked") : t("apWheeled", { n: k.wheels || 4 })) + (k.amphib ? " · " + t("apAmphOn") : ""); }
+  function apTroopS(it) { var k = AP(it); if (!k.troops) return t("apNone", { c: k.crew || "—" }); return k.troopsNote ? t("apTrN", { n: k.troops, m: tkL(k.troopsNote) }) : t("apTr", { n: k.troops }); }
+  function apEdges(a, b) {
+    var x = AP(a), y = AP(b), o = [], gt = function (p, q) { return p != null && q != null && p > q * 1.02; };
+    if ((x.troops || 0) > (y.troops || 0)) o.push(t("eTroops"));
+    if ((x.armour || 0) > (y.armour || 0)) o.push(t("eArm"));
+    if ((x.arm || 0) > (y.arm || 0)) o.push(t("eArmA"));
+    if (gt(x.kmh, y.kmh)) o.push(t("eSpeed"));
+    if (gt(x.rangeKm, y.rangeKm)) o.push(t("eRange"));
+    if (x.amphib && !y.amphib) o.push(t("eAmph"));
+    return o;
+  }
+  function apCallout(it, other, idx) {
+    var k = AP(it), rows = [[t("apTroopsL"), apTroopS(it), 1], [t("apArmL"), tkL(k.armament), 1], [t("apArmrL"), tkL(k.armourName), 1],
+      [t("apSpdL"), k.kmh ? dec(k.kmh) + " " + kmh() + (k.waterKmh ? " · " + t("apWater", { n: dec(k.waterKmh) }) : "") : "—"], [t("apRngL"), k.rangeKm ? nf(k.rangeKm) + " km" : "—"],
+      [t("apWtL"), k.weightT ? dec(k.weightT) + " t" : "—"], [t("crew"), String(k.crew || "—")], [t("apDrvL"), apDrv(it)]];
+    return xCall(it, idx, rows, apEdges(it, other), "ap", ap.sel === idx, tr(it, "role") || it.cls);
+  }
+  function apRender(wrap, sel) {
+    sel.forEach(function (it) { xLoad("apc-" + AP(it).sprite); }); xTerr();
+    var key = state.cmp.join("|");
+    if (key !== ap.key) { ap.key = key; ap.pair = [0, 1]; ap.swap = false; ap.sel = -1; ap.playing = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); ap.T = ap.playing ? 0 : 99; }
+    var p = apPair(); apStop(); wrap.hidden = false;
+    wrap.innerHTML = xHead("ap", "apEb", p, "apMode", "ap", ap.pair, "apDeploy") +
+      '<div class="df-stage tk-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("apAria", { a: p[0].name, b: p[1].name })) + '"></canvas>' +
+      apCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + apCallout(p[1], p[0], 1) + '</div>' +
+      '<p class="df-foot"><span>' + esc(t("apHint")) + '</span> <span class="df-note">' + esc(t("apNote")) + '</span></p></section>';
+    ap.v = p.map(function (it, i) { return { it: it, k: AP(it), i: i, x: 0, y: 0, ang: Math.PI / 2, sz: 100, trail: [], dist: 0, slots: null }; });
+    ap.hudKey = ""; ap.parts = []; ap.v.forEach(function (v) { v.trail = []; });
+    ap.cv = $("df-cv"); ap.ctx = ap.cv.getContext("2d"); ap.cv.addEventListener("click", apClick);
+    apResize();
+    if (window.ResizeObserver) { ap.ro = new ResizeObserver(function () { apResize(); apStep(0); apDraw(); }); ap.ro.observe($("df-stage")); }
+    ap.live = true; apStep(0); apDraw(); if (ap.playing) xLoop(ap, apStep, apDraw);
+    window.requestAnimationFrame(function () { if (!ap.live) return; apResize(); apStep(0); apDraw(); });
+  }
+  function apStop() { xHalt(ap); ap.live = false; if (ap.ro) { ap.ro.disconnect(); ap.ro = null; } if (ap.cv) ap.cv.removeEventListener("click", apClick); ap.cv = null; ap.ctx = null; }
+  function apResize() {
+    if (!xResize(ap)) return;
+    var big = Math.max.apply(null, ap.v.map(function (v) { return v.k.lenM || 6; }));
+    ap.v.forEach(function (v, i) {
+      var cd = ap.cards[i]; v.bx = ap.colW * 0.5; v.by = cd[0] + cd[1] / 2;
+      var base = Math.max(70, Math.min(cd[1] * 0.62, ap.colW * 0.62, 190));
+      v.sz = base * Math.max(0.55, (v.k.lenM || 6) / big);
+      v.ring = Math.max(v.sz * 0.58, Math.min(ap.colW * 0.36, cd[1] * 0.4));
+      v.slots = null;
+    });
+  }
+  function apTimes(v) { var n = v.k.troops || 0, d0 = v.i * 0.35, sp = Math.min(1, (v.k.kmh || 60) / 100), roll = AROLL * (1.25 - 0.35 * sp), h = d0 + roll, s0 = h + AHALT, st = n ? Math.min(0.16, 3.0 / n) : 0; return { d0: d0, roll: roll, halt: h, s0: s0, st: st, end: s0 + n * st + 1.9 }; }
+  function apSlots(v) {
+    var n = v.k.troops || 0, out = [], k = v.sz / 100, R = v.ring, two = 2 * Math.PI * R / Math.max(1, n) < 13;
+    for (var j = 0; j < n; j++) { var a = Math.PI / 2 + (j + 0.5) / n * 2 * Math.PI, rr = (two && j % 2 ? R * 0.78 : R) / k; out.push({ lx: Math.cos(a) * rr, ly: Math.sin(a) * rr }); }
+    return out;
+  }
+  function apPose(v, T) {
+    var L = apTimes(v), u = (T - L.d0) / L.roll, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 2.4);
+    v.x = -v.sz * 0.8 + (v.bx + v.sz * 0.8) * e; v.y = v.by; v.ang = Math.PI / 2; v.moving = u > 0 && u < 1; v.spd = u < 1 ? (1 - e) : 0;
+    return L;
+  }
+  function apStep(dt) {
+    if (!ap.colW) return; ap.t += dt; if (ap.playing || !dt) ap.T += dt; var T = ap.T, V = ap.v; if (V.length < 2) return;
+    var endAll = 0;
+    V.forEach(function (v, i) {
+      var px = v.x, L = apPose(v, T); endAll = Math.max(endAll, L.end);
+      if (!v.slots) v.slots = apSlots(v);
+      v.out = 0; v.done = 0; v.slots.forEach(function (s, j) { var ts = L.s0 + j * L.st; if (T > ts) v.out++; if (T > ts + 1.6) v.done++; });
+      if (dt && v.moving) {
+        v.dist += Math.abs(v.x - px);
+        if (v.dist > 5) { v.dist = 0; var w = v.k.drive === "tracked" ? 30 : 34, a = xL2W(v, -w, 30), b = xL2W(v, w, 30); v.trail.push({ a: a, b: b, t: ap.t, tr: v.k.drive === "tracked" }); if (v.trail.length > 120) v.trail.shift(); }
+        if (Math.random() < dt * 22 * (0.3 + v.spd)) { var e2 = xL2W(v, (Math.random() - .5) * 60, 48); if (ap.parts.length < 500) ap.parts.push({ x: e2[0], y: e2[1], vx: -20 - Math.random() * 40, vy: (Math.random() - .5) * 18, life: 0, max: 1.5, size: 3 + Math.random() * 4 }); }
+      }
+    });
+    if (dt) { ap.parts.forEach(function (q) { q.life += dt; q.vx *= 1 - Math.min(.9, 2 * dt); q.vy *= 1 - Math.min(.9, 2 * dt); q.x += q.vx * dt; q.y += q.vy * dt; q.size += dt * 6; }); ap.parts = ap.parts.filter(function (q) { return q.life < q.max; }); }
+    if (dt && ap.playing && T > endAll + 4.5) { ap.T = 0; ap.v.forEach(function (v) { v.trail = []; }); }
+    apHud(endAll);
+  }
+  function apHud() {
+    var V = ap.v, T = ap.T, n0 = V[0].k.troops || 0, n1 = V[1].k.troops || 0, L0 = apTimes(V[0]), L1 = apTimes(V[1]);
+    var w = { a: xsh(V[0].it), b: xsh(V[1].it), na: n0, nb: n1, ca: V[0].out, cb: V[1].out }, k, txt;
+    if (T < Math.max(L0.halt, L1.halt)) { k = "in"; txt = t("apIn", w); }
+    else if (T < Math.min(L0.s0, L1.s0) + 0.1) { k = "halt"; txt = t("apHalt", w); }
+    else if (V[0].done < n0 || V[1].done < n1) { k = "dis" + V[0].out + "_" + V[1].out; txt = t("apDis", w); }
+    else if (n0 !== n1) { var wi = n0 > n1 ? 0 : 1; k = "setd"; txt = t("apSetD", { w: xsh(V[wi].it), d: Math.abs(n0 - n1), a: w.a, na: n0, b: w.b, nb: n1 }); }
+    else { k = "set"; txt = t("apSet", w); }
+    xHud(ap, k, txt, 0);
+  }
+  function apDraw() {
+    var x = ap.ctx; if (!x) return; if (!ap.w || !ap.colW) apResize();
+    var W = ap.w, H = ap.hh, T = ap.T, V = ap.v; if (!W || !H || !ap.colW || V.length < 2) return;
+    x.setTransform(ap.dpr, 0, 0, ap.dpr, 0, 0); tkTerr(x, W, H, ap.dpr);
+    V.forEach(function (v) { v.trail.forEach(function (s) { var a = Math.max(0, 1 - (ap.t - s.t) / 14); if (a <= 0) return; x.fillStyle = "rgba(48,38,22," + (a * .34).toFixed(3) + ")"; var w = s.tr ? v.sz * .09 : v.sz * .06; x.fillRect(s.a[0] - 2, s.a[1] - w / 2, 4, w); x.fillRect(s.b[0] - 2, s.b[1] - w / 2, 4, w); }); });
+    V.forEach(function (v) { var L = apTimes(v); if (T < L.halt) return; x.strokeStyle = "rgba(255,255,255,.28)"; x.setLineDash([3, 6]); x.lineWidth = 1; x.beginPath(); x.arc(v.bx, v.by, v.ring, 0, 6.283); x.stroke(); x.setLineDash([]); });
+    ap.parts.forEach(function (q) { var a = 1 - q.life / q.max; x.fillStyle = "rgba(196,170,120," + (a * .4).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); });
+    V.forEach(function (v, i) { xSprite(x, v, i, ap.sel === i, "apc-" + v.k.sprite); });
+    V.forEach(function (v, i) {
+      var L = apTimes(v), s = Math.max(2.8, Math.min(4.6, v.sz * 0.042));
+      (v.slots || []).forEach(function (sl, j) {
+        var u = T - (L.s0 + j * L.st); if (u <= 0) return;
+        var d = xL2W(v, (j % 2 ? -8 : 8), 50), o = xL2W(v, (j % 2 ? -14 : 14), 64), e = xL2W(v, sl.lx, sl.ly), px, py, ang;
+        if (u < 0.3) { var r = u / 0.3; px = d[0] + (o[0] - d[0]) * r; py = d[1] + (o[1] - d[1]) * r; ang = Math.atan2(o[1] - d[1], o[0] - d[0]); }
+        else { var w = ez((u - 0.3) / 1.3); px = o[0] + (e[0] - o[0]) * w; py = o[1] + (e[1] - o[1]) * w; ang = w < 1 ? Math.atan2(e[1] - o[1], e[0] - o[0]) : Math.atan2(e[1] - v.y, e[0] - v.x) + Math.sin(ap.t * .7 + j) * .25; }
+        x.fillStyle = hexA(GLOW[i], .45); x.beginPath(); x.arc(px, py, s * 2.1, 0, 6.283); x.fill(); x.strokeStyle = hexA(GLOW[i], .9); x.lineWidth = 1; x.stroke();
+        drawSoldier(x, px, py, ang, s, u < 1.6, ap.t * 14 + j);
+      });
+      xNum(x, Math.max(12, v.x - v.sz * .32), Math.max(12, v.y - v.sz * .42), i);
+      if (T > L.halt) { var n = v.k.troops || 0, by = Math.min(ap.hh - 24, v.by + v.ring + 8);
+        xBadge(x, n ? (v.done >= n ? t("apDone", { n: n }) : t("apOut", { c: v.out, n: n })) : t("apZero", { c: v.k.crew || "—" }), v.bx, by, i, n && v.done >= n, ap.colW); }
+    });
+    xVignette(x, W, H);
+  }
+  function apClick(e) { if (!ap.cv) return; var r = ap.cv.getBoundingClientRect(), sc = r.width / (ap.w || 1), mx = (e.clientX - r.left) / sc, my = (e.clientY - r.top) / sc, hit = -1; ap.v.forEach(function (v, i) { if (Math.hypot(mx - v.x, my - v.y) < v.sz * .5) hit = i; }); if (hit !== -1) apSelect(hit); }
+  function apSelect(i) { ap.sel = ap.sel === i ? -1 : i; var st = $("df-stage"); if (!st) return; var p = apPair(), c = st.querySelectorAll(".df-call"), tmp = document.createElement("div"); [0, 1].forEach(function (j) { tmp.innerHTML = apCallout(p[j], p[1 - j], j); c[j].parentNode.replaceChild(tmp.firstChild, c[j]); }); apResize(); if (!ap.raf) apDraw(); }
+  function apAction(el) {
+    var a = el.getAttribute("data-ap");
+    if (a === "fire") { ap.T = 0; ap.v.forEach(function (v) { v.trail = []; }); ap.parts = []; if (!ap.playing) { ap.playing = true; var pb = document.querySelector('[data-ap="play"]'); if (pb) { pb.setAttribute("aria-pressed", "true"); pb.innerHTML = playBtn(true); } } xLoop(ap, apStep, apDraw); }
+    else if (a === "play") { ap.playing = !ap.playing; el.setAttribute("aria-pressed", ap.playing); el.innerHTML = playBtn(ap.playing); if (ap.playing) xLoop(ap, apStep, apDraw); else xHalt(ap); }
+    else if (a === "swap") { ap.swap = !ap.swap; ap.T = 0; if (ap.sel !== -1) ap.sel = 1 - ap.sel; dfRender(); }
+    else if (a === "pair") { ap.pair = el.getAttribute("data-app").split(",").map(Number); ap.swap = false; ap.sel = -1; ap.T = 0; dfRender(); }
+  }
+
+  // ---------- artillery ----------
+  var ar = { key: "", pair: [0, 1], swap: false, sel: -1, playing: true, raf: 0, ro: null, cv: null, ctx: null, w: 0, hh: 0, dpr: 1, t: 0, T: 0, last: 0, v: [], parts: [], shots: [], booms: [], hudKey: "", live: false, colW: 0, base: null };
+  function arPair() { var sel = state.cmp.map(byId), p = [sel[ar.pair[0]], sel[ar.pair[1]]]; return ar.swap ? [p[1], p[0]] : p; }
+  function arType(it) { var y = AR(it).type; return t(y === "mlrs" ? "tyMlrs" : y === "towed" ? "tyTowed" : y === "missile" ? "tyMsl" : "tySph"); }
+  function arEdges(a, b) {
+    var x = AR(a), y = AR(b), o = [], gt = function (p, q) { return p != null && q != null && p > q * 1.02; };
+    if (gt(x.maxRangeKm, y.maxRangeKm)) o.push(t("eRange"));
+    if (gt(x.calMm, y.calMm)) o.push(t("eCal"));
+    if (gt(x.salvo, y.salvo)) o.push(t("eSalvo"));
+    if (x.type !== "towed" && y.type === "towed") o.push(t("eSp"));
+    if (x.kmh && y.kmh && gt(x.kmh, y.kmh)) o.push(t("eSpeed"));
+    return o;
+  }
+  function arCallout(it, other, idx) {
+    var k = AR(it), rows = [[t("arRngL"), tkL(k.rangeTxt), 1], [t("arCalL"), tkL(k.calibre), 1], [t("arRofL"), tkL(k.rof), 1], [t("arTypeL"), arType(it)], [t("arMobL"), tkL(k.mobility)], [t("crew"), String(k.crew || "—")]];
+    return xCall(it, idx, rows, arEdges(it, other), "ar", ar.sel === idx, tr(it, "role") || it.cls);
+  }
+  function arRender(wrap, sel) {
+    sel.forEach(function (it) { xLoad("arty-" + AR(it).sprite); }); xLoad("arty-target-base"); xTerr();
+    var key = state.cmp.join("|");
+    if (key !== ar.key) { ar.key = key; ar.pair = [0, 1]; ar.swap = false; ar.sel = -1; ar.playing = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); ar.T = ar.playing ? 0 : 99; }
+    var p = arPair(); arStop(); wrap.hidden = false;
+    var dk = arDist(p);
+    wrap.innerHTML = xHead("ar", "arEb", p, "arMode", "ar", ar.pair, "arFireB") +
+      '<div class="df-stage tk-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("arAria", { a: p[0].name, b: p[1].name, d: nf(dk) })) + '"></canvas>' +
+      arCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + arCallout(p[1], p[0], 1) + '</div>' +
+      '<p class="df-foot"><span>' + esc(t("arHint")) + '</span> <span class="df-note">' + esc(t("arNote")) + '</span></p></section>';
+    ar.v = p.map(function (it, i) { return { it: it, k: AR(it), i: i, x: 0, y: 0, ang: 0, sz: 100, rec: 0 }; });
+    ar.hudKey = ""; ar.parts = []; ar.shots = []; ar.booms = []; ar.fired = [false, false];
+    ar.cv = $("df-cv"); ar.ctx = ar.cv.getContext("2d"); ar.cv.addEventListener("click", arClick);
+    arResize();
+    if (window.ResizeObserver) { ar.ro = new ResizeObserver(function () { arResize(); arStep(0); arDraw(); }); ar.ro.observe($("df-stage")); }
+    ar.live = true; arStep(0); arDraw(); if (ar.playing) xLoop(ar, arStep, arDraw);
+    window.requestAnimationFrame(function () { if (!ar.live) return; arResize(); arStep(0); arDraw(); });
+  }
+  function arDist(p) { var a = AR(p[0]).maxRangeKm || 1, b = AR(p[1]).maxRangeKm || 1; return Math.round(Math.max(a, b) * 0.9 * 10) / 10; }
+  function arStop() { xHalt(ar); ar.live = false; if (ar.ro) { ar.ro.disconnect(); ar.ro = null; } if (ar.cv) ar.cv.removeEventListener("click", arClick); ar.cv = null; ar.ctx = null; }
+  function arResize() {
+    if (!xResize(ar)) return;
+    var cw = ar.colW, H = ar.hh, big = Math.max.apply(null, ar.v.map(function (v) { return v.k.lenM || 8; }));
+    var bs = Math.max(56, Math.min(cw * 0.3, H * 0.22, 130));
+    ar.base = { x: cw - bs * 0.62, y: H / 2, s: bs };
+    ar.v.forEach(function (v, i) {
+      var cd = ar.cards[i]; v.x = Math.max(cw * 0.15, 34); v.y = cd[0] + cd[1] * (i ? 0.62 : 0.38);
+      v.sz = Math.max(60, Math.min(cd[1] * 0.55, cw * 0.36, 150)) * Math.max(0.6, (v.k.lenM || 8) / big);
+      v.ang = Math.atan2(ar.base.x - v.x, -(ar.base.y - v.y));
+    });
+    ar.dk = arDist(ar.v.map(function (v) { return v.it; }));
+  }
+  function arPlan(v) { // impact point + timings
+    var B = ar.base, dx = B.x - v.x, dy = B.y - v.y, P = Math.hypot(dx, dy), m = v.k.maxRangeKm || 1, reach = Math.min(1, m / ar.dk), hit = m >= ar.dk;
+    var ux = dx / P, uy = dy / P, d = hit ? P : P * reach, y = v.k.type, n = y === "mlrs" ? Math.min(v.k.salvo || 12, 16) : y === "missile" ? (v.k.salvo || 1) : Math.min(v.k.salvo || 3, 4);
+    var gap = y === "mlrs" ? 0.09 : y === "missile" ? 0.9 : y === "towed" ? 0.85 : 0.6, fly = 1.5 + 2.0 * Math.min(1, m / Math.max(60, ar.dk * 1.1));
+    return { ux: ux, uy: uy, P: P, d: d, hit: hit, n: n, gap: gap, fly: fly, t0: 0.6 + v.i * 0.9 };
+  }
+  function arStep(dt) {
+    if (!ar.colW || !ar.base) return; ar.t += dt; if (ar.playing || !dt) ar.T += dt; var T = ar.T, V = ar.v; if (V.length < 2) return;
+    var end = 0;
+    V.forEach(function (v) {
+      var pl = arPlan(v); v.pl = pl; end = Math.max(end, pl.t0 + pl.n * pl.gap + pl.fly + 2.6);
+      if (dt) v.rec = Math.max(0, v.rec - dt * 4);
+      for (var j = 0; j < pl.n; j++) {
+        var tf = pl.t0 + j * pl.gap, key = v.i + "_" + j;
+        if (dt && T >= tf && T - dt < tf) {
+          var m = xL2W(v, (v.k.type === "mlrs" ? ((j % 4) - 1.5) * 5 : v.k.type === "missile" ? (j % 2 ? 7 : -7) : 0), -46), sp = (Math.random() - .5) * 0.05 * pl.d;
+          var ix = v.x + pl.ux * pl.d + (-pl.uy) * sp + (Math.random() - .5) * 10, iy = v.y + pl.uy * pl.d + pl.ux * sp + (Math.random() - .5) * 10;
+          ar.shots.push({ x0: m[0], y0: m[1], x1: ix, y1: iy, t0: T, dur: pl.fly * (0.92 + Math.random() * .16), ty: v.k.type, i: v.i, hit: pl.hit, done: false, cal: v.k.calMm || 122 });
+          v.rec = v.k.type === "mlrs" || v.k.type === "missile" ? .4 : 1;
+          ar.booms.push({ x: m[0], y: m[1], t: T, s: v.k.type === "mlrs" ? .45 : v.k.type === "missile" ? .9 : (v.k.calMm || 105) / 140, flash: 1 });
+          var nq = v.k.type === "mlrs" ? 3 : 12;
+          for (var q = 0; q < nq; q++) { var an = Math.random() * 6.283, s2 = 30 + Math.random() * 70; arSpawn({ type: "dust", x: m[0], y: m[1], vx: Math.cos(an) * s2, vy: Math.sin(an) * s2, life: 0, max: 1.4, size: 3 + Math.random() * 4 }); }
+          if (v.k.type !== "mlrs") arSpawn({ type: "ring", x: v.x, y: v.y, r: 6, vr: 110, life: 0, max: .7, a: .55 });
+        }
+      }
+    });
+    if (dt) {
+      ar.shots.forEach(function (s) {
+        var u = (T - s.t0) / s.dur;
+        if (!s.done && u < 1 && (s.ty === "mlrs" || s.ty === "missile") && Math.random() < .8) { var p = arPos(s, u); arSpawn({ type: "trail", x: p[0], y: p[1] - p[2], vx: 0, vy: -4, life: 0, max: s.ty === "missile" ? 1.6 : 1.1, size: s.ty === "missile" ? 3 : 2 }); }
+        if (!s.done && u >= 1) { s.done = true; var bb = s.hit ? 1 : .55; ar.booms.push({ x: s.x1, y: s.y1, t: T, s: (s.ty === "missile" ? 1.9 : s.ty === "mlrs" ? .75 : s.cal / 120) * bb });
+          arSpawn({ type: "ring", x: s.x1, y: s.y1, r: 4, vr: 90 * bb + 40, life: 0, max: .8, a: .6 });
+          for (var q = 0; q < (s.hit ? 7 : 4); q++) arSpawn({ type: s.hit ? "smoke" : "dust", x: s.x1 + (Math.random() - .5) * 10, y: s.y1 + (Math.random() - .5) * 10, vx: (Math.random() - .5) * 16, vy: -6 - Math.random() * 14, life: 0, max: s.hit ? 3.2 : 1.6, size: 4 + Math.random() * 3 });
+          for (var q2 = 0; q2 < 8; q2++) { var a2 = Math.random() * 6.283, v2 = 60 + Math.random() * 120; arSpawn({ type: "spark", x: s.x1, y: s.y1, vx: Math.cos(a2) * v2, vy: Math.sin(a2) * v2, life: 0, max: .5 }); } }
+      });
+      ar.parts.forEach(function (q) { q.life += dt; if (q.type === "ring") q.r += q.vr * dt; else { q.vx *= 1 - Math.min(.9, 1.8 * dt); q.vy *= 1 - Math.min(.9, 1.2 * dt); q.x += q.vx * dt; q.y += q.vy * dt; if (q.type !== "spark") q.size += dt * (q.type === "smoke" ? 7 : 4); } });
+      ar.parts = ar.parts.filter(function (q) { return q.life < q.max; });
+      ar.shots = ar.shots.filter(function (s) { return T - s.t0 < s.dur + .2; });
+      ar.booms = ar.booms.filter(function (b) { return T - b.t < .9; });
+      if (ar.playing && T > end + 3) { ar.T = 0; ar.shots = []; }
+    }
+    arHud();
+  }
+  function arSpawn(o) { if (ar.parts.length < 700) ar.parts.push(o); }
+  function arPos(s, u) { var h = Math.sin(Math.PI * u) * Math.hypot(s.x1 - s.x0, s.y1 - s.y0) * (s.ty === "missile" ? .18 : .32); return [s.x0 + (s.x1 - s.x0) * u, s.y0 + (s.y1 - s.y0) * u, h]; }
+  function arHud() {
+    var V = ar.v, T = ar.T; if (!V[0].pl) return;
+    var w = { a: xsh(V[0].it), b: xsh(V[1].it), ra: nf(V[0].k.maxRangeKm), rb: nf(V[1].k.maxRangeKm), d: dec(ar.dk) }, k, txt, a1 = 0;
+    var firing = -1; V.forEach(function (v) { var pl = v.pl; if (T >= pl.t0 && T < pl.t0 + pl.n * pl.gap + .5) firing = v.i; });
+    var firstImp = Math.min(V[0].pl.t0 + V[0].pl.fly, V[1].pl.t0 + V[1].pl.fly);
+    if (T < V[0].pl.t0) { k = "idle"; txt = t("arIdle", w); }
+    else if (firing >= 0 && T < firstImp) { var v = V[firing], y = v.k.type, c = (v.k.calMm || "") + " mm"; a1 = firing + 1; k = "fire" + firing;
+      txt = t("arFire", { a: xsh(v.it), w: t(y === "mlrs" ? "wMlrs" : y === "missile" ? "wMsl" : y === "towed" ? "wTowed" : "wSph", { n: v.pl.n, c: y === "missile" ? xsh(v.it) : c }) }); }
+    else if (T < firstImp + .2) { k = "fly"; txt = t("arFly", w); }
+    else { var sh = V.filter(function (v) { return !v.pl.hit; });
+      if (!sh.length) { k = "both"; txt = t("arBoth", w); }
+      else { var s = sh[0], o = V[1 - s.i]; k = "short" + s.i; txt = t("arShort", { a: xsh(o.it), b: xsh(s.it), d: dec(ar.dk), r: nf(s.k.maxRangeKm), s: dec(Math.round((ar.dk - s.k.maxRangeKm) * 10) / 10) }); } }
+    xHud(ar, k, txt, a1);
+  }
+  function niceStep(km) { var c = [1, 2, 5, 10, 20, 25, 50, 100]; for (var i = 0; i < c.length; i++) if (km / c[i] <= 5) return c[i]; return 100; }
+  function arDraw() {
+    var x = ar.ctx; if (!x) return; if (!ar.w || !ar.colW) arResize();
+    var W = ar.w, H = ar.hh, T = ar.T, V = ar.v, B = ar.base; if (!W || !H || !ar.colW || V.length < 2 || !B) return;
+    x.setTransform(ar.dpr, 0, 0, ar.dpr, 0, 0); tkTerr(x, W, H, ar.dpr);
+    // range rings, lanes & km scale
+    V.forEach(function (v, i) {
+      var pl = v.pl || arPlan(v), pxkm = pl.P / ar.dk, R = (v.k.maxRangeKm || 0) * pxkm, a0 = Math.atan2(pl.uy, pl.ux);
+      x.strokeStyle = hexA(GLOW[i], .75); x.lineWidth = 1.6; x.setLineDash([6, 5]); x.beginPath(); x.arc(v.x, v.y, R, a0 - .42, a0 + .42); x.stroke(); x.setLineDash([]);
+      var lx = v.x + Math.cos(a0 + (i ? .3 : -.3)) * R, ly = v.y + Math.sin(a0 + (i ? .3 : -.3)) * R;
+      x.font = "800 10.5px Inter,system-ui,sans-serif"; var lb = nf(v.k.maxRangeKm) + " km", tw = x.measureText(lb).width + 10;
+      var bx = Math.max(4, Math.min(ar.colW - tw - 4, lx - tw / 2)), by = Math.max(4, Math.min(H - 20, ly - 8));
+      x.fillStyle = "rgba(11,22,38,.82)"; rrect(x, bx, by, tw, 16, 8); x.fill(); x.strokeStyle = hexA(COL[i], .9); x.lineWidth = 1; x.stroke(); x.fillStyle = "#F1F5F9"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(lb, bx + 5, by + 8.5); x.textBaseline = "alphabetic";
+      x.strokeStyle = "rgba(255,255,255,.22)"; x.lineWidth = 1; x.setLineDash([2, 5]); x.beginPath(); x.moveTo(v.x, v.y); x.lineTo(B.x, B.y); x.stroke(); x.setLineDash([]);
+    });
+    // km scale between launchers and base (mid lane)
+    var mx0 = V[0].x, my0 = (V[0].y + V[1].y) / 2, P = Math.hypot(B.x - mx0, B.y - my0), stp = niceStep(ar.dk);
+    x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(mx0, my0); x.lineTo(B.x - B.s * .42, my0); x.stroke();
+    x.font = "700 9.5px ui-monospace,Menlo,monospace"; x.fillStyle = "rgba(255,255,255,.85)"; x.textAlign = "center";
+    for (var km = stp; km < ar.dk; km += stp) { var px = mx0 + (B.x - mx0) * (km / ar.dk); if (px > B.x - B.s * .5) break; x.beginPath(); x.moveTo(px, my0 - 4); x.lineTo(px, my0 + 4); x.stroke(); if ((B.x - mx0) * (stp / ar.dk) > 26) x.fillText(nf(km), px, my0 - 7); }
+    // target base
+    var S = XSPR["arty-target-base"];
+    if (S && S.ok) { var bw = B.s, bh = bw / S.ar; x.save(); x.globalAlpha = .4; x.filter = "blur(2px)"; x.drawImage(S.sh, B.x - bw / 2 + 4, B.y - bh / 2 + 5, bw, bh); x.filter = "none"; x.globalAlpha = 1; x.drawImage(S.img, B.x - bw / 2, B.y - bh / 2, bw, bh); x.restore(); }
+    else { x.fillStyle = "#8A7A58"; x.fillRect(B.x - B.s / 2, B.y - B.s / 2, B.s, B.s); }
+    x.strokeStyle = "rgba(239,68,68,.8)"; x.lineWidth = 1.2; x.setLineDash([3, 3]); x.beginPath(); x.arc(B.x, B.y, B.s * .62, 0, 6.283); x.stroke(); x.setLineDash([]);
+    x.font = "800 9.5px Inter,system-ui,sans-serif"; var bl = t("arBase") + " · " + dec(ar.dk) + " km", bt = x.measureText(bl).width + 10, bxx = Math.max(4, Math.min(ar.colW - bt - 4, B.x - bt / 2)), byy = B.y + B.s * .55;
+    x.fillStyle = "rgba(127,29,29,.85)"; rrect(x, bxx, byy, bt, 15, 7); x.fill(); x.fillStyle = "#FEE2E2"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(bl, bxx + 5, byy + 8); x.textBaseline = "alphabetic";
+    ar.parts.forEach(function (q) { if (q.type !== "dust" && q.type !== "ring") return; var a = 1 - q.life / q.max;
+      if (q.type === "dust") { x.fillStyle = "rgba(196,170,120," + (a * .4).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); }
+      else { x.strokeStyle = "rgba(255,220,170," + (a * q.a).toFixed(3) + ")"; x.lineWidth = 2 + 3 * a; x.beginPath(); x.arc(q.x, q.y, q.r, 0, 6.283); x.stroke(); } });
+    V.forEach(function (v, i) { var o = { x: v.x - Math.sin(v.ang) * v.rec * 4, y: v.y + Math.cos(v.ang) * v.rec * 4, ang: v.ang, sz: v.sz }; xSprite(x, o, i, ar.sel === i, "arty-" + v.k.sprite); xNum(x, Math.max(12, v.x - v.sz * .36), Math.max(12, v.y - v.sz * .36), i); });
+    ar.parts.forEach(function (q) { if (q.type === "dust" || q.type === "ring") return; var a = 1 - q.life / q.max;
+      if (q.type === "trail") { x.fillStyle = "rgba(235,235,230," + (a * .5).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size + q.life * 4, 0, 6.283); x.fill(); }
+      else if (q.type === "smoke") { x.fillStyle = "rgba(48,44,40," + (a * .6).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); }
+      else if (q.type === "spark") { x.fillStyle = "rgba(253,224,71," + a.toFixed(3) + ")"; x.fillRect(q.x - 1.2, q.y - 1.2, 2.4, 2.4); } });
+    x.lineCap = "round";
+    ar.shots.forEach(function (s) { var u = (T - s.t0) / s.dur; if (u > 1 || u < 0) return; var p = arPos(s, u), q = arPos(s, Math.max(0, u - .06));
+      x.fillStyle = "rgba(20,16,8,.35)"; x.beginPath(); x.arc(p[0], p[1], 1.8, 0, 6.283); x.fill();
+      var col = s.ty === "mlrs" || s.ty === "missile" ? "#FDBA74" : "#FFEDD5"; x.shadowColor = "#FB923C"; x.shadowBlur = 12; x.strokeStyle = hexA(col, .95); x.lineWidth = s.ty === "missile" ? 3.2 : s.ty === "mlrs" ? 2 : 2.6;
+      x.beginPath(); x.moveTo(q[0], q[1] - q[2]); x.lineTo(p[0], p[1] - p[2]); x.stroke(); x.fillStyle = "#FFFBEB"; x.beginPath(); x.arc(p[0], p[1] - p[2], s.ty === "missile" ? 2.6 : 1.8, 0, 6.283); x.fill(); x.shadowBlur = 0; });
+    ar.booms.forEach(function (b) { var u = (T - b.t) / .8; if (u > 1 || u < 0) return; var r = 24 * b.s;
+      var fg = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, r * (0.6 + u * .6)); fg.addColorStop(0, "rgba(255,255,235," + (1 - u).toFixed(3) + ")"); fg.addColorStop(.35, "rgba(253,186,116," + ((1 - u) * .9).toFixed(3) + ")"); fg.addColorStop(.7, "rgba(234,88,12," + ((1 - u) * .55).toFixed(3) + ")"); fg.addColorStop(1, "rgba(239,68,68,0)");
+      x.fillStyle = fg; x.beginPath(); x.arc(b.x, b.y, r * (0.6 + u * .6), 0, 6.283); x.fill();
+      x.strokeStyle = "rgba(254,215,170," + (1 - u).toFixed(3) + ")"; x.lineWidth = 2.5 * (1 - u) + .5; x.beginPath(); x.arc(b.x, b.y, 4 + u * 40 * b.s, 0, 6.283); x.stroke(); });
+    xVignette(x, W, H);
+  }
+  function arClick(e) { if (!ar.cv) return; var r = ar.cv.getBoundingClientRect(), sc = r.width / (ar.w || 1), mx = (e.clientX - r.left) / sc, my = (e.clientY - r.top) / sc, hit = -1; ar.v.forEach(function (v, i) { if (Math.hypot(mx - v.x, my - v.y) < v.sz * .5) hit = i; }); if (hit !== -1) arSelect(hit); }
+  function arSelect(i) { ar.sel = ar.sel === i ? -1 : i; var st = $("df-stage"); if (!st) return; var p = arPair(), c = st.querySelectorAll(".df-call"), tmp = document.createElement("div"); [0, 1].forEach(function (j) { tmp.innerHTML = arCallout(p[j], p[1 - j], j); c[j].parentNode.replaceChild(tmp.firstChild, c[j]); }); arResize(); if (!ar.raf) arDraw(); }
+  function arAction(el) {
+    var a = el.getAttribute("data-ar");
+    if (a === "fire") { ar.T = 0; ar.shots = []; if (!ar.playing) { ar.playing = true; var pb = document.querySelector('[data-ar="play"]'); if (pb) { pb.setAttribute("aria-pressed", "true"); pb.innerHTML = playBtn(true); } } xLoop(ar, arStep, arDraw); }
+    else if (a === "play") { ar.playing = !ar.playing; el.setAttribute("aria-pressed", ar.playing); el.innerHTML = playBtn(ar.playing); if (ar.playing) xLoop(ar, arStep, arDraw); else xHalt(ar); }
+    else if (a === "swap") { ar.swap = !ar.swap; ar.T = 0; ar.shots = []; if (ar.sel !== -1) ar.sel = 1 - ar.sel; dfRender(); }
+    else if (a === "pair") { ar.pair = el.getAttribute("data-arp").split(",").map(Number); ar.swap = false; ar.sel = -1; ar.T = 0; ar.shots = []; dfRender(); }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { xHalt(ap); xHalt(ar); } else { if (ap.live && ap.playing) xLoop(ap, apStep, apDraw); if (ar.live && ar.playing) xLoop(ar, arStep, arDraw); } });
+  document.addEventListener("keydown", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-apsel],[data-arsel]");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (el.hasAttribute("data-apsel")) apSelect(+el.getAttribute("data-apsel")); else arSelect(+el.getAttribute("data-arsel")); }
   });
 
   if (L) L.on(function () { applyStatic(); render(); if (openId) renderDrawer(); if (!$("cmp-modal").hidden) renderModal(); });

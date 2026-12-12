@@ -1169,7 +1169,30 @@
    "image": "./assets/equipment/bmp-3f.jpg",
    "imageCredit": "Dispen Kormar (Marine Corps Information Service) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_BMP-3F_disembarks_from_KRI_Teluk_Youtefa_at_Bokor_Island_2020.jpg",
-   "imageAlt": "BMP-3F (Marines)"
+   "imageAlt": "BMP-3F (Marines)",
+   "apc": {
+    "lenM": 7.14,
+    "drive": "tracked",
+    "troops": 7,
+    "crew": 3,
+    "kmh": 72,
+    "waterKmh": 10,
+    "rangeKm": 600,
+    "weightT": 18.7,
+    "armour": 1,
+    "armourName": {
+     "en": "Aluminium alloy + steel (BMP-3 hull)",
+     "id": "Paduan aluminium + baja (lambung BMP-3)"
+    },
+    "armament": {
+     "en": "100 mm 2A70 gun-launcher + 30 mm 2A72 cannon + 3× 7.62 mm PKT",
+     "id": "Peluncur-meriam 2A70 100 mm + kanon 2A72 30 mm + 3× PKT 7,62 mm"
+    },
+    "arm": 5,
+    "amphib": true,
+    "src": "Wikipedia BMP-3 (3 crew + 7 troops, 18.7 t, 72 km/h, 10 km/h afloat, 600 km)",
+    "sprite": "bmp-3f"
+   }
   },
   {
    "id": "aav7",
@@ -1203,7 +1226,30 @@
    "image": "./assets/equipment/aav7.jpg",
    "imageCredit": "Gary Todd / Wikimedia Commons (CC0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:LVTP-7_Landing_Vehicle_Tracked_Personnel-7_(USA).jpg",
-   "imageAlt": "AAV7 / LVTP-7 (Marines)"
+   "imageAlt": "AAV7 / LVTP-7 (Marines)",
+   "apc": {
+    "lenM": 7.94,
+    "drive": "tracked",
+    "troops": 21,
+    "crew": 3,
+    "kmh": 72,
+    "waterKmh": 13.2,
+    "rangeKm": 480,
+    "weightT": 29.1,
+    "armour": 1,
+    "armourName": {
+     "en": "45 mm aluminium",
+     "id": "Aluminium 45 mm"
+    },
+    "armament": {
+     "en": "Mk 19 40 mm AGL + 12.7 mm M2HB",
+     "id": "Pelontar granat Mk 19 40 mm + M2HB 12,7 mm"
+    },
+    "arm": 3,
+    "amphib": true,
+    "src": "Wikipedia AAV7 (3 + 21, 29.1 t, 72 km/h road, 13.2 km/h water, 480 km)",
+    "sprite": "aav7"
+   }
   },
   {
    "id": "btr-4",
@@ -1237,7 +1283,31 @@
    "image": "./assets/equipment/btr-4.jpg",
    "imageCredit": "TNI AL, Dispen Kormar, Pasmar 1 / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:BTR-4M_with_BM-7_Parus_RCWS_%E2%80%93_Indonesian_Marine_Corps.jpg",
-   "imageAlt": "BTR-4M (Marines)"
+   "imageAlt": "BTR-4M (Marines)",
+   "apc": {
+    "lenM": 7.76,
+    "drive": "wheeled",
+    "wheels": 8,
+    "troops": 7,
+    "crew": 3,
+    "kmh": 110,
+    "waterKmh": 10,
+    "rangeKm": 690,
+    "weightT": 20,
+    "armour": 2,
+    "armourName": {
+     "en": "Modular steel, STANAG 4569 L2–3",
+     "id": "Baja modular, STANAG 4569 L2–3"
+    },
+    "armament": {
+     "en": "30 mm cannon (Parus RCWS) + 7.62 mm coax",
+     "id": "Kanon 30 mm (RCWS Parus) + koaksial 7,62 mm"
+    },
+    "arm": 4,
+    "amphib": true,
+    "src": "Indonesiadefense.com (Marines BTR-4: ~20 t, 3 crew + 7 troops, STANAG 4569 L2–3); Wikipedia BTR-4 (110 km/h, 10 km/h water, 690 km)",
+    "sprite": "btr-4"
+   }
   },
   {
    "id": "rm-70",
@@ -1270,7 +1340,34 @@
    "image": "./assets/equipment/rm-70.jpg",
    "imageCredit": "АрміяInform / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:UA_RM-70_Vampire_02.jpg",
-   "imageAlt": "RM-70 Vampire (Marines)"
+   "imageAlt": "RM-70 Vampire (Marines)",
+   "arty": {
+    "type": "mlrs",
+    "lenM": 9.97,
+    "calMm": 122,
+    "calibre": {
+     "en": "122 mm rockets · 40 tubes",
+     "id": "Roket 122 mm · 40 tabung"
+    },
+    "maxRangeKm": 40,
+    "rangeTxt": {
+     "en": "20.3 km std · 40 km extended",
+     "id": "20,3 km standar · 40 km jarak jauh"
+    },
+    "rof": {
+     "en": "40-rocket salvo < 30 s · +40 reload",
+     "id": "Salvo 40 roket < 30 dtk · +40 isi ulang"
+    },
+    "salvo": 40,
+    "mobility": {
+     "en": "Tatra 8×8 · 90 km/h",
+     "id": "Tatra 8×8 · 90 km/jam"
+    },
+    "kmh": 90,
+    "crew": "3",
+    "src": "Army Technology RM-70 Vampir (40 rockets <30 s, 20.3 km, +40 reload, 90 km/h, 3-seat cab); Wikipedia RM-70 (max 40 km)",
+    "sprite": "rm-70"
+   }
   },
   {
    "id": "brahmos",
@@ -1304,7 +1401,33 @@
    "image": "./assets/equipment/brahmos.jpg",
    "imageCredit": "Press Information Bureau, Government of India / Wikimedia Commons (GODL-India)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Mobile_Autonomous_Launcher_of_the_Brahmos_Missile_system_passes_through_the_Rajpath,_at_the_72nd_Republic_Day_Celebrations,_in_New_Delhi_on_January_26,_2021.jpg",
-   "imageAlt": "BrahMos coastal battery"
+   "imageAlt": "BrahMos coastal battery",
+   "arty": {
+    "type": "missile",
+    "lenM": 12,
+    "calMm": 600,
+    "calibre": {
+     "en": "0.6 m supersonic cruise missile",
+     "id": "Rudal jelajah supersonik 0,6 m"
+    },
+    "maxRangeKm": 290,
+    "rangeTxt": {
+     "en": "290 km (export)",
+     "id": "290 km (ekspor)"
+    },
+    "rof": {
+     "en": "2 missiles per TEL · 4 per battery salvo",
+     "id": "2 rudal per TEL · salvo 4 per baterai"
+    },
+    "salvo": 2,
+    "mobility": {
+     "en": "Mobile TEL (road)",
+     "id": "TEL bergerak (jalan)"
+    },
+    "crew": "—",
+    "src": "Wikipedia BrahMos (export 290 km, 0.6 m); Naval News 2026 (2 missiles per TEL)",
+    "sprite": "brahmos"
+   }
   },
   {
    "id": "cn235-mpa",
@@ -1933,7 +2056,29 @@
    "image": "./assets/equipment/marder.jpg",
    "imageCredit": "Indonesian Army / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Marder_1A3_TNI-AD.jpg",
-   "imageAlt": "Marder 1A3"
+   "imageAlt": "Marder 1A3",
+   "apc": {
+    "lenM": 6.79,
+    "drive": "tracked",
+    "troops": 6,
+    "crew": 3,
+    "kmh": 65,
+    "rangeKm": 520,
+    "weightT": 33.5,
+    "armour": 2,
+    "armourName": {
+     "en": "Welded steel, up-armoured (1A3)",
+     "id": "Baja las, lapis tambahan (1A3)"
+    },
+    "armament": {
+     "en": "20 mm Rh 202 autocannon + 7.62 mm MG3",
+     "id": "Kanon otomatis Rh 202 20 mm + MG3 7,62 mm"
+    },
+    "arm": 3,
+    "amphib": false,
+    "src": "Wikipedia Marder (1A3: 33.5 t, 65 km/h, 520 km, 3 crew + 6)",
+    "sprite": "marder"
+   }
   },
   {
    "id": "anoa",
@@ -1969,7 +2114,30 @@
    "image": "./assets/equipment/anoa.jpg",
    "imageCredit": "Nafisathallah / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Pindad_APS-3_Anoa_6x6_V2.jpg",
-   "imageAlt": "Pindad Anoa"
+   "imageAlt": "Pindad Anoa",
+   "apc": {
+    "lenM": 6.0,
+    "drive": "wheeled",
+    "wheels": 6,
+    "troops": 10,
+    "crew": 3,
+    "kmh": 90,
+    "rangeKm": 600,
+    "weightT": 14.5,
+    "armour": 2,
+    "armourName": {
+     "en": "Monocoque steel, STANAG 4569 L3 claim",
+     "id": "Baja monokok, klaim STANAG 4569 L3"
+    },
+    "armament": {
+     "en": "12.7 mm HMG / 7.62 mm GPMG / 40 mm AGL ring mount",
+     "id": "Dudukan cincin SMB 12,7 mm / SMU 7,62 mm / PGO 40 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Wikipedia Anoa (3 + 10, 600 km); GlobalSecurity (14.5 t combat, 90 km/h, 80 km/h safety)",
+    "sprite": "anoa"
+   }
   },
   {
    "id": "badak",
@@ -2001,7 +2169,30 @@
    "image": "./assets/equipment/badak.jpg",
    "imageCredit": "Kostrad / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Pindad_Badak_being_accepted_by_the_Kostrad_8th_Cavalry_Company,_2022.jpg",
-   "imageAlt": "Pindad Badak"
+   "imageAlt": "Pindad Badak",
+   "apc": {
+    "lenM": 6.0,
+    "drive": "wheeled",
+    "wheels": 6,
+    "troops": 0,
+    "crew": 3,
+    "kmh": 80,
+    "rangeKm": 600,
+    "weightT": 14,
+    "armour": 2,
+    "armourName": {
+     "en": "Welded steel, STANAG 4569 L3 hull",
+     "id": "Baja las, lambung STANAG 4569 L3"
+    },
+    "armament": {
+     "en": "Cockerill 90 mm Mk III (CSE 90LP turret) + 7.62 mm MG",
+     "id": "Cockerill 90 mm Mk III (kubah CSE 90LP) + SMR 7,62 mm"
+    },
+    "arm": 4,
+    "amphib": false,
+    "src": "Wikipedia Badak (3 crew, 14 t full, 80 km/h, 600 km); GlobalSecurity (no infantry section)",
+    "sprite": "badak"
+   }
   },
   {
    "id": "pandur",
@@ -2035,7 +2226,35 @@
    "image": "./assets/equipment/pandur.jpg",
    "imageCredit": "Re57k / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_Pandur_II_8x8.jpg",
-   "imageAlt": "Pandur II 8×8"
+   "imageAlt": "Pandur II 8×8",
+   "apc": {
+    "lenM": 7.35,
+    "drive": "wheeled",
+    "wheels": 8,
+    "troops": 11,
+    "troopsNote": {
+     "en": "APC version",
+     "id": "versi APC"
+    },
+    "crew": 3,
+    "kmh": 105,
+    "waterKmh": 11,
+    "rangeKm": 700,
+    "weightT": 22,
+    "armour": 2,
+    "armourName": {
+     "en": "Steel + add-on armour (22 t config)",
+     "id": "Baja + lapis tambahan (konfigurasi 22 t)"
+    },
+    "armament": {
+     "en": "Ares UT30MK2: 30 mm Mk 44 Bushmaster + 7.62 mm coax (IFV)",
+     "id": "Ares UT30MK2: Mk 44 Bushmaster 30 mm + koaksial 7,62 mm (IFV)"
+    },
+    "arm": 4,
+    "amphib": true,
+    "src": "Wikipedia Pandur II (3 crew + 11 APC, 22 t, 105 km/h, ≤11 km/h water, 700 km); Indomiliter (UT30MK2 30 mm IFV)",
+    "sprite": "pandur"
+   }
   },
   {
    "id": "komodo",
@@ -2065,7 +2284,30 @@
    "image": "./assets/equipment/komodo.jpg",
    "imageCredit": "Kostrad / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Pindad_Komodo_of_Yonif_Raider_323.jpg",
-   "imageAlt": "Pindad Komodo"
+   "imageAlt": "Pindad Komodo",
+   "apc": {
+    "lenM": 5.65,
+    "drive": "wheeled",
+    "wheels": 4,
+    "troops": 2,
+    "crew": 2,
+    "kmh": 80,
+    "rangeKm": 450,
+    "weightT": 7.3,
+    "armour": 1,
+    "armourName": {
+     "en": "Bulletproof steel & glass (7.62 mm AP)",
+     "id": "Baja & kaca antipeluru (7,62 mm AP)"
+    },
+    "armament": {
+     "en": "12.7 mm HMG or 7.62 mm GPMG / RCWS",
+     "id": "SMB 12,7 mm atau SMU 7,62 mm / RCWS"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "Wikipedia/Army Technology Komodo (2 crew, 7.3 t combat, 80 km/h flat, 100 km/h highway, 450 km); Kompas (4 personnel total)",
+    "sprite": "komodo"
+   }
   },
   {
    "id": "m113",
@@ -2099,7 +2341,30 @@
    "image": "./assets/equipment/m113.jpg",
    "imageCredit": "Indonesian Army / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:M113A1-B-Rec_TNIAD.jpg",
-   "imageAlt": "M113A1-BE"
+   "imageAlt": "M113A1-BE",
+   "apc": {
+    "lenM": 4.86,
+    "drive": "tracked",
+    "troops": 11,
+    "crew": 2,
+    "kmh": 67.6,
+    "waterKmh": 5.8,
+    "rangeKm": 480,
+    "weightT": 12.3,
+    "armour": 1,
+    "armourName": {
+     "en": "5083 aluminium 28–44 mm",
+     "id": "Aluminium 5083 28–44 mm"
+    },
+    "armament": {
+     "en": "12.7 mm M2 Browning",
+     "id": "M2 Browning 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": true,
+    "src": "Wikipedia M113 (2 crew + 11, 12.3 t, 67.6 km/h, 5.8 km/h swimming, 480 km)",
+    "sprite": "m113"
+   }
   },
   {
    "id": "stormer",
@@ -2133,7 +2398,29 @@
    "image": "./assets/equipment/stormer.jpg",
    "imageCredit": "Simon from United Kingdom / Wikimedia Commons (CC BY 2.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Alvis_Stormer_in_2009.jpg",
-   "imageAlt": "Alvis Stormer"
+   "imageAlt": "Alvis Stormer",
+   "apc": {
+    "lenM": 5.27,
+    "drive": "tracked",
+    "troops": 8,
+    "crew": 3,
+    "kmh": 80,
+    "rangeKm": 650,
+    "weightT": 12.7,
+    "armour": 1,
+    "armourName": {
+     "en": "Welded aluminium (7.62 mm AP)",
+     "id": "Aluminium las (7,62 mm AP)"
+    },
+    "armament": {
+     "en": "Pintle / turret MG as fitted",
+     "id": "SMR pintle / kubah sesuai pemasangan"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "GlobalSecurity/Jane's Stormer (3 + 8 infantry, 12.7 t, 80 km/h, 650 km)",
+    "sprite": "stormer"
+   }
   },
   {
    "id": "caesar",
@@ -2168,7 +2455,35 @@
    "image": "./assets/equipment/caesar.jpg",
    "imageCredit": "Photo taken by Kostrad / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:CAESAR_self-propelled_howitzer_of_the_Indonesian_Army.jpg",
-   "imageAlt": "CAESAR 155 mm"
+   "imageAlt": "CAESAR 155 mm",
+   "arty": {
+    "type": "sph",
+    "lenM": 10,
+    "calMm": 155,
+    "calibre": {
+     "en": "155 mm L/52",
+     "id": "155 mm L/52"
+    },
+    "maxRangeKm": 42,
+    "rangeTxt": {
+     "en": "40 km ERFB · 42 km max",
+     "id": "40 km ERFB · maks. 42 km"
+    },
+    "rof": {
+     "en": "6 rds/min",
+     "id": "6 butir/menit"
+    },
+    "salvo": 6,
+    "mobility": {
+     "en": "6×6 truck · 100 km/h road",
+     "id": "Truk 6×6 · 100 km/jam jalan"
+    },
+    "kmh": 100,
+    "crew": "5–6",
+    "weightT": 17.7,
+    "src": "Wikipedia CAESAR (L/52, 6 rpm, 4.5–40 km ERFB, 17.7 t, 100 km/h); Army Technology (42 km)",
+    "sprite": "caesar"
+   }
   },
   {
    "id": "astros",
@@ -2201,7 +2516,34 @@
    "image": "./assets/equipment/astros.jpg",
    "imageCredit": "Photo taken by Kostrad / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_Astros_MRLS_firing_a_salvo_2017.jpg",
-   "imageAlt": "Astros II Mk6"
+   "imageAlt": "Astros II Mk6",
+   "arty": {
+    "type": "mlrs",
+    "lenM": 7,
+    "calMm": 300,
+    "calibre": {
+     "en": "127–300 mm rockets (SS-30 to SS-80)",
+     "id": "Roket 127–300 mm (SS-30 s.d. SS-80)"
+    },
+    "maxRangeKm": 90,
+    "rangeTxt": {
+     "en": "30 km SS-30 · 90 km SS-80",
+     "id": "30 km SS-30 · 90 km SS-80"
+    },
+    "rof": {
+     "en": "32 × SS-30 / 16 × SS-40 / 4 × SS-60/80 salvo",
+     "id": "Salvo 32 × SS-30 / 16 × SS-40 / 4 × SS-60/80"
+    },
+    "salvo": 32,
+    "mobility": {
+     "en": "Tatra 6×6 · 100 km/h",
+     "id": "Tatra 6×6 · 100 km/jam"
+    },
+    "kmh": 100,
+    "crew": "3",
+    "src": "Wikipedia Astros II (crew 3, 30 km SS-30 upward, 100 km/h, 6×6 Mk6); listed range 30–90 km",
+    "sprite": "astros"
+   }
   },
   {
    "id": "m109",
@@ -2236,7 +2578,35 @@
    "image": "./assets/equipment/m109.jpg",
    "imageCredit": "17th Kostiantyn Pestushko Tank Brigade / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:UA_17th_bgd_M109_01.jpg",
-   "imageAlt": "M109A4-BE"
+   "imageAlt": "M109A4-BE",
+   "arty": {
+    "type": "sph",
+    "lenM": 9.1,
+    "calMm": 155,
+    "calibre": {
+     "en": "155 mm M185 howitzer",
+     "id": "Howitzer M185 155 mm"
+    },
+    "maxRangeKm": 23.5,
+    "rangeTxt": {
+     "en": "18.1 km HE · 23.5 km RAP",
+     "id": "18,1 km HE · 23,5 km RAP"
+    },
+    "rof": {
+     "en": "4 rds/min (3 min)",
+     "id": "4 butir/menit (3 menit)"
+    },
+    "salvo": 4,
+    "mobility": {
+     "en": "Tracked · 56 km/h",
+     "id": "Rantai · 56 km/jam"
+    },
+    "kmh": 56,
+    "crew": "6",
+    "weightT": 24.95,
+    "src": "Wikipedia M109 (A1–A4: 18.1 km HE, 23.5 km RAP, 4 rpm, 56 km/h, 24.95 t)",
+    "sprite": "m109"
+   }
   },
   {
    "id": "kh-179",
@@ -2268,7 +2638,34 @@
    "image": "./assets/equipment/kh-179.jpg",
    "imageCredit": "WiaMil / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KH-179_155mm_Howitzer.jpg",
-   "imageAlt": "KH-179 & KH-178"
+   "imageAlt": "KH-179 & KH-178",
+   "arty": {
+    "type": "towed",
+    "lenM": 10.4,
+    "calMm": 155,
+    "calibre": {
+     "en": "155 mm L/39 (KH-179) · 105 mm (KH-178)",
+     "id": "155 mm L/39 (KH-179) · 105 mm (KH-178)"
+    },
+    "maxRangeKm": 30,
+    "rangeTxt": {
+     "en": "18 km HE · 30 km RAP (KH-178: 14.7 / 18 km)",
+     "id": "18 km HE · 30 km RAP (KH-178: 14,7 / 18 km)"
+    },
+    "rof": {
+     "en": "4 rds/min max · 2 sustained",
+     "id": "Maks. 4 butir/menit · 2 berkelanjutan"
+    },
+    "salvo": 4,
+    "mobility": {
+     "en": "Towed (truck)",
+     "id": "Ditarik (truk)"
+    },
+    "crew": "10",
+    "weightT": 6.89,
+    "src": "Wikipedia KH179 (6.89 t, crew 10, 4/2 rpm, 18 km HE / 30 km M549A1); KH178 (14.7 km HE / 18 km RAP)",
+    "sprite": "kh-179"
+   }
   },
   {
    "id": "khan",
@@ -2300,7 +2697,33 @@
    "image": "./assets/equipment/khan.jpg",
    "imageCredit": "Penerangan Pusat Kesenjataan Artileri Medan TNI-AD / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Wakasad_Tinjau_Operational_Training_ITBM_Khan_di_Fasilitas_Roketsan,_Ankara.jpg",
-   "imageAlt": "Khan (ITBM-600)"
+   "imageAlt": "Khan (ITBM-600)",
+   "arty": {
+    "type": "missile",
+    "lenM": 11,
+    "calMm": 610,
+    "calibre": {
+     "en": "610 mm ballistic missile · 470 kg warhead",
+     "id": "Rudal balistik 610 mm · hulu ledak 470 kg"
+    },
+    "maxRangeKm": 280,
+    "rangeTxt": {
+     "en": "280 km",
+     "id": "280 km"
+    },
+    "rof": {
+     "en": "2 missiles per launcher",
+     "id": "2 rudal per peluncur"
+    },
+    "salvo": 2,
+    "mobility": {
+     "en": "Tatra 8×8 TEL",
+     "id": "TEL Tatra 8×8"
+    },
+    "crew": "—",
+    "src": "Wikipedia Bora/Khan (610 mm, 280 km, 470 kg); Airspace Review & Zona Jakarta (Tatra 8×8, 2 missiles)",
+    "sprite": "khan"
+   }
   },
   {
    "id": "starstreak",
@@ -4925,5 +5348,9 @@
  "rotor_note_en": "Helicopter Compare figures: manufacturer data, Jane's and Wikipedia specification tables (Mi-17V-5: Rosoboronexport; AH-64E sensors: 2012 DSCA notice). Troop counts are standard listed seating.",
  "rotor_note_id": "Angka perbandingan helikopter: data pabrikan, Jane's dan tabel spesifikasi Wikipedia (Mi-17V-5: Rosoboronexport; sensor AH-64E: notifikasi DSCA 2012). Jumlah pasukan adalah kursi standar tercatat.",
  "tank_note_en": "Tank Compare figures: Wikipedia specification tables (Leopard 2, AMX-13, FV101 Scorpion, PT-76, Kaplan MT), PT Pindad (Harimau: 31.5 t, 70 km/h, 400 km) and Kompas (Leopard 2RI: 63.5 t, 68 km/h, Sept 2026). Leopard 2RI range uses the 2A4 hull figure.",
- "tank_note_id": "Angka perbandingan tank: tabel spesifikasi Wikipedia (Leopard 2, AMX-13, FV101 Scorpion, PT-76, Kaplan MT), PT Pindad (Harimau: 31,5 t, 70 km/jam, 400 km) dan Kompas (Leopard 2RI: 63,5 t, 68 km/jam, Sept 2026). Jangkauan Leopard 2RI memakai angka lambung 2A4."
+ "tank_note_id": "Angka perbandingan tank: tabel spesifikasi Wikipedia (Leopard 2, AMX-13, FV101 Scorpion, PT-76, Kaplan MT), PT Pindad (Harimau: 31,5 t, 70 km/jam, 400 km) dan Kompas (Leopard 2RI: 63,5 t, 68 km/jam, Sept 2026). Jangkauan Leopard 2RI memakai angka lambung 2A4.",
+ "apc_note_en": "Armoured-vehicle Compare figures: Wikipedia specification tables (BMP-3, AAV7, BTR-4, Marder, Anoa, Badak, Pandur II, Komodo, M113), GlobalSecurity/Jane's (Stormer, Anoa, Badak), Indonesiadefense.com (Marines BTR-4), Army Technology and Kompas (Komodo). Pandur II troop figure is the APC version.",
+ "apc_note_id": "Angka Compare kendaraan lapis baja: tabel spesifikasi Wikipedia (BMP-3, AAV7, BTR-4, Marder, Anoa, Badak, Pandur II, Komodo, M113), GlobalSecurity/Jane's (Stormer, Anoa, Badak), Indonesiadefense.com (BTR-4 Marinir), Army Technology dan Kompas (Komodo). Jumlah pasukan Pandur II mengacu versi APC.",
+ "arty_note_en": "Artillery Compare figures: Wikipedia (CAESAR, Astros II, M109, KH179/KH178, RM-70, BrahMos, Bora/Khan), Army Technology (CAESAR 42 km, RM-70 Vampir), Naval News (BrahMos 2 per TEL), Airspace Review / Zona Jakarta (Khan).",
+ "arty_note_id": "Angka Compare artileri: Wikipedia (CAESAR, Astros II, M109, KH179/KH178, RM-70, BrahMos, Bora/Khan), Army Technology (CAESAR 42 km, RM-70 Vampir), Naval News (BrahMos 2 per TEL), Airspace Review / Zona Jakarta (Khan)."
 }

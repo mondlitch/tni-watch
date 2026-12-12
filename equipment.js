@@ -1534,6 +1534,91 @@
     var h = $("df-hud");
     if (h) { h.className = "df-hud" + (a1 ? " hot a" + a1 : hf.mode === "T" ? " lift" : ""); h.innerHTML = '<span class="df-blip" aria-hidden="true"></span>' + esc(txt); }
   }
+
+  // ===== Grok Imagine sprites (top-down bodies, nose up) + plain-field terrain; procedural fallback until loaded =====
+  // hub/tail: fraction of sprite height where the main rotor mast and the tail rotor sit
+  var HSPR = {
+    apache: { f: "heli-apache.png", hub: .41, tail: .93 }, mi35: { f: "heli-mi35.png", hub: .40, tail: .95 },
+    heavy: { f: "heli-heavy.png", hub: .27, tail: .95 }, utility: { f: "heli-utility.png", hub: .32, tail: .93 },
+    light: { f: "heli-light.png", hub: .37, tail: 0 }
+  };
+  var HSMAP = { apache: "apache", mi35: "mi35", h225m: "heavy", mi17: "heavy", puma: "heavy", blackhawk: "utility", bell412: "utility", aw189: "utility", fennec: "light", panther: "light", ec120: "light" };
+  var TERR = { img: null, ok: false, tile: null, tk: "" };
+  function assetRedraw() { if (hf.live && !hf.raf && hf.ctx) { try { hfDraw(); } catch (e) {} } }
+  function loadHeliAssets() {
+    if (TERR.img) return;
+    Object.keys(HSPR).forEach(function (k) {
+      var s = HSPR[k], im = new Image(); s.img = im; s.ok = false;
+      im.onload = function () {
+        var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d");
+        g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#0E1808"; g.fillRect(0, 0, c.width, c.height);
+        s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; assetRedraw();
+      };
+      im.onerror = function () { s.ok = false; };
+      im.src = "./assets/sprites/" + s.f + "?v=20261212i";
+    });
+    var t = new Image(); TERR.img = t;
+    t.onload = function () { TERR.ok = true; TERR.tk = ""; FIELD.key = ""; assetRedraw(); };
+    t.onerror = function () { TERR.ok = false; };
+    t.src = "./assets/sprites/terrain-plain-field.jpg?v=20261212i";
+  }
+  function heliSprite(model) { var s = HSPR[HSMAP[model]]; return s && s.ok ? s : null; }
+  function terrPattern(x, W, H, d) {
+    var ts = Math.round(Math.max(360, Math.max(W, H) * 0.95)), key = ts + "@" + d;
+    if (TERR.tk !== key) {
+      var c = mkCanvas(ts * d, ts * d), g = c.getContext("2d");
+      g.imageSmoothingQuality = "high"; g.drawImage(TERR.img, 0, 0, c.width, c.height);
+      TERR.tile = c; TERR.ts = ts; TERR.tk = key; TERR.pat = null;
+    }
+    if (!TERR.pat || TERR.px !== x) { TERR.pat = x.createPattern(TERR.tile, "repeat"); TERR.px = x; }
+    return TERR.pat;
+  }
+  function drawHeliSprite(x, p, i, t, S) {
+    var M = p.M, alt = p.alt, k = p.sz / 100 * (1 + alt * 0.22), Lh = 100, Lw = Lh * S.ar, top = -50, hy = top + S.hub * Lh;
+    // ground shadow from the sprite silhouette: offset, larger and softer with altitude; tight and sharp on touchdown
+    var so = 3 + alt * p.sz * 0.42, ks = k * (1 + alt * .12);
+    x.save(); x.translate(p.x + so * .8, p.y + so); x.rotate(p.ang); x.scale(ks, ks);
+    x.globalAlpha = Math.max(.12, 0.5 - alt * .26);
+    if (alt > .05) { x.filter = "blur(" + (alt * 3.2).toFixed(1) + "px)"; }
+    x.drawImage(S.sh, -Lw / 2, top, Lw, Lh);
+    x.filter = "none"; x.globalAlpha = Math.max(.04, 0.12 - alt * .06); x.fillStyle = "#0E1808"; x.beginPath(); x.arc(0, hy, M.rr, 0, 6.283); x.fill();
+    x.globalAlpha = 1; x.restore();
+    // body
+    x.save(); x.translate(p.x, p.y); x.rotate(p.ang); x.scale(k, k);
+    x.shadowColor = hexA(GLOW[i], hf.sel === i ? .95 : .55); x.shadowBlur = hf.sel === i ? 18 : 6;
+    x.drawImage(S.img, -Lw / 2, top, Lw, Lh); x.shadowBlur = 0;
+    // directional sun sheen so banking reads
+    var c0 = Math.cos(-p.ang), s0 = Math.sin(-p.ang), lx = -0.7071 * c0 + 0.7071 * s0, ly = -0.7071 * s0 - 0.7071 * c0;
+    // tail rotor blur (conventional tail only)
+    if (S.tail && M.tail !== "fen") {
+      var ty0 = top + S.tail * Lh, tx0 = Lw * 0.06 + 1.5, ta = t * 50 * p.rpm;
+      x.fillStyle = "rgba(226,232,240," + (.26 * p.rpm).toFixed(2) + ")"; x.beginPath(); x.ellipse(tx0, ty0, 1.4, 7, 0, 0, 6.283); x.fill();
+      x.strokeStyle = "rgba(30,34,30,.6)"; x.lineWidth = .9; x.beginPath(); x.moveTo(tx0, ty0 - Math.cos(ta) * 6.6); x.lineTo(tx0, ty0 + Math.cos(ta) * 6.6); x.stroke();
+    }
+    // beacon
+    if ((t + i * .6) % 1.1 < .1) { x.shadowColor = "#EF4444"; x.shadowBlur = 12; x.fillStyle = "#FCA5A5"; x.beginPath(); x.arc(0, hy + 16, 1.3, 0, 6.283); x.fill(); x.shadowBlur = 0; }
+    // main rotor: translucent motion-blur disc + live spinning blades on the sprite's mast
+    var rr = M.rr, rot = t * 24 * p.rpm + i, nb = p.r.blades || 4;
+    var dg = x.createRadialGradient(0, hy, rr * .12, 0, hy, rr);
+    dg.addColorStop(0, "rgba(28,32,26,.04)"); dg.addColorStop(.82, "rgba(28,32,26," + (.08 + .08 * p.rpm).toFixed(3) + ")"); dg.addColorStop(.97, "rgba(40,44,36," + (.2 * p.rpm).toFixed(3) + ")"); dg.addColorStop(1, "rgba(28,32,26,0)");
+    x.fillStyle = dg; x.beginPath(); x.arc(0, hy, rr, 0, 6.283); x.fill();
+    x.strokeStyle = "rgba(255,255,255," + (.12 + .06 * p.rpm).toFixed(3) + ")"; x.lineWidth = .6; x.beginPath(); x.arc(0, hy, rr * .985, 0, 6.283); x.stroke();
+    x.lineCap = "butt";
+    for (var b = 0; b < nb; b++) for (var g = 3; g >= 0; g--) {
+      var ba = rot + b * 6.283 / nb - g * 0.11 * p.rpm;
+      x.strokeStyle = "rgba(20,22,18," + (g ? .1 : .55).toFixed(2) + ")"; x.lineWidth = g ? 2.8 : 2.2;
+      x.beginPath(); x.moveTo(Math.cos(ba) * 3, hy + Math.sin(ba) * 3); x.lineTo(Math.cos(ba) * rr * .97, hy + Math.sin(ba) * rr * .97); x.stroke();
+      if (!g) { x.strokeStyle = "rgba(250,204,21,.6)"; x.lineWidth = 2.2; x.beginPath(); x.moveTo(Math.cos(ba) * rr * .9, hy + Math.sin(ba) * rr * .9); x.lineTo(Math.cos(ba) * rr * .97, hy + Math.sin(ba) * rr * .97); x.stroke(); }
+    }
+    var hg4 = x.createRadialGradient(lx * 1.2, hy + ly * 1.2, 0, 0, hy, 3.8); hg4.addColorStop(0, "#E5E7EB"); hg4.addColorStop(1, "#1F2937");
+    x.fillStyle = hg4; x.beginPath(); x.arc(0, hy, 3.6, 0, 6.283); x.fill();
+    x.restore();
+    // number tag
+    var tx = Math.max(12, p.x - p.sz * .55), tyy = Math.max(12, p.y - p.sz * .5);
+    x.shadowColor = "rgba(4,14,32,.5)"; x.shadowBlur = 6; x.fillStyle = COL[i]; x.beginPath(); x.arc(tx, tyy, 10, 0, 6.283); x.fill(); x.shadowBlur = 0;
+    x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = i ? "#0B1626" : "#fff"; x.font = "800 11px Inter,system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(i + 1), tx, tyy + .5); x.textBaseline = "alphabetic";
+  }
   // ===== plain-field terrain (seeded, cached) =====
   var FIELD = { key: "", c: null };
   function fieldSprite(W, H, d) {
@@ -1568,6 +1653,16 @@
     FIELD.key = key; FIELD.c = c; return c;
   }
   function drawField(x, W, H) {
+    loadHeliAssets();
+    if (TERR.ok) {
+      var pat = terrPattern(x, W, H, hf.dpr), toff = hf.mode === "A" ? hf.scroll % TERR.ts : 0;
+      if (pat) {
+        x.save(); x.translate(0, toff); x.scale(1 / hf.dpr, 1 / hf.dpr); x.fillStyle = pat; x.fillRect(0, -toff * hf.dpr, W * hf.dpr, H * hf.dpr); x.restore();
+        x.fillStyle = "rgba(28,40,14,.10)"; x.fillRect(0, 0, W, H);
+        var sun2 = x.createRadialGradient(W * .1, 0, 0, W * .1, 0, Math.max(W, H) * .9); sun2.addColorStop(0, "rgba(255,246,200,.16)"); sun2.addColorStop(1, "rgba(255,246,200,0)"); x.fillStyle = sun2; x.fillRect(0, 0, W, H);
+        return;
+      }
+    }
     var sp = fieldSprite(W, H, hf.dpr), off = hf.mode === "A" ? hf.scroll % H : 0;
     x.drawImage(sp, 0, off, W, H); if (off) x.drawImage(sp, 0, off - H, W, H);
     var sun = x.createRadialGradient(W * .1, 0, 0, W * .1, 0, Math.max(W, H) * .9); sun.addColorStop(0, "rgba(255,246,200,.22)"); sun.addColorStop(1, "rgba(255,246,200,0)"); x.fillStyle = sun; x.fillRect(0, 0, W, H);
@@ -1690,6 +1785,7 @@
     vg.addColorStop(0, "rgba(20,30,10,0)"); vg.addColorStop(1, "rgba(20,30,10,.28)"); x.fillStyle = vg; x.fillRect(0, 0, W, H);
   }
   function drawHeli(x, p, i, t) {
+    var SPR = heliSprite(p.r.model); if (SPR) { drawHeliSprite(x, p, i, t, SPR); return; }
     var M = p.M, ph = hPath(p.r.model), Lv = HLIV[p.r.liv] || HLIV.army, k = p.sz / 100 * (1 + p.alt * 0.22), alt = p.alt;
     // ground shadow: farther, larger and softer with altitude; tight and sharp on touchdown
     var so = 3 + alt * p.sz * 0.42;

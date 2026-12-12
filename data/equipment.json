@@ -1061,7 +1061,7 @@
    "id": "pt-76",
    "branch": "Navy",
    "category": "tanks",
-   "name": "PT-76 (Marines)",
+   "name": "PT-76M (Marines)",
    "cls": "Amphibious light tank",
    "status": "service",
    "inService": 86,
@@ -1078,9 +1078,19 @@
    "summary_id": "Tank amfibi era Soviet yang masih dipakai Korps Marinir; sebagian ditingkatkan dengan meriam Cockerill 90 mm.",
    "specs": {
     "weight": "~14.6 t",
-    "speed": "44 km/h (road)",
+    "speed": {
+     "en": "44 km/h (road), 10.2 km/h (water)",
+     "id": "44 km/jam (jalan), 10,2 km/jam (air)"
+    },
     "crew": "3",
-    "armament": "76 mm gun (90 mm on upgraded tanks)"
+    "armament": {
+     "en": "90 mm Cockerill Mk3M-A2 (PT-76M; 76.2 mm D-56T original), FN MAG",
+     "id": "Cockerill Mk3M-A2 90 mm (PT-76M; asli 76,2 mm D-56T), FN MAG"
+    },
+    "range": {
+     "en": "370–400 km",
+     "id": "370–400 km"
+    }
    },
    "key": [
     "weight",
@@ -1090,7 +1100,41 @@
    "image": "./assets/equipment/pt-76.jpg",
    "imageCredit": "Korps Marinir TNI-AL / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Tank_PT-76_Korps_Marinir_di_Pariaman.jpg",
-   "imageAlt": "PT-76 (Marines)"
+   "imageAlt": "PT-76 (Marines)",
+   "tank": {
+    "cls": "amph",
+    "sprite": "pt-76",
+    "lenM": 7.63,
+    "gunMm": 90,
+    "gun": {
+     "en": "90 mm Cockerill Mk3M-A2",
+     "id": "Cockerill Mk3M-A2 90 mm"
+    },
+    "ammo": "HEAT / HE",
+    "autoloader": false,
+    "weightT": 14.6,
+    "kmh": 44,
+    "waterKmh": 10.2,
+    "rangeKm": 385,
+    "rangeTxt": "370–400",
+    "armour": 1,
+    "armourName": {
+     "en": "Rolled homogeneous steel",
+     "id": "Baja homogen giling (RHA)"
+    },
+    "fcs": 2,
+    "fcsName": {
+     "en": "Upgraded FCS, day/night sight + laser rangefinder",
+     "id": "FCS termutakhir, bidik siang/malam + pengukur jarak laser"
+    },
+    "mg": {
+     "en": "FN MAG coaxial + pintle MG",
+     "id": "FN MAG koaksial + pintle"
+    },
+    "smoke": false,
+    "amphib": true,
+    "crew": 3
+   }
   },
   {
    "id": "bmp-3f",
@@ -1472,26 +1516,35 @@
    "id": "leopard-2",
    "branch": "Army",
    "category": "tanks",
-   "name": "Leopard 2RI / 2A4+",
-   "cls": "Main battle tank",
+   "name": "Leopard 2RI",
+   "cls": "Main battle tank (2A4 Revolution upgrade)",
    "status": "service",
-   "inService": 103,
+   "inService": 61,
    "onOrder": 0,
-   "count_en": "103 (61 × 2RI, 42 × 2A4+)",
-   "count_id": "103 (61 × 2RI, 42 × 2A4+)",
+   "count_en": "61 × 2RI (of 103 Leopard 2)",
+   "count_id": "61 × 2RI (dari 103 Leopard 2)",
    "origin_en": "Germany",
    "origin_id": "Jerman",
    "manufacturer": "Krauss-Maffei Wegmann / Rheinmetall (2RI upgrade)",
    "role_en": "Main battle tank",
    "role_id": "Tank tempur utama",
-   "summary_en": "The Army's heaviest armour: ex-Bundeswehr Leopard 2s delivered from 2014, including 61 upgraded to the Leopard 2RI standard with extra protection. They equip the cavalry battalions of Kostrad and regional commands.",
-   "summary_id": "Kendaraan lapis baja terberat TNI AD: Leopard 2 bekas Bundeswehr yang dikirim sejak 2014, termasuk 61 unit yang ditingkatkan ke standar Leopard 2RI dengan proteksi tambahan. Tank ini memperkuat batalion kavaleri Kostrad dan komando kewilayahan.",
+   "summary_en": "The Army's heaviest armour: 61 of the 103 ex-Bundeswehr Leopard 2s delivered from 2014 were upgraded by Rheinmetall to the Leopard 2RI standard (based on the MBT Revolution concept) with AMAP composite add-on armour, improved fire control and battlefield-management systems. They equip Kostrad and regional cavalry battalions.",
+   "summary_id": "Kendaraan lapis baja terberat TNI AD: 61 dari 103 Leopard 2 bekas Bundeswehr yang dikirim sejak 2014 ditingkatkan Rheinmetall ke standar Leopard 2RI (berbasis konsep MBT Revolution) dengan lapis baja komposit tambahan AMAP, kendali tembak dan sistem manajemen medan tempur yang lebih baik. Tank ini memperkuat Kostrad dan batalion kavaleri kewilayahan.",
    "specs": {
-    "weight": "~55–60 t (variant)",
+    "weight": "63.5 t",
     "crew": "4",
-    "speed": "~68 km/h (road)",
-    "range": "~340 km",
-    "armament": "120 mm L44 smoothbore gun, 2 × 7.62 mm MG"
+    "speed": {
+     "en": "68 km/h (road)",
+     "id": "68 km/jam (jalan)"
+    },
+    "range": {
+     "en": "~340 km (2A4 hull, 1,200 L fuel)",
+     "id": "~340 km (lambung 2A4, BBM 1.200 L)"
+    },
+    "armament": {
+     "en": "120 mm L/44 smoothbore gun, 2 × 7.62 mm MG",
+     "id": "Meriam smoothbore 120 mm L/44, 2 × SMB 7,62 mm"
+    }
    },
    "key": [
     "weight",
@@ -1502,7 +1555,118 @@
    "image": "./assets/equipment/leopard-2.jpg",
    "imageCredit": "Zellthein / Wikimedia Commons (CC0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_tank_crew_waving_from_a_Leopard_2RI_during_the_79th_TNI_Anniversary_parade_(2024).jpg",
-   "imageAlt": "Leopard 2RI / 2A4+"
+   "imageAlt": "Leopard 2RI",
+   "tank": {
+    "cls": "mbt",
+    "sprite": "leopard-2ri",
+    "lenM": 9.97,
+    "gunMm": 120,
+    "gun": {
+     "en": "120 mm L/44 smoothbore",
+     "id": "Smoothbore 120 mm L/44"
+    },
+    "ammo": "APFSDS / HE",
+    "autoloader": false,
+    "weightT": 63.5,
+    "kmh": 68,
+    "rangeKm": 340,
+    "rangeNote": "2A4",
+    "armour": 4,
+    "armourName": {
+     "en": "AMAP composite add-on (Revolution)",
+     "id": "Komposit tambahan AMAP (Revolution)"
+    },
+    "fcs": 3,
+    "fcsName": {
+     "en": "Upgraded hunter-killer FCS, thermal + laser rangefinder",
+     "id": "FCS hunter-killer termutakhir, termal + pengukur jarak laser"
+    },
+    "mg": {
+     "en": "2 × 7.62 mm MG",
+     "id": "2 × SMB 7,62 mm"
+    },
+    "smoke": true,
+    "amphib": false,
+    "crew": 4
+   }
+  },
+  {
+   "id": "leopard-2a4",
+   "branch": "Army",
+   "category": "tanks",
+   "name": "Leopard 2A4+",
+   "cls": "Main battle tank",
+   "status": "service",
+   "inService": 42,
+   "onOrder": 0,
+   "count_en": "42 × 2A4+ (of 103 Leopard 2)",
+   "count_id": "42 × 2A4+ (dari 103 Leopard 2)",
+   "origin_en": "Germany",
+   "origin_id": "Jerman",
+   "manufacturer": "Krauss-Maffei Wegmann",
+   "role_en": "Main battle tank",
+   "role_id": "Tank tempur utama",
+   "summary_en": "The 42 Leopard 2A4+ tanks are the un-upgraded part of Indonesia's 103 ex-Bundeswehr Leopard 2 fleet: classic vertical-faced 2A4 turret armour, the 120 mm L/44 gun and the EMES 15 thermal fire-control system. They serve with cavalry battalions such as the 8th Cavalry Battalion.",
+   "summary_id": "42 Leopard 2A4+ adalah bagian armada 103 Leopard 2 bekas Bundeswehr yang tidak ditingkatkan: lapis baja turret 2A4 klasik berpermukaan tegak, meriam 120 mm L/44 dan sistem kendali tembak termal EMES 15. Tank ini bertugas di batalion kavaleri seperti Batalyon Kavaleri 8.",
+   "specs": {
+    "weight": "55.2 t",
+    "crew": "4",
+    "speed": {
+     "en": "70 km/h (road)",
+     "id": "70 km/jam (jalan)"
+    },
+    "range": {
+     "en": "340 km (road)",
+     "id": "340 km (jalan)"
+    },
+    "armament": {
+     "en": "120 mm L/44 smoothbore gun, 2 × 7.62 mm MG",
+     "id": "Meriam smoothbore 120 mm L/44, 2 × SMB 7,62 mm"
+    }
+   },
+   "key": [
+    "weight",
+    "crew",
+    "armament"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/Leopard_2",
+   "image": "./assets/equipment/leopard-2a4.jpg",
+   "imageCredit": "Penkostrad / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Ranpur_Leopard_2A4_melaksanakan_Latihan_Taktis_Tingkat_Kompi_sebagai_latihan_pemantapan_kemampuan_bertempur,_Grati,_Pasuruan_17-09-2021.jpg",
+   "imageAlt": "Leopard 2A4+",
+   "tank": {
+    "cls": "mbt",
+    "sprite": "leopard-2a4",
+    "lenM": 9.97,
+    "gunMm": 120,
+    "gun": {
+     "en": "120 mm L/44 smoothbore",
+     "id": "Smoothbore 120 mm L/44"
+    },
+    "ammo": "APFSDS / HE",
+    "autoloader": false,
+    "weightT": 55.2,
+    "kmh": 70,
+    "rangeKm": 340,
+    "rangeNote": "",
+    "armour": 3,
+    "armourName": {
+     "en": "Composite (vertical-faced 2A4 turret)",
+     "id": "Komposit (turret 2A4 berpermukaan tegak)"
+    },
+    "fcs": 3,
+    "fcsName": {
+     "en": "EMES 15 thermal sight + laser rangefinder, PERI R17 commander sight",
+     "id": "Bidik termal EMES 15 + pengukur jarak laser, bidik komandan PERI R17"
+    },
+    "mg": {
+     "en": "2 × 7.62 mm MG",
+     "id": "2 × SMB 7,62 mm"
+    },
+    "smoke": true,
+    "amphib": false,
+    "crew": 4
+   }
   },
   {
    "id": "harimau",
@@ -1523,11 +1687,20 @@
    "summary_en": "A jointly developed Turkish-Indonesian medium tank built for Indonesia's terrain and bridges, mounting a 105 mm Cockerill gun. The first batch entered Army service with cavalry units such as the 13th Cavalry Battalion.",
    "summary_id": "Tank medium hasil pengembangan bersama Turki dan Indonesia yang dirancang untuk medan dan jembatan di Indonesia, bersenjata meriam Cockerill 105 mm. Batch pertama sudah memperkuat satuan kavaleri seperti Batalyon Kavaleri 13.",
    "specs": {
-    "weight": "~35 t",
+    "weight": "31.5 t (combat)",
     "crew": "3",
-    "speed": "~70 km/h",
-    "range": "~450 km",
-    "armament": "105 mm Cockerill 3105 gun"
+    "speed": {
+     "en": "70 km/h (governed)",
+     "id": "70 km/jam (dibatasi)"
+    },
+    "range": {
+     "en": "400 km",
+     "id": "400 km"
+    },
+    "armament": {
+     "en": "105 mm Cockerill high-pressure gun (autoloader), 7.62 mm MG",
+     "id": "Meriam bertekanan tinggi Cockerill 105 mm (pengisi otomatis), SMB 7,62 mm"
+    }
    },
    "key": [
     "weight",
@@ -1538,7 +1711,39 @@
    "image": "./assets/equipment/harimau.jpg",
    "imageCredit": "Batalyon Kavaleri 13 (via @Jatosint) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Harimau_Medium_Tank,_13th_Cavalry_Battalion,_Indonesian_Army._1.jpg",
-   "imageAlt": "Harimau (Kaplan MT)"
+   "imageAlt": "Harimau (Kaplan MT)",
+   "tank": {
+    "cls": "medium",
+    "sprite": "harimau",
+    "lenM": 9.105,
+    "gunMm": 105,
+    "gun": {
+     "en": "105 mm Cockerill high-pressure",
+     "id": "Cockerill 105 mm tekanan tinggi"
+    },
+    "ammo": "APFSDS-T / HEP-T",
+    "autoloader": true,
+    "weightT": 31.5,
+    "kmh": 70,
+    "rangeKm": 400,
+    "armour": 3,
+    "armourName": {
+     "en": "STANAG 4569 L3–L4 hull, L5 modular add-on",
+     "id": "Lambung STANAG 4569 L3–L4, tambahan modular L5"
+    },
+    "fcs": 3,
+    "fcsName": {
+     "en": "Hunter-killer thermal FCS, auto target tracking, laser warning",
+     "id": "FCS termal hunter-killer, pelacakan target otomatis, peringatan laser"
+    },
+    "mg": {
+     "en": "7.62 mm MG",
+     "id": "SMB 7,62 mm"
+    },
+    "smoke": false,
+    "amphib": false,
+    "crew": 3
+   }
   },
   {
    "id": "scorpion",
@@ -1560,10 +1765,20 @@
    "summary_en": "Acquired in 1995 with Stormer APCs; the 90 mm Cockerill-armed Scorpions remain in cavalry service.",
    "summary_id": "Dibeli pada 1995 bersama Stormer; Scorpion bersenjata meriam Cockerill 90 mm masih aktif di batalyon kavaleri.",
    "specs": {
-    "weight": "~8 t",
-    "speed": "72 km/h (road)",
+    "weight": "~8.1 t",
+    "speed": {
+     "en": "72.5 km/h (road)",
+     "id": "72,5 km/jam (jalan)"
+    },
     "crew": "3",
-    "armament": "90 mm Cockerill gun"
+    "armament": {
+     "en": "90 mm Cockerill Mk3 M-A1 gun, 7.62 mm coaxial MG",
+     "id": "Meriam Cockerill Mk3 M-A1 90 mm, SMB koaksial 7,62 mm"
+    },
+    "range": {
+     "en": "756 km",
+     "id": "756 km"
+    }
    },
    "key": [
     "weight",
@@ -1573,7 +1788,39 @@
    "image": "./assets/equipment/scorpion.jpg",
    "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Scorpion_90_TNI-AD_TNI_Fair_210925.jpg",
-   "imageAlt": "FV101 Scorpion 90"
+   "imageAlt": "FV101 Scorpion 90",
+   "tank": {
+    "cls": "light",
+    "sprite": "scorpion",
+    "lenM": 5.288,
+    "gunMm": 90,
+    "gun": {
+     "en": "90 mm Cockerill Mk3 M-A1",
+     "id": "Cockerill Mk3 M-A1 90 mm"
+    },
+    "ammo": "HEAT / HE",
+    "autoloader": false,
+    "weightT": 8.1,
+    "kmh": 72.5,
+    "rangeKm": 756,
+    "armour": 0,
+    "armourName": {
+     "en": "Aluminium, 13 mm",
+     "id": "Aluminium, 13 mm"
+    },
+    "fcs": 1,
+    "fcsName": {
+     "en": "Image-intensifier night sights",
+     "id": "Bidik malam penguat cahaya"
+    },
+    "mg": {
+     "en": "7.62 mm coaxial MG, smoke dischargers",
+     "id": "SMB koaksial 7,62 mm, pelontar asap"
+    },
+    "smoke": true,
+    "amphib": false,
+    "crew": 3
+   }
   },
   {
    "id": "amx-13",
@@ -1595,9 +1842,20 @@
    "summary_en": "305 bought in the 1960s; roughly half remain, some retrofitted with new engines and 105 mm guns.",
    "summary_id": "Sebanyak 305 unit dibeli pada 1960-an; sekitar separuh masih tersisa, sebagian di-retrofit dengan mesin baru dan meriam 105 mm.",
    "specs": {
-    "weight": "~15 t",
+    "weight": "14.5 t (combat)",
     "crew": "3",
-    "armament": "75 mm or 105 mm gun"
+    "armament": {
+     "en": "75 mm SA 50 or 105 mm gun (revolver autoloader), 7.5/7.62 mm MG",
+     "id": "Meriam 75 mm SA 50 atau 105 mm (pengisi revolver), SMB 7,5/7,62 mm"
+    },
+    "speed": {
+     "en": "60 km/h",
+     "id": "60 km/jam"
+    },
+    "range": {
+     "en": "400 km",
+     "id": "400 km"
+    }
    },
    "key": [
     "weight",
@@ -1607,7 +1865,39 @@
    "image": "./assets/equipment/amx-13.jpg",
    "imageCredit": "TNI Angkatan Darat, Pusdikarmed / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_AMX-13_Mk61.jpg",
-   "imageAlt": "AMX-13"
+   "imageAlt": "AMX-13",
+   "tank": {
+    "cls": "light",
+    "sprite": "amx-13",
+    "lenM": 6.36,
+    "gunMm": 105,
+    "gun": {
+     "en": "105 mm (AMX-13/105) · 75 mm on /75",
+     "id": "105 mm (AMX-13/105) · 75 mm pada /75"
+    },
+    "ammo": "HEAT / HE",
+    "autoloader": true,
+    "weightT": 14.5,
+    "kmh": 60,
+    "rangeKm": 400,
+    "armour": 1,
+    "armourName": {
+     "en": "Steel, 10–40 mm",
+     "id": "Baja, 10–40 mm"
+    },
+    "fcs": 1,
+    "fcsName": {
+     "en": "Optical sights (Pindad retrofit: thermal + LRF)",
+     "id": "Bidik optik (retrofit Pindad: termal + LRF)"
+    },
+    "mg": {
+     "en": "Coaxial MG, 2 × 2 smoke dischargers",
+     "id": "SMB koaksial, 2 × 2 pelontar asap"
+    },
+    "smoke": true,
+    "amphib": false,
+    "crew": 3
+   }
   },
   {
    "id": "marder",
@@ -4633,5 +4923,7 @@
  "flight_note_en": "Aircraft performance figures are publicly documented manufacturer / reference values (max vs cruise marked); they vary with load, altitude and variant.",
  "flight_note_id": "Angka performa pesawat berasal dari data publik produsen / referensi (maksimum dan jelajah ditandai); nilainya bervariasi menurut muatan, ketinggian, dan varian.",
  "rotor_note_en": "Helicopter Compare figures: manufacturer data, Jane's and Wikipedia specification tables (Mi-17V-5: Rosoboronexport; AH-64E sensors: 2012 DSCA notice). Troop counts are standard listed seating.",
- "rotor_note_id": "Angka perbandingan helikopter: data pabrikan, Jane's dan tabel spesifikasi Wikipedia (Mi-17V-5: Rosoboronexport; sensor AH-64E: notifikasi DSCA 2012). Jumlah pasukan adalah kursi standar tercatat."
+ "rotor_note_id": "Angka perbandingan helikopter: data pabrikan, Jane's dan tabel spesifikasi Wikipedia (Mi-17V-5: Rosoboronexport; sensor AH-64E: notifikasi DSCA 2012). Jumlah pasukan adalah kursi standar tercatat.",
+ "tank_note_en": "Tank Compare figures: Wikipedia specification tables (Leopard 2, AMX-13, FV101 Scorpion, PT-76, Kaplan MT), PT Pindad (Harimau: 31.5 t, 70 km/h, 400 km) and Kompas (Leopard 2RI: 63.5 t, 68 km/h, Sept 2026). Leopard 2RI range uses the 2A4 hull figure.",
+ "tank_note_id": "Angka perbandingan tank: tabel spesifikasi Wikipedia (Leopard 2, AMX-13, FV101 Scorpion, PT-76, Kaplan MT), PT Pindad (Harimau: 31,5 t, 70 km/jam, 400 km) dan Kompas (Leopard 2RI: 63,5 t, 68 km/jam, Sept 2026). Jangkauan Leopard 2RI memakai angka lambung 2A4."
 }

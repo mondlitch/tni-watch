@@ -309,6 +309,8 @@
       var el;
       if ((el = e.target.closest("[data-df]"))) { dfAction(el); return; }
       if ((el = e.target.closest("[data-hf]"))) { hfAction(el); return; }
+      if ((el = e.target.closest("[data-tk]"))) { tkAction(el); return; }
+      if ((el = e.target.closest("[data-tksel]"))) { tkSelect(+el.getAttribute("data-tksel")); return; }
       if ((el = e.target.closest("[data-hfsel]"))) { hfSelect(+el.getAttribute("data-hfsel")); return; }
       if ((el = e.target.closest("[data-dfsel]"))) { dfSelect(+el.getAttribute("data-dfsel")); return; }
       if ((el = e.target.closest("[data-eqbranch]"))) { state.branch = el.getAttribute("data-eqbranch"); setGroup("[data-eqbranch]", "data-eqbranch", state.branch); render(); return; }
@@ -541,6 +543,7 @@
     if (!wrap) return;
     var sel = state.cmp.map(byId);
     if (sel.length >= 2 && sel.every(isHeli)) { dfStop(); df.key = ""; hfRender(wrap, sel); return; }
+    if (sel.length >= 2 && sel.every(isTank)) { dfStop(); df.key = ""; tkRender(wrap, sel); return; }
     if (sel.length < 2 || !sel.every(isPlane)) { dfStop(); wrap.innerHTML = ""; wrap.hidden = true; df.key = ""; return; }
     var key = state.cmp.join("|");
     if (key !== df.key) { df.key = key; df.pair = [0, 1]; df.swap = false; df.sel = -1; df.eng = null; df.parts = []; df.tracers = []; df.nextAuto = df.t + 1.4; df.attacker = 0;
@@ -607,7 +610,7 @@
   }
   function dfHalt() { if (df.raf) window.cancelAnimationFrame(df.raf); df.raf = 0; }
   function dfStop() {
-    hfStop();
+    hfStop(); tkStop();
     dfHalt(); df.live = false;
     if (df.ro) { df.ro.disconnect(); df.ro = null; }
     if (df.cv) df.cv.removeEventListener("click", dfCanvasClick);
@@ -1953,6 +1956,307 @@
   document.addEventListener("keydown", function (e) {
     var el = e.target && e.target.closest && e.target.closest("[data-hfsel]");
     if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hfSelect(+el.getAttribute("data-hfsel")); }
+  });
+
+
+  /* ================= Top-down tank view (tanks only) ================= */
+  var TKT = {
+    en: { tkEb: "Top-down view · Armoured engagement", tkMode: "Spec-driven gunnery duel", tkGunL: "Main gun", tkArmL: "Armour", tkSpdL: "Speed", tkRngL: "Range", tkWtL: "Weight", tkFcsL: "Optics / FCS", tkSecL: "Secondary",
+      tkHint: "Gun calibre, reload tempo (autoloader or crew), scan time from each fire-control tier, armour reactions, smoke dischargers and amphibious ability all come from each tank's listed specs. Tap a tank to highlight its sight envelope.",
+      tkNote: "Spec-based visual illustration of listed figures — not a real-world combat prediction.",
+      tkAria: "Animated top-down tank comparison on open terrain: {a} (1) and {b} (2).",
+      tkIdle: "Hull-down standoff · {a} {fa} vs {b} {fb}", tkScan: "{a} {s} scanning — searching for {b}", tkLock: "{a} laser range locked on {b}",
+      tkFire: "{a} fires {g} {m}", tkDefl: "{g} {m} hits {b} — {r} deflects, sparks & ricochet", tkHit: "{g} {m} strikes {b} — {r} breached (illustrative)", tkHitL: "{g} {m} strikes {b} — {r} absorbs the hit",
+      tkSmoke: "{b} smoke screen deployed", tkNoSmoke: "{b} no smoke dischargers listed — reverses to break line of sight", tkReload: "{a} reloading — {r}",
+      tkAuto: "autoloader cycle", tkCrew: "loader by hand", tkAmph: "{a} amphibious ({w} km/h swimming)",
+      fTherm: "thermal FCS", fDn: "day/night sight", fOpt: "optical sight",
+      eGun: "+Main Gun", eArm: "+Armour", eTh: "+Thermal FCS", eAmph: "+Amphibious", eAuto: "+Autoloader", eSmoke: "+Smoke", eLight: "+Lighter",
+      tkNoRange: "2A4 hull figure", tkWater: "{n} km/h water" },
+    id: { tkEb: "Tampilan atas · Pertempuran tank", tkMode: "Duel tembak berbasis spesifikasi", tkGunL: "Meriam utama", tkArmL: "Lapis baja", tkSpdL: "Kecepatan", tkRngL: "Jangkauan", tkWtL: "Bobot", tkFcsL: "Optik / FCS", tkSecL: "Sekunder",
+      tkHint: "Kaliber meriam, tempo isi ulang (pengisi otomatis atau awak), waktu pindai dari tingkat kendali tembak, reaksi lapis baja, pelontar asap, dan kemampuan amfibi semuanya berasal dari spesifikasi tercatat tiap tank. Ketuk tank untuk menyorot jangkauan bidiknya.",
+      tkNote: "Ilustrasi visual berbasis spesifikasi tercatat — bukan prediksi pertempuran nyata.",
+      tkAria: "Animasi perbandingan tank tampak atas di medan terbuka: {a} (1) dan {b} (2).",
+      tkIdle: "Siaga lambung tersembunyi · {a} {fa} vs {b} {fb}", tkScan: "{a} {s} memindai — mencari {b}", tkLock: "{a} mengunci jarak laser ke {b}",
+      tkFire: "{a} menembakkan {g} {m}", tkDefl: "{g} {m} mengenai {b} — {r} menangkis, percikan & pantulan", tkHit: "{g} {m} menghantam {b} — {r} tertembus (ilustrasi)", tkHitL: "{g} {m} menghantam {b} — {r} menahan hantaman",
+      tkSmoke: "{b} melepas tabir asap", tkNoSmoke: "{b} tanpa pelontar asap tercatat — mundur memutus garis pandang", tkReload: "{a} mengisi ulang — {r}",
+      tkAuto: "siklus pengisi otomatis", tkCrew: "diisi manual oleh awak", tkAmph: "{a} amfibi ({w} km/jam di air)",
+      fTherm: "FCS termal", fDn: "bidik siang/malam", fOpt: "bidik optik",
+      eGun: "+Meriam", eArm: "+Lapis baja", eTh: "+FCS termal", eAmph: "+Amfibi", eAuto: "+Pengisi otomatis", eSmoke: "+Asap", eLight: "+Lebih ringan",
+      tkNoRange: "angka lambung 2A4", tkWater: "{n} km/jam di air" }
+  };
+  Object.keys(TKT).forEach(function (l) { Object.keys(TKT[l]).forEach(function (k) { T[l][k] = TKT[l][k]; }); });
+  var TSHORT = { "leopard-2": "Leopard 2RI", "leopard-2a4": "Leopard 2A4+", "harimau": "Harimau", "amx-13": "AMX-13", "scorpion": "Scorpion 90", "pt-76": "PT-76M" };
+  var TSPR = {};
+  var TTERR = { img: null, ok: false, tile: null, tk: "" };
+  function TK(it) { return (it && it.tank) || {}; }
+  function isTank(it) { return !!(it && it.tank && it.tank.sprite); }
+  function tkL(o) { return o ? (typeof o === "string" ? o : o[lang()] || o.en) : "—"; }
+  function dec(n) { return lang() === "id" ? String(n).replace(".", ",") : String(n); }
+  var tk = { key: "", pair: [0, 1], swap: false, sel: -1, playing: true, raf: 0, ro: null, cv: null, ctx: null, w: 0, hh: 0, dpr: 1, t: 0, last: 0,
+    v: [], parts: [], shots: [], eng: null, nextAuto: 1.4, attacker: 1, hudKey: "", reduce: false, live: false, colW: 0, booms: [], post: null };
+  function tkPair() { var sel = state.cmp.map(byId), p = [sel[tk.pair[0]], sel[tk.pair[1]]]; return tk.swap ? [p[1], p[0]] : p; }
+  function fcsShort(it) { var f = TK(it).fcs || 0; return t(f >= 3 ? "fTherm" : f === 2 ? "fDn" : "fOpt"); }
+  function tkSpdS(it) { var k = TK(it); return k.kmh ? dec(k.kmh) + " " + kmh() + (k.waterKmh ? " · " + t("tkWater", { n: dec(k.waterKmh) }) : "") : "—"; }
+  function tkRngS(it) { var k = TK(it); return k.rangeKm ? (k.rangeTxt || nf(k.rangeKm)) + " km" + (k.rangeNote ? " (" + t("tkNoRange") + ")" : "") : "—"; }
+  function reloadS(it) { var k = TK(it); if (k.autoloader) return k.gunMm >= 105 ? 3.2 : 2.6; return k.gunMm >= 120 ? 5.2 : k.gunMm >= 100 ? 4.6 : 4.0; }
+  var ARMS = { en: ["aluminium armour", "steel armour", "steel armour", "composite armour", "AMAP composite armour"], id: ["lapis aluminium", "lapis baja", "lapis baja", "lapis komposit", "lapis komposit AMAP"] };
+  function armShort(it) { var k = TK(it); if (it.id === "harimau") return lang() === "id" ? "lapis modular STANAG" : "modular STANAG armour"; return (ARMS[lang()] || ARMS.en)[Math.max(0, Math.min(4, k.armour || 0))]; }
+  function tkEdges(a, b) {
+    var x = TK(a), y = TK(b), o = [], gt = function (p, q) { return p != null && q != null && p > q * 1.02; };
+    if (gt(x.gunMm, y.gunMm)) o.push(t("eGun"));
+    if ((x.armour || 0) > (y.armour || 0)) o.push(t("eArm"));
+    if ((x.fcs || 0) > (y.fcs || 0)) o.push(t("eTh"));
+    if (gt(x.kmh, y.kmh)) o.push(t("eSpeed"));
+    if (gt(x.rangeKm, y.rangeKm)) o.push(t("eRange"));
+    if (x.autoloader && !y.autoloader) o.push(t("eAuto"));
+    if (x.smoke && !y.smoke) o.push(t("eSmoke"));
+    if (x.amphib && !y.amphib) o.push(t("eAmph"));
+    return o;
+  }
+  function tkCallout(it, other, idx) {
+    var k = TK(it), rows = [[t("tkGunL"), tkL(k.gun) + " · " + (k.ammo || ""), 1], [t("tkSpdL"), tkSpdS(it)], [t("tkRngL"), tkRngS(it)], [t("tkWtL"), k.weightT ? dec(k.weightT) + " t" : "—"], [t("crew"), String(k.crew || "—")], [t("tkArmL"), tkL(k.armourName), 1], [t("tkFcsL"), tkL(k.fcsName), 1]];
+    var on = tk.sel === idx, E2 = tkEdges(it, other);
+    return '<div class="df-call df-c' + (idx + 1) + (on ? " on" : "") + '" data-tksel="' + idx + '" role="button" tabindex="0" aria-pressed="' + on + '">' +
+      '<div class="df-call-hd"><span class="df-num" aria-hidden="true">' + (idx + 1) + '</span><div class="df-nm"><strong>' + esc(it.name) + '</strong><span>' + esc(tr(it, "role") || it.cls) + '</span></div></div>' +
+      '<div class="df-st">' + statusBadge(it) + '</div>' +
+      '<dl class="df-specs">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="w"' : "") + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("") + '</dl>' +
+      '<div class="df-leads"><span class="df-leads-h">' + esc(t("dfEdge")) + '</span>' + (E2.length ? E2.map(function (l) { return '<span class="df-edge">' + esc(l) + '</span>'; }).join("") : '<span class="df-chip muted">' + esc(t("dfNoLead")) + '</span>') + '</div></div>';
+  }
+  function tkRender(wrap, sel) {
+    loadTankAssets(sel);
+    var key = state.cmp.join("|");
+    if (key !== tk.key) { tk.key = key; tk.pair = [0, 1]; tk.swap = false; tk.sel = -1;
+      tk.reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); tk.playing = !tk.reduce; tkReset(); }
+    var p = tkPair(), pairs = sel.length === 3 ? [[0, 1], [0, 2], [1, 2]] : [];
+    tkStop(); wrap.hidden = false;
+    wrap.innerHTML =
+      '<section class="df tk" aria-label="' + esc(t("tkEb")) + '">' +
+      '<div class="df-head"><div class="df-ttl"><span class="df-eb">' + esc(t("tkEb")) + '</span><strong>' + esc(p[0].name) + ' <i>vs</i> ' + esc(p[1].name) + '</strong><span class="df-mode">' + esc(t("tkMode")) + '</span></div>' +
+      (pairs.length ? '<div class="df-pairs" role="group" aria-label="' + esc(t("dfPairs")) + '">' + pairs.map(function (q) {
+        var on = q[0] === tk.pair[0] && q[1] === tk.pair[1];
+        return '<button type="button" data-tk="pair" data-tkp="' + q.join(",") + '" class="' + (on ? "on" : "") + '" aria-pressed="' + on + '">' + (q[0] + 1) + ' vs ' + (q[1] + 1) + '</button>';
+      }).join("") + '</div>' : "") +
+      '<div class="df-tools"><button type="button" class="df-btn df-fire" data-tk="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>' + esc(t("dfEngage")) + '</button>' +
+      '<button type="button" class="df-btn" data-tk="play" aria-pressed="' + tk.playing + '">' + playBtn(tk.playing) + '</button>' +
+      '<button type="button" class="df-btn" data-tk="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v16M3 7l4-4 4 4M17 21V5M13 17l4 4 4-4"/></svg>' + esc(t("dfSwap")) + '</button></div></div>' +
+      '<div class="df-stage tk-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("tkAria", { a: p[0].name, b: p[1].name })) + '"></canvas>' +
+      tkCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + tkCallout(p[1], p[0], 1) + '</div>' +
+      '<p class="df-foot"><span>' + esc(t("tkHint")) + '</span> <span class="df-note">' + esc(t("tkNote")) + '</span></p></section>';
+    tk.v = p.map(function (it, i) { return { it: it, k: TK(it), i: i, x: 0, y: 0, ang: i ? 0 : Math.PI, sz: 100, ph: i ? 2.3 : 0, rec: 0, lx: 0, trail: [], dist: 0, back: 0 }; });
+    tk.hudKey = "";
+    tk.cv = $("df-cv"); tk.ctx = tk.cv.getContext("2d");
+    tk.cv.addEventListener("click", tkClick);
+    tkResize();
+    if (window.ResizeObserver) { tk.ro = new ResizeObserver(function () { tkResize(); tkStep(0); tkDraw(); }); tk.ro.observe($("df-stage")); }
+    tk.live = true; tkStep(0); tkDraw();
+    if (tk.playing) tkStart();
+    window.requestAnimationFrame(function () { if (!tk.live) return; tkResize(); tkStep(0); tkDraw(); });
+  }
+  function tkReset() { tk.eng = null; tk.parts = []; tk.shots = []; tk.booms = []; tk.post = null; tk.nextAuto = tk.t + 1.4; tk.attacker = 1; tk.hudKey = ""; tk.v.forEach(function (v) { v.trail = []; v.back = 0; }); }
+  function tkResize() {
+    var st = $("df-stage"); if (!st || !tk.cv) return;
+    var W = st.offsetWidth, H = st.offsetHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (!W || !H) return;
+    if (W !== tk.w || H !== tk.hh || dpr !== tk.dpr || tk.cv.width !== Math.round(W * dpr)) { tk.cv.width = Math.round(W * dpr); tk.cv.height = Math.round(H * dpr); }
+    tk.w = W; tk.hh = H; tk.dpr = dpr;
+    var c = st.querySelectorAll(".df-call"), colW = c[0] ? c[0].offsetLeft : W / 2;
+    if (colW < 60) colW = W; tk.colW = colW;
+    var big = Math.max.apply(null, tk.v.map(function (v) { return v.k.lenM || 7; }));
+    tk.v.forEach(function (v, i) {
+      var top = c[i] ? c[i].offsetTop : (i ? H * .6 : 0), ch = c[i] ? c[i].offsetHeight : H * .4;
+      v.bx = colW / 2; v.by = top + ch / 2;
+      var base = Math.max(96, Math.min(ch * 1.02, colW * 1.4, 290));
+      v.sz = base * Math.max(0.62, (v.k.lenM || 7) / big);
+    });
+  }
+  function tkStart() {
+    if (tk.raf || !tk.live) return; tk.last = 0;
+    var loop = function (ts) { if (!tk.live) { tk.raf = 0; return; } var dt = tk.last ? Math.min(0.05, (ts - tk.last) / 1000) : 0.016; tk.last = ts; tkStep(dt); tkDraw(); tk.raf = window.requestAnimationFrame(loop); };
+    tk.raf = window.requestAnimationFrame(loop);
+  }
+  function tkHalt() { if (tk.raf) window.cancelAnimationFrame(tk.raf); tk.raf = 0; }
+  function tkStop() { tkHalt(); tk.live = false; if (tk.ro) { tk.ro.disconnect(); tk.ro = null; } if (tk.cv) tk.cv.removeEventListener("click", tkClick); tk.cv = null; tk.ctx = null; }
+  function tL2W(v, lx, ly) { var k = v.sz / 100, c = Math.cos(v.ang), s = Math.sin(v.ang); return [v.x + (lx * c - ly * s) * k, v.y + (lx * s + ly * c) * k]; }
+  function tspawn(o) { if (tk.parts.length < 800) tk.parts.push(o); }
+  function tkEngage(a) {
+    var A = tk.v[a], B = tk.v[1 - a]; if (!A || !B) return;
+    var f = A.k.fcs || 1, lock = f >= 3 ? 0.55 : f === 2 ? 0.85 : 1.3;
+    var defl = (B.k.armour || 0) >= 3 && (A.k.gunMm || 0) < 120, light = (B.k.armour || 0) <= 1 && (A.k.gunMm || 0) >= 90;
+    tk.attacker = a;
+    tk.eng = { a: a, b: 1 - a, t: 0, lockAt: 0.35 + lock, fireAt: 0.55 + lock, fly: 0.32, res: defl ? "defl" : light ? "hit" : "hitL", side: Math.random() < .5 ? -1 : 1, fired: false, hit: false, smoke: false };
+    tk.eng.end = tk.eng.fireAt + 2.4;
+  }
+  function tkStep(dt) {
+    if (!tk.colW) return;
+    tk.t += dt; var t = tk.t, V = tk.v; if (V.length < 2) return;
+    V.forEach(function (v, i) {
+      var sp = Math.min(1, (v.k.kmh || 50) / 72), amp = tk.colW * (0.05 + 0.07 * sp);
+      var nx = v.bx + Math.sin(t * (0.22 + 0.25 * sp) + v.ph) * amp, ny = v.by + (i ? 1 : -1) * v.back * v.sz * 0.25;
+      if (dt) { var d = Math.hypot(nx - v.x, ny - v.y); v.dist += d; if (v.dist > 5) { v.dist = 0; var lt = tL2W(v, -32, 40), rt = tL2W(v, 32, 40); v.trail.push({ a: lt, b: rt, t: t }); if (v.trail.length > 90) v.trail.shift(); } }
+      v.x = nx; v.y = ny;
+      var dx = Math.cos(t * (0.22 + 0.25 * sp) + v.ph) * amp * (0.22 + 0.25 * sp);
+      v.ang = (i ? 0 : Math.PI) + (i ? 1 : -1) * Math.atan2(dx, 60) * 0.5;
+      if (dt) { v.rec = Math.max(0, v.rec - dt * 5); v.back = Math.max(0, v.back - dt * 0.12); }
+      if (dt && Math.random() < dt * 6 * sp) { var e = tL2W(v, (Math.random() - .5) * 60, 46); tspawn({ type: "dust", x: e[0], y: e[1], vx: (Math.random() - .5) * 10, vy: (i ? 1 : -1) * (6 + Math.random() * 10), life: 0, max: 1.4, size: 3 + Math.random() * 3 }); }
+    });
+    if (dt && tk.playing && !tk.eng && t >= tk.nextAuto) tkEngage(1 - tk.attacker);
+    var E = tk.eng;
+    if (E && dt) {
+      E.t += dt; var A = V[E.a], B = V[E.b];
+      if (!E.fired && E.t >= E.fireAt) {
+        E.fired = true; A.rec = 1; var m = tL2W(A, 0, -50); E.m0 = m;
+        tk.booms.push({ x: m[0], y: m[1], t: t, s: (A.k.gunMm || 90) / 105, flash: 1 });
+        for (var q = 0; q < 14; q++) { var an = Math.random() * 6.283, s2 = 30 + Math.random() * 70; tspawn({ type: "dust", x: m[0], y: m[1], vx: Math.cos(an) * s2, vy: Math.sin(an) * s2, life: 0, max: 1.2, size: 3 + Math.random() * 4 }); }
+        tspawn({ type: "ring", x: m[0], y: m[1], r: 6, vr: 120, life: 0, max: .6, a: .5 });
+        var tg = [B.x + E.side * B.sz * (E.res === "defl" ? 0.12 : 0.05), B.y];
+        E.tg = tg; tk.shots.push({ x0: m[0], y0: m[1], x1: tg[0], y1: tg[1], t0: t, dur: E.fly, big: (A.k.gunMm || 90) / 120 });
+      }
+      if (E.fired && !E.hit && E.t >= E.fireAt + E.fly) {
+        E.hit = true; var p0 = E.tg;
+        var nsp = E.res === "defl" ? 26 : 16;
+        for (var j = 0; j < nsp; j++) { var a2 = (E.res === "defl" ? (E.b ? Math.PI * 1.5 : Math.PI * .5) + E.side * 0.9 : Math.random() * 6.283) + (Math.random() - .5) * 1.4, v2 = 80 + Math.random() * 200; tspawn({ type: "spark", x: p0[0], y: p0[1], vx: Math.cos(a2) * v2, vy: Math.sin(a2) * v2, life: 0, max: .4 + Math.random() * .4 }); }
+        if (E.res === "defl") { var ra = (E.b ? -1 : 1) * 0.6, rdx = E.side * 260, rdy = (E.b ? -1 : 1) * 200; tk.shots.push({ x0: p0[0], y0: p0[1], x1: p0[0] + rdx, y1: p0[1] + rdy, t0: t, dur: .35, big: .5, ric: 1 }); }
+        else for (var j2 = 0; j2 < 6; j2++) tspawn({ type: "smoke", dark: 1, x: p0[0] + (Math.random() - .5) * 8, y: p0[1] + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 14, vy: (Math.random() - .5) * 14, life: 0, max: 2, size: 4 });
+        tk.booms.push({ x: p0[0], y: p0[1], t: t, s: E.res === "defl" ? .55 : .8 });
+      }
+      if (E.hit && !E.smoke && E.t >= E.fireAt + E.fly + 0.4) {
+        E.smoke = true;
+        if (B.k.smoke) { for (var n = 0; n < 8; n++) { var sd = n % 2 ? 1 : -1, w = tL2W(B, sd * 18, -18), ang = B.ang - Math.PI / 2 + sd * (0.35 + (n >> 1) * 0.22); var dxs = Math.cos(ang) * (60 + n * 8), dys = Math.sin(ang) * (60 + n * 8);
+          tspawn({ type: "screen", x: w[0], y: w[1], vx: dxs, vy: dys, life: -n * 0.04, max: 4.2, size: 6 }); } }
+        else B.back = 1;
+      }
+      if (E.t > E.end) { tk.post = { a: E.a, t: t, until: t + reloadS(A.it) * 0.5 }; tk.eng = null; tk.nextAuto = t + 1.6; }
+    }
+    if (dt) {
+      tk.parts.forEach(function (q) { q.life += dt; if (q.life < 0) return; if (q.type === "ring") q.r += q.vr * dt; else { var dr = q.type === "screen" ? 1.9 : q.type === "spark" ? 1.2 : 2.2; q.vx *= 1 - Math.min(.9, dr * dt); q.vy *= 1 - Math.min(.9, dr * dt); q.x += q.vx * dt; q.y += q.vy * dt; if (q.type !== "spark") q.size += dt * (q.type === "screen" ? 9 : 5); } });
+      tk.parts = tk.parts.filter(function (q) { return q.life < q.max; });
+      tk.shots = tk.shots.filter(function (s) { return t - s.t0 < s.dur + .25; });
+      tk.booms = tk.booms.filter(function (b) { return t - b.t < .7; });
+    }
+    tkHud();
+  }
+  function tkHud() {
+    var V = tk.v, E = tk.eng, tt = tk.t, k, txt, a1 = 0; if (V.length < 2) return;
+    var n = function (i) { return TSHORT[V[i].it.id] || V[i].it.name; };
+    if (E) {
+      var A = V[E.a], B = V[E.b], w = { a: n(E.a), b: n(E.b), s: fcsShort(A.it), g: (A.k.gunMm || "") + " mm", m: (A.k.ammo || "").split(" / ")[0], r: armShort(B.it) };
+      a1 = E.a + 1;
+      if (E.t < E.lockAt) { k = "scan"; txt = t("tkScan", w); }
+      else if (E.t < E.fireAt) { k = "lock"; txt = t("tkLock", w); }
+      else if (!E.hit) { k = "fire"; txt = t("tkFire", w); }
+      else if (!E.smoke) { k = "res"; txt = t(E.res === "defl" ? "tkDefl" : E.res === "hit" ? "tkHit" : "tkHitL", w); }
+      else { k = "smk"; txt = t(B.k.smoke ? "tkSmoke" : "tkNoSmoke", w); }
+      k += E.a;
+    } else if (tk.post && tt < tk.post.until) { var P = V[tk.post.a]; a1 = tk.post.a + 1; k = "rl" + tk.post.a; txt = t("tkReload", { a: n(tk.post.a), r: t(P.k.autoloader ? "tkAuto" : "tkCrew") }); }
+    else {
+      var am = V.map(function (v, i) { return v.k.amphib ? i : -1; }).filter(function (i) { return i >= 0; });
+      if (am.length && Math.floor(tt / 4) % 2) { k = "amph" + am[0]; txt = t("tkAmph", { a: n(am[0]), w: dec(V[am[0]].k.waterKmh || 0) }); }
+      else { k = "idle"; txt = t("tkIdle", { a: n(0), fa: fcsShort(V[0].it), b: n(1), fb: fcsShort(V[1].it) }); }
+    }
+    k += lang(); if (k === tk.hudKey) return; tk.hudKey = k;
+    var h = $("df-hud"); if (h) { h.className = "df-hud" + (a1 ? " hot a" + a1 : ""); h.innerHTML = '<span class="df-blip" aria-hidden="true"></span>' + esc(txt); }
+  }
+  function tkAssetRedraw() { if (tk.live && !tk.raf && tk.ctx) { try { tkDraw(); } catch (e) {} } }
+  function loadTankAssets(sel) {
+    sel.forEach(function (it) {
+      var f = TK(it).sprite; if (!f || TSPR[f]) return;
+      var s = TSPR[f] = { ok: false }, im = new Image(); s.img = im;
+      im.onload = function () { var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#16120A"; g.fillRect(0, 0, c.width, c.height); s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; tkAssetRedraw(); };
+      im.onerror = function () { s.ok = false; };
+      im.src = "./assets/sprites/tank-" + f + ".png?v=20261213a";
+    });
+    if (!TTERR.img) { var ti = new Image(); TTERR.img = ti; ti.onload = function () { TTERR.ok = true; TTERR.tk = ""; tkAssetRedraw(); }; ti.onerror = function () { TTERR.ok = false; }; ti.src = "./assets/sprites/terrain-tank-field.jpg?v=20261213a"; }
+  }
+  function tkTerr(x, W, H, d) {
+    if (!TTERR.ok) { x.fillStyle = "#6B5E43"; x.fillRect(0, 0, W, H); return; }
+    var ts = Math.round(Math.max(340, Math.max(W, H) * 0.8)), key = ts + "@" + d;
+    if (TTERR.tk !== key) { var c = mkCanvas(ts * d, ts * d), g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(TTERR.img, 0, 0, c.width, c.height); TTERR.tile = c; TTERR.tk = key; TTERR.pat = null; }
+    if (!TTERR.pat || TTERR.px !== x) { TTERR.pat = x.createPattern(TTERR.tile, "repeat"); TTERR.px = x; }
+    x.save(); x.scale(1 / d, 1 / d); x.fillStyle = TTERR.pat; x.fillRect(0, 0, W * d, H * d); x.restore();
+    x.fillStyle = "rgba(24,20,10,.16)"; x.fillRect(0, 0, W, H);
+  }
+  function drawTank(x, v, i, t) {
+    var S = TSPR[v.k.sprite], k = v.sz / 100, rk = v.rec * 4;
+    var ox = Math.sin(v.ang) * rk, oy = -Math.cos(v.ang) * rk;
+    if (S && S.ok) {
+      var Lh = 100, Lw = Lh * S.ar;
+      x.save(); x.translate(v.x - ox + 4, v.y - oy + 5); x.rotate(v.ang); x.scale(k, k); x.globalAlpha = .45; x.filter = "blur(2px)"; x.drawImage(S.sh, -Lw / 2, -50, Lw, Lh); x.filter = "none"; x.globalAlpha = 1; x.restore();
+      x.save(); x.translate(v.x - ox, v.y - oy); x.rotate(v.ang); x.scale(k, k);
+      x.shadowColor = hexA(GLOW[i], tk.sel === i ? .95 : .5); x.shadowBlur = tk.sel === i ? 16 : 5;
+      x.drawImage(S.img, -Lw / 2, -50, Lw, Lh); x.shadowBlur = 0; x.restore();
+    } else {
+      x.save(); x.translate(v.x - ox, v.y - oy); x.rotate(v.ang); x.scale(k, k);
+      x.fillStyle = "rgba(14,18,8,.45)"; x.fillRect(-16 + 3, -26 + 4, 32, 72);
+      x.fillStyle = "#4E5636"; x.fillRect(-16, -26, 32, 72); x.fillStyle = "#2B3020"; x.fillRect(-16, -26, 6, 72); x.fillRect(10, -26, 6, 72);
+      x.fillStyle = "#5E6842"; x.beginPath(); x.arc(0, 8, 11, 0, 6.283); x.fill(); x.fillRect(-1.6, -50, 3.2, 50); x.restore();
+    }
+    var tx = Math.max(12, v.x - v.sz * .32), ty = Math.max(12, v.y - v.sz * .4);
+    x.shadowColor = "rgba(4,14,32,.5)"; x.shadowBlur = 6; x.fillStyle = COL[i]; x.beginPath(); x.arc(tx, ty, 10, 0, 6.283); x.fill(); x.shadowBlur = 0;
+    x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = i ? "#0B1626" : "#fff"; x.font = "800 11px Inter,system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(i + 1), tx, ty + .5); x.textBaseline = "alphabetic";
+  }
+  function tkDraw() {
+    var x = tk.ctx; if (!x) return;
+    if (!tk.w || !tk.hh || !tk.colW) tkResize();
+    var W = tk.w, H = tk.hh, t = tk.t, V = tk.v, E = tk.eng; if (!W || !H || !tk.colW || V.length < 2) return;
+    x.setTransform(tk.dpr, 0, 0, tk.dpr, 0, 0);
+    tkTerr(x, W, H, tk.dpr);
+    // tread tracks
+    V.forEach(function (v) { v.trail.forEach(function (s) { var a = Math.max(0, 1 - (t - s.t) / 9); if (a <= 0) return; x.fillStyle = "rgba(48,38,22," + (a * .32).toFixed(3) + ")"; var w = v.sz * .07; x.fillRect(s.a[0] - w / 2, s.a[1] - 1.5, w, 3); x.fillRect(s.b[0] - w / 2, s.b[1] - 1.5, w, 3); }); });
+    tk.parts.forEach(function (q) { if (q.life < 0) return; var a = 1 - q.life / q.max;
+      if (q.type === "dust") { x.fillStyle = "rgba(196,170,120," + (a * .38).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); }
+      else if (q.type === "ring") { x.strokeStyle = "rgba(230,210,160," + (a * q.a).toFixed(3) + ")"; x.lineWidth = 2 + 3 * a; x.beginPath(); x.arc(q.x, q.y, q.r, 0, 6.283); x.stroke(); } });
+    // sight cones (FCS tier)
+    V.forEach(function (v, i) {
+      var f = v.k.fcs || 1, m = tL2W(v, 0, -50), dir = v.ang - Math.PI / 2, len = v.sz * (f >= 3 ? 1.9 : f === 2 ? 1.45 : 1.05), half = f >= 3 ? 0.32 : f === 2 ? 0.26 : 0.2, al = f >= 3 ? 0.1 : 0.06;
+      if (E && E.a === i && E.t < E.fireAt + .3) { var B = V[E.b]; dir = Math.atan2(B.y - m[1], B.x - m[0]); half = Math.max(0.03, half * (1 - Math.min(1, E.t / E.lockAt) * 0.88)); len = Math.max(len, Math.hypot(B.x - m[0], B.y - m[1]) * 1.05); al = 0.2; }
+      else dir += Math.sin(t * 0.9 + i * 2) * 0.22;
+      if (tk.sel === i) { half = Math.max(half, .45); al = Math.max(al, .16); }
+      var col = f >= 3 ? "#FB7185" : GLOW[i];
+      var rg = x.createRadialGradient(m[0], m[1], 0, m[0], m[1], len); rg.addColorStop(0, hexA(col, al * 2.4)); rg.addColorStop(1, hexA(col, 0));
+      x.fillStyle = rg; x.beginPath(); x.moveTo(m[0], m[1]); x.arc(m[0], m[1], len, dir - half, dir + half); x.closePath(); x.fill();
+      if (E && E.a === i && E.t >= E.lockAt && E.t < E.fireAt + .1) { var B2 = V[E.b]; x.strokeStyle = "rgba(248,113,113,.9)"; x.lineWidth = 1; x.setLineDash([4, 3]); x.beginPath(); x.moveTo(m[0], m[1]); x.lineTo(B2.x, B2.y); x.stroke(); x.setLineDash([]); }
+    });
+    V.forEach(function (v) { drawTank(x, v, v.i, t); });
+    // shells
+    x.lineCap = "round";
+    tk.shots.forEach(function (s) { var u = (t - s.t0) / s.dur; if (u > 1) return; var px = s.x0 + (s.x1 - s.x0) * u, py = s.y0 + (s.y1 - s.y0) * u, bx = s.x0 + (s.x1 - s.x0) * Math.max(0, u - .35), by = s.y0 + (s.y1 - s.y0) * Math.max(0, u - .35);
+      x.shadowColor = s.ric ? "#FDE68A" : "#FB923C"; x.shadowBlur = 12; x.strokeStyle = s.ric ? "rgba(254,240,138,.8)" : "rgba(255,237,180,.95)"; x.lineWidth = 2 + s.big * 2; x.beginPath(); x.moveTo(bx, by); x.lineTo(px, py); x.stroke();
+      x.fillStyle = "#FFFBEB"; x.beginPath(); x.arc(px, py, 1.6 + s.big * 1.4, 0, 6.283); x.fill(); x.shadowBlur = 0; });
+    tk.parts.forEach(function (q) { if (q.life < 0) return; var a = 1 - q.life / q.max;
+      if (q.type === "spark") { x.fillStyle = "rgba(253,224,71," + a.toFixed(3) + ")"; x.fillRect(q.x - 1.2, q.y - 1.2, 2.4, 2.4); }
+      else if (q.type === "smoke") { x.fillStyle = "rgba(52,48,42," + (a * .55).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); }
+      else if (q.type === "screen") { var al2 = Math.min(1, q.life * 3) * a; x.fillStyle = "rgba(236,238,240," + (al2 * .62).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); } });
+    tk.booms.forEach(function (b) { var u = (t - b.t) / .6; if (u > 1) return;
+      if (b.flash) { var fg = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, 26 * b.s * (1 - u * .5)); fg.addColorStop(0, "rgba(255,255,240," + (1 - u).toFixed(3) + ")"); fg.addColorStop(.35, "rgba(253,186,116," + ((1 - u) * .85).toFixed(3) + ")"); fg.addColorStop(1, "rgba(239,68,68,0)"); x.fillStyle = fg; x.beginPath(); x.arc(b.x, b.y, 26 * b.s, 0, 6.283); x.fill(); }
+      x.strokeStyle = "rgba(254,215,170," + (1 - u).toFixed(3) + ")"; x.lineWidth = 2.5 * (1 - u) + .5; x.beginPath(); x.arc(b.x, b.y, 4 + u * 34 * b.s, 0, 6.283); x.stroke(); });
+    var vg = x.createRadialGradient(W * .35, H / 2, Math.min(W, H) * .35, W * .35, H / 2, Math.max(W, H) * .8);
+    vg.addColorStop(0, "rgba(20,16,8,0)"); vg.addColorStop(1, "rgba(20,16,8,.3)"); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  }
+  function tkClick(e) {
+    if (!tk.cv) return;
+    var r = tk.cv.getBoundingClientRect(), sc = r.width / (tk.w || r.width || 1), mx = (e.clientX - r.left) / sc, my = (e.clientY - r.top) / sc, hit = -1;
+    tk.v.forEach(function (v, i) { if (Math.hypot(mx - v.x, my - v.y) < v.sz * .5) hit = i; });
+    if (hit !== -1) tkSelect(hit);
+  }
+  function tkSelect(i) {
+    tk.sel = tk.sel === i ? -1 : i;
+    var st = $("df-stage"); if (!st) return;
+    var p = tkPair(), c = st.querySelectorAll(".df-call"), tmp = document.createElement("div");
+    [0, 1].forEach(function (j) { tmp.innerHTML = tkCallout(p[j], p[1 - j], j); c[j].parentNode.replaceChild(tmp.firstChild, c[j]); });
+    tkResize(); if (!tk.raf) tkDraw();
+  }
+  function tkAction(el) {
+    var a = el.getAttribute("data-tk");
+    if (a === "fire") { if (!tk.eng) tkEngage(tk.sel !== -1 ? tk.sel : 1 - tk.attacker); if (!tk.raf && tk.live) { if (!tk.playing) { tk.playing = true; var pb = document.querySelector('[data-tk="play"]'); if (pb) { pb.setAttribute("aria-pressed", "true"); pb.innerHTML = playBtn(true); } } tkStart(); } }
+    else if (a === "play") { tk.playing = !tk.playing; el.setAttribute("aria-pressed", tk.playing); el.innerHTML = playBtn(tk.playing); if (tk.playing) { tk.nextAuto = tk.t + 1; tkStart(); } else tkHalt(); }
+    else if (a === "swap") { tk.swap = !tk.swap; tkReset(); if (tk.sel !== -1) tk.sel = 1 - tk.sel; dfRender(); }
+    else if (a === "pair") { tk.pair = el.getAttribute("data-tkp").split(",").map(Number); tk.swap = false; tk.sel = -1; tkReset(); dfRender(); }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) tkHalt(); else if (tk.live && tk.playing) tkStart(); });
+  document.addEventListener("keydown", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-tksel]");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tkSelect(+el.getAttribute("data-tksel")); }
   });
 
   if (L) L.on(function () { applyStatic(); render(); if (openId) renderDrawer(); if (!$("cmp-modal").hidden) renderModal(); });

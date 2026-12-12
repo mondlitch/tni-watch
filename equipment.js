@@ -542,6 +542,252 @@
       '<div class="df-leads"><span class="df-leads-h">' + esc(t("dfEdge")) + '</span>' + (E2.length ? E2.map(function (l) { return '<span class="df-edge">' + esc(l) + '</span>'; }).join("") : '<span class="df-chip muted">' + esc(t("dfNoLead")) + '</span>') + '</div>' +
       '</div>';
   }
+
+  // ---- Comparison Overview (spec-driven footer under every top-down Compare view) ----
+  var OV_LBL = { en: "Comparison overview", id: "Ringkasan perbandingan" };
+  var OV_NOTE = { en: "Spec-based visual illustration — not a real-world combat prediction.", id: "Ilustrasi visual berbasis spesifikasi — bukan prediksi pertempuran nyata." };
+  function ovID() { return lang() === "id"; }
+  function ovL(o) { return o ? (typeof o === "string" ? o : o[lang()] || o.en || "") : ""; }
+  function ovNum(n) { if (!okN(n)) return "—"; var r = Math.round(n * 10) / 10; return dec(r).replace(/\B(?=(\d{3})+(?!\d)(?!\.\d))/g, ovID() ? "." : ","); }
+  function okN(n) { return typeof n === "number" && isFinite(n) && n > 0; }
+  function ovKm() { return ovID() ? "km/jam" : "km/h"; }
+  function ovShort(it) { return SHORT[it.id] || HSHORT[it.id] || TSHORT[it.id] || ASHORT[it.id] || it.name; }
+  function ovRole(it) { var r = ovID() ? it.role_id || it.role_en : it.role_en; return r || ""; }
+  function ovArt(s) { return /^[aeiou]/i.test(s) && !/^(uni|use|one|util)/i.test(s) ? "an" : "a"; }
+  function ovLc(s) { s = String(s || ""); return /^[A-Z]{2,}/.test(s) || /^[A-Z][a-z]* ?\d/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+  function ovUp(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
+  // compare a numeric metric: returns {hi, lo, same, d} or null if either missing
+  function ovTier(a, b, va, vb) {
+    if (typeof va !== "number" || typeof vb !== "number" || !isFinite(va) || !isFinite(vb)) return null;
+    if (va === vb) return { same: true, va: va, vb: vb };
+    return va > vb ? { hi: a, lo: b, vh: va, vl: vb, d: va - vb, same: false } : { hi: b, lo: a, vh: vb, vl: va, d: vb - va, same: false };
+  }
+  function ovCmp(a, b, va, vb) {
+    if (!okN(va) || !okN(vb)) return null;
+    if (Math.abs(va - vb) < 1e-9) return { same: true, va: va, vb: vb };
+    return va > vb ? { hi: a, lo: b, vh: va, vl: vb, d: va - vb, same: false } : { hi: b, lo: a, vh: vb, vl: va, d: vb - va, same: false };
+  }
+  function ovJoinS(list) {
+    list = list.filter(function (x) { return x && x.trim(); });
+    var sents = [];
+    list.forEach(function (x) { (x.match(/.*?[.!?](?=\s|$)|.+$/g) || [x]).forEach(function (q) { sents.push(q.trim()); }); });
+    list = sents;
+    if (list.length <= 3) return list.join(" ");
+    var head = list.slice(0, 2);
+    var tail = list.slice(2).map(function (x, i) { if (!i) return x; return /^(On performance|Dalam performa|Sensors|Sensor|Fire control|Kendali tembak|Protection|Perlindungan|Armament|Persenjataan|Rate of fire|Laju tembak|Mobility|Mobilitas|Both|Keduanya|Only|Hanya|Neither)\b/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; });
+    return head.join(" ") + " " + tail.join("; ").replace(/\.;/g, ";");
+  }
+  function ovClean(s) { return String(s).replace(/\s+/g, " ").replace(/\s+([.,;])/g, "$1").replace(/\.\./g, ".").trim(); }
+
+  // performance clause: list of {en, id, v:fn(it), f:formatter, unit}
+  function ovPerf(a, b, metrics) {
+    var id = ovID(), parts = [], na = ovShort(a), nb = ovShort(b), miss = [];
+    metrics.forEach(function (m) {
+      var c = ovCmp(a, b, m.v(a), m.v(b));
+      if (!c) { if (okN(m.v(a)) || okN(m.v(b))) { var who = okN(m.v(a)) ? b : a; miss.push(id ? (m.id + " " + ovShort(who) + " belum dipublikasikan") : (ovShort(who) + "'s " + m.en + " is not yet published")); } return; }
+      if (c.same) parts.push(id ? m.id + " keduanya sama (" + m.f(c.va) + ")" : "both have the same " + m.en + " (" + m.f(c.va) + ")");
+      else parts.push(id ? ovShort(c.hi) + " unggul " + m.id + " (" + m.f(c.vh) + " vs " + m.f(c.vl) + ")" : ovShort(c.hi) + " leads in " + m.en + " (" + m.f(c.vh) + " vs " + m.f(c.vl) + ")");
+    });
+    var s = "";
+    if (parts.length) {
+      var j = parts.length > 1 ? parts.slice(0, -1).join(", ") + (id ? ", dan " : ", and ") + parts[parts.length - 1] : parts[0];
+      var lead = parts.length > 1 ? (id ? "Dalam performa, " : "On performance, ") : (id ? "Dalam performa, " : "On performance, ");
+      s = lead + j + ".";
+    }
+    if (miss.length) s += (s ? " " : "") + ovUp(miss.join(id ? "; " : "; ")) + ".";
+    return s;
+  }
+  var F_KMH = function (n) { return ovNum(n) + " " + ovKm(); };
+  var F_KM = function (n) { return ovNum(n) + " km"; };
+  var F_M = function (n) { return nf(n) + " m"; };
+  var F_T = function (n) { return ovNum(n) + " t"; };
+
+  // ---- Planes ----
+  var OV_OBS = { en: { lo: "5th-generation low-observable design", rcs: "reduced-RCS 4.5-generation design", g45: "4.5-generation design", g4: "4th-generation design", lca: "light combat aircraft", trainer: "trainer", transport: "transport", mpa: "maritime patrol aircraft" },
+    id: { lo: "desain low-observable generasi ke-5", rcs: "desain generasi 4.5 dengan RCS rendah", g45: "desain generasi 4.5", g4: "desain generasi ke-4", lca: "pesawat tempur ringan", trainer: "pesawat latih", transport: "pesawat angkut", mpa: "pesawat patroli maritim" } };
+  var OV_RAD = { en: { aesa: "AESA radar", aesaL: "lightweight AESA radar", mech: "mechanically scanned radar", maritime: "maritime search radar", wx: "weather/navigation radar", none: "no radar" },
+    id: { aesa: "radar AESA", aesaL: "radar AESA ringan", mech: "radar pemindaian mekanis", maritime: "radar pencari maritim", wx: "radar cuaca/navigasi", none: "tanpa radar" } };
+  function ovRngNote(list) { if (!list.length) return ""; var id = ovID(); return " " + list.map(function (it) { return id ? "Jangkauan " + ovShort(it) + " belum dipublikasikan." : ovShort(it) + "'s range is not yet published."; }).join(" "); }
+  function ovPlaneArmed(it) { var f = FL(it); return !!(f.arm && f.arm !== "none"); }
+  function ovUnarmedKind(it) {
+    var o = FL(it).obs, id = ovID();
+    if (o === "trainer") return id ? "pesawat latih tak bersenjata" : "an unarmed trainer";
+    if (o === "mpa") return id ? "pesawat patroli maritim tak bersenjata" : "an unarmed maritime patrol aircraft";
+    return id ? "pesawat angkut tak bersenjata" : "an unarmed transport";
+  }
+  function ovPlaneSpeed(it) { var f = FL(it); return f.maxKmh || (f.mach ? f.mach * 1225 : 0) || f.cruiseKmh || null; }
+  function ovPlaneSpeedF(n, it) { var f = FL(it); return f.mach && f.mach >= 1 ? "Mach " + machS(f.mach) : nf(f.maxKmh || f.cruiseKmh || n) + " " + ovKm(); }
+  function ovPlane(a, b) {
+    var id = ovID(), L = id ? "id" : "en", fa = FL(a), fb = FL(b), na = ovShort(a), nb = ovShort(b), s = [], aa = ovPlaneArmed(a), ab = ovPlaneArmed(b);
+    var spd = { en: "top speed", id: "kecepatan puncak", v: ovPlaneSpeed, f: function (n) { var it = ovPlaneSpeed(a) === n ? a : b; return ovPlaneSpeedF(n, it); } };
+    // if both list Mach, compare Mach; else use km/h pace
+    if (fa.mach && fb.mach && fa.mach >= 1 && fb.mach >= 1) spd = { en: "top speed", id: "kecepatan puncak", v: function (it) { return FL(it).mach; }, f: function (n) { return "Mach " + machS(n); } };
+    var rp = rangePair(a, b);
+    var rngMiss = [a, b].filter(function (it) { var f = FL(it); return !(okN(f.combatKm) || okN(f.rangeKm) || okN(f.ferryKm)); });
+    var rng = { en: "range", id: "jangkauan", v: function (it) { return it === a ? rp[0] : rp[1]; }, f: F_KM };
+    var cei = { en: "ceiling", id: "plafon", v: function (it) { return FL(it).ceilingM; }, f: F_M };
+    if (aa && ab) {
+      var oa = OV_OBS[L][fa.obs] || "", ob = OV_OBS[L][fb.obs] || "", ra = OV_RAD[L][fa.radar] || "", rb = OV_RAD[L][fb.radar] || "";
+      var s1;
+      if (fa.obs === fb.obs && fa.radar === fb.radar) s1 = id ? na + " dan " + nb + " sama-sama " + oa + " dengan " + ra + "." : na + " and " + nb + " are both a " + oa + " with " + (/^no /.test(ra) ? ra : (/^[aeiouAEIOU]/.test(ra) ? "an " : "a ") + ra) + ".";
+      else s1 = id ? na + " adalah " + oa + " dengan " + ra + " (" + (fa.radarName || "—") + "), sedangkan " + nb + " adalah " + ob + " dengan " + rb + " (" + (fb.radarName || "—") + ")."
+        : na + " is a " + oa + " with " + (/^no /.test(ra) ? ra : (/^[aeiouAEIOU]/.test(ra) ? "an " : "a ") + ra) + " (" + (fa.radarName || "—") + "), while " + nb + " is a " + ob + " with " + (/^no /.test(rb) ? rb : (/^[aeiouAEIOU]/.test(rb) ? "an " : "a ") + rb) + " (" + (fb.radarName || "—") + ").";
+      s.push(s1);
+      s.push(ovPerf(a, b, [spd, rng, cei]) + ovRngNote(rngMiss));
+      var armTxt = function (it) { var f = FL(it), o = []; if (f.bvr) o.push(f.bvr + " (BVR)"); if (f.wvr) o.push(f.wvr + (id ? " jarak dekat" : " WVR")); if (f.gun) o.push(/pod/.test(f.gun) ? (id ? "pod kanon" : "a gun pod") : f.gun + " " + t(/12\.7/.test(f.gun) ? "dfMG" : "dfCannon")); return o.join(id ? ", " : ", ") || (id ? "persenjataan terbatas" : "limited armament"); };
+      var s3;
+      if (fa.arm !== fb.arm) { var bv = fa.arm === "bvr" ? a : b, wv = bv === a ? b : a; s3 = id ? ovShort(bv) + " membawa rudal BVR (" + armTxt(bv) + "), sedangkan " + ovShort(wv) + " hanya tercatat dengan senjata jarak dekat (" + armTxt(wv) + ")." : ovShort(bv) + " carries BVR missiles (" + armTxt(bv) + "), while " + ovShort(wv) + " is listed only with short-range weapons (" + armTxt(wv) + ")."; }
+      else s3 = id ? "Persenjataan: " + na + " membawa " + armTxt(a) + "; " + nb + " membawa " + armTxt(b) + "." : "Armament: " + na + " carries " + armTxt(a) + "; " + nb + " carries " + armTxt(b) + ".";
+      s.push(s3);
+    } else if (!aa && !ab) {
+      s.push(id ? na + " berperan sebagai " + ovLc(ovRole(a)) + ", sedangkan " + nb + " sebagai " + ovLc(ovRole(b)) + "." : na + " serves as " + ovArt(ovLc(ovRole(a))) + " " + ovLc(ovRole(a)) + ", while " + nb + " serves as " + ovArt(ovLc(ovRole(b))) + " " + ovLc(ovRole(b)) + ".");
+      var pay = { en: "listed payload", id: "muatan tercatat", v: function (it) { return FL(it).payloadKg; }, f: function (n) { return n >= 1000 ? ovNum(n / 1000) + " t" : nf(n) + " kg"; } };
+      s.push(ovPerf(a, b, [spd, rng, cei, pay]) + ovRngNote(rngMiss));
+    } else {
+      var ar = aa ? a : b, un = aa ? b : a;
+      s.push(id ? ovShort(ar) + " adalah pesawat bersenjata (" + ovLc(ovRole(ar)) + "), sedangkan " + ovShort(un) + " adalah " + ovUnarmedKind(un) + " (" + ovLc(ovRole(un)) + ")." : ovShort(ar) + " is an armed combat aircraft (" + ovLc(ovRole(ar)) + "), while " + ovShort(un) + " is " + ovUnarmedKind(un) + " (" + ovLc(ovRole(un)) + ").");
+      s.push(ovPerf(a, b, [spd, rng, cei]) + ovRngNote(rngMiss));
+      var f2 = FL(ar), o2 = []; if (f2.bvr) o2.push(f2.bvr); if (f2.wvr) o2.push(f2.wvr); if (f2.gun) o2.push(/pod/.test(f2.gun) ? (id ? "pod kanon" : "gun pod") : f2.gun);
+      if (o2.length) s.push(id ? ovShort(ar) + " tercatat membawa " + o2.join(", ") + (FL(un).cm ? "; " + ovShort(un) + " hanya mengandalkan suar pertahanan." : "; " + ovShort(un) + " tidak tercatat membawa senjata.") : ovShort(ar) + " is listed with " + o2.join(", ") + (FL(un).cm ? "; " + ovShort(un) + " relies on defensive flares only." : "; " + ovShort(un) + " is listed with no armament."));
+    }
+    return s;
+  }
+
+  // ---- Helicopters ----
+  function ovHeli(a, b) {
+    var id = ovID(), ra = a.rotor || {}, rb = b.rotor || {}, na = ovShort(a), nb = ovShort(b), s = [];
+    var atkA = ra.cls === "attack", atkB = rb.cls === "attack";
+    var spd = { en: "top speed", id: "kecepatan puncak", v: function (it) { var r = it.rotor || {}; return r.maxKmh || r.cruiseKmh; }, f: F_KMH };
+    var rng = { en: "range", id: "jangkauan", v: function (it) { return (it.rotor || {}).rangeKm; }, f: F_KM };
+    var cei = { en: "ceiling", id: "plafon", v: function (it) { return (it.rotor || {}).ceilingM; }, f: F_M };
+    var arms = function (r) { var o = []; if (r.atgm) o.push(r.atgm); if (r.rockets) o.push(r.rockets); if (r.gun) o.push(r.gun); if (r.torpedo) o.push(r.torpedo + (id ? " torpedo" : " torpedo")); return o.join(", "); };
+    var HS_ID = { "Weather radar": "Radar cuaca", "Weather radar + FLIR": "Radar cuaca + FLIR", "Dipping sonar + search radar": "Sonar celup + radar pencari" };
+    var sens = function (r) { var n = r.radarName || ""; if (ovID() && HS_ID[n]) n = HS_ID[n]; if (id) n = n.replace(/\(no radar\)/, "(tanpa radar)").replace(/^No radar$/, "Tanpa radar"); return n; };
+    var paxS = function (it, x) { var r = x, tail = okN(r.pax) && r.paxMax ? (id ? " (maks. " + r.paxMax + ")" : " (up to " + r.paxMax + ")") : ""; return tail; };
+    if (atkA && atkB) {
+      s.push(id ? "Persenjataan: " + na + " — " + (arms(ra) || "tidak dirinci") + "; " + nb + " — " + (arms(rb) || "tidak dirinci") + ". Sensor: " + na + " " + sens(ra) + ", " + nb + " " + sens(rb) + "."
+        : "Armament: " + na + " — " + (arms(ra) || "not detailed") + "; " + nb + " — " + (arms(rb) || "not detailed") + ". Sensors: " + na + " " + sens(ra) + ", " + nb + " " + sens(rb) + ".");
+      s.push(ovPerf(a, b, [spd, rng, cei]));
+    } else if (!atkA && !atkB) {
+      var pa = ra.pax, pb = rb.pax;
+      if (typeof pa === "number" && typeof pb === "number") {
+        if (pa === pb) s.push(id ? na + " dan " + nb + " sama-sama mengangkut " + pa + " pasukan" + (ra.paxMax || rb.paxMax ? "" : "") + "." : na + " and " + nb + " both carry " + pa + " troops.");
+        else { var more = pa > pb ? a : b, less = pa > pb ? b : a, d = Math.abs(pa - pb);
+          s.push(id ? ovShort(more) + " mengangkut " + d + " pasukan lebih banyak daripada " + ovShort(less) + " (" + Math.max(pa, pb) + " vs " + Math.min(pa, pb) + ")." : ovShort(more) + " carries " + d + " more troop" + (d === 1 ? "" : "s") + " than " + ovShort(less) + " (" + Math.max(pa, pb) + " vs " + Math.min(pa, pb) + ")."); }
+        var mx = [a, b].filter(function (it) { return okN((it.rotor || {}).paxMax); }).map(function (it) { return ovShort(it) + " " + it.rotor.paxMax; });
+        if (mx.length) s[0] = s[0].replace(/\.$/, id ? "; kapasitas kepadatan tinggi: " + mx.join(", ") + "." : "; high-density capacity: " + mx.join(", ") + ".");
+      }
+      s.push(ovPerf(a, b, [spd, rng, cei]));
+      if (sens(ra) !== sens(rb)) s.push(id ? "Sensor: " + na + " — " + sens(ra) + "; " + nb + " — " + sens(rb) + "." : "Sensors: " + na + " — " + sens(ra) + "; " + nb + " — " + sens(rb) + ".");
+    } else {
+      var at = atkA ? a : b, tr = atkA ? b : a, rat = at.rotor || {}, rtr = tr.rotor || {};
+      var lift = okN(rtr.pax) ? (id ? " dan dapat mengangkut " + rtr.pax + " pasukan" + (rtr.paxMax ? " (maks. " + rtr.paxMax + ")" : "") : " and lifts " + rtr.pax + " troops" + (rtr.paxMax ? " (up to " + rtr.paxMax + ")" : "")) : "";
+      var lift2 = okN(rat.pax) ? (id ? ", dengan ruang kabin untuk " + rat.pax + " pasukan" : ", with cabin space for " + rat.pax + " troops") : "";
+      s.push(id ? ovShort(at) + " adalah heli serang bersenjata (" + (arms(rat) || ovLc(ovRole(at))) + ")" + lift2 + ", sedangkan " + ovShort(tr) + " adalah " + ovLc(ovRole(tr)) + lift + "."
+        : ovShort(at) + " is an armed attack helicopter (" + (arms(rat) || ovLc(ovRole(at))) + ")" + lift2 + ", while " + ovShort(tr) + " is " + ovArt(ovLc(ovRole(tr))) + " " + ovLc(ovRole(tr)) + lift + ".");
+      s.push(ovPerf(a, b, [spd, rng, cei]));
+      s.push(id ? "Sensor: " + na + " — " + sens(ra) + "; " + nb + " — " + sens(rb) + "." : "Sensors: " + na + " — " + sens(ra) + "; " + nb + " — " + sens(rb) + ".");
+    }
+    return s;
+  }
+
+  // ---- Tanks ----
+  var OV_TKCLS = { en: { mbt: "main battle tank", medium: "medium tank", light: "light tank", amph: "amphibious light tank" }, id: { mbt: "tank tempur utama", medium: "tank medium", light: "tank ringan", amph: "tank ringan amfibi" } };
+  function ovTank(a, b) {
+    var id = ovID(), L = id ? "id" : "en", ta = a.tank || {}, tb = b.tank || {}, na = ovShort(a), nb = ovShort(b), s = [];
+    var ld = function (x) { return x.autoloader ? (id ? "pengisi otomatis" : "an autoloader") : (id ? "pengisi manual" : "a manual loader"); };
+    var g = function (x) { return ovL(x.gun) || (x.gunMm ? x.gunMm + " mm" : ""); };
+    var s1;
+    if (ta.gunMm === tb.gunMm && !!ta.autoloader === !!tb.autoloader) s1 = id ? na + " dan " + nb + " sama-sama memakai meriam " + ta.gunMm + " mm dengan " + ld(ta) + "." : na + " and " + nb + " both mount a " + ta.gunMm + " mm gun with " + ld(ta) + ".";
+    else s1 = id ? na + " memakai " + g(ta) + " dengan " + ld(ta) + ", sedangkan " + nb + " memakai " + g(tb) + " dengan " + ld(tb) + "." : na + " mounts a " + g(ta) + " with " + ld(ta) + ", while " + nb + " mounts a " + g(tb) + " with " + ld(tb) + ".";
+    if (ta.gunMm !== tb.gunMm && okN(ta.gunMm) && okN(tb.gunMm)) { var big = ta.gunMm > tb.gunMm ? a : b; s1 = s1.replace(/\.$/, id ? " — kaliber lebih besar pada " + ovShort(big) + "." : " — the larger calibre on " + ovShort(big) + "."); }
+    s.push(s1);
+    var wa = ta.weightT, wb = tb.weightT, wc = ovCmp(a, b, wa, wb);
+    var desc = function (it) { var x = it.tank || {}; return id ? (OV_TKCLS[L][x.cls] || "") + " seberat " + ovNum(x.weightT) + " t" : ovNum(x.weightT) + " t " + (OV_TKCLS[L][x.cls] || ""); };
+    var s2;
+    if (wc && !wc.same && wc.d >= 5) s2 = id ? "Dari sisi perlindungan dan bobot, " + na + " adalah " + desc(a) + " (" + ovL(ta.armourName) + ") dibanding " + nb + " yang " + desc(b) + " (" + ovL(tb.armourName) + ")." : "On protection and weight, " + na + " is a " + desc(a) + " (" + ovL(ta.armourName) + ") against " + nb + ", a " + desc(b) + " (" + ovL(tb.armourName) + ").";
+    else s2 = id ? "Perlindungan: " + na + " — " + ovL(ta.armourName) + " (" + ovNum(wa) + " t); " + nb + " — " + ovL(tb.armourName) + " (" + ovNum(wb) + " t)." : "Protection: " + na + " — " + ovL(ta.armourName) + " (" + ovNum(wa) + " t); " + nb + " — " + ovL(tb.armourName) + " (" + ovNum(wb) + " t).";
+    if (okN(ta.armour) || okN(tb.armour) || ta.armour === 0 || tb.armour === 0) {
+      if (typeof ta.armour === "number" && typeof tb.armour === "number" && ta.armour !== tb.armour) { var bh = ta.armour > tb.armour ? a : b; s2 = s2.replace(/\.$/, id ? "; tingkat lapis baja tercatat lebih tinggi pada " + ovShort(bh) + "." : "; " + ovShort(bh) + " has the higher listed armour tier."); }
+    }
+    s.push(s2);
+    var s3 = "";
+    if (ta.fcs !== tb.fcs && typeof ta.fcs === "number" && typeof tb.fcs === "number") { var fh = ta.fcs > tb.fcs ? a : b, fl = fh === a ? b : a; s3 = id ? "Kendali tembak: " + ovShort(fh) + " unggul (" + ovL((fh.tank || {}).fcsName) + ") atas " + ovShort(fl) + " (" + ovL((fl.tank || {}).fcsName) + ")." : "Fire control: " + ovShort(fh) + " has the edge (" + ovL((fh.tank || {}).fcsName) + ") over " + ovShort(fl) + " (" + ovL((fl.tank || {}).fcsName) + ")."; }
+    else if (ovL(ta.fcsName) || ovL(tb.fcsName)) s3 = id ? "Kendali tembak: " + na + " — " + ovL(ta.fcsName) + "; " + nb + " — " + ovL(tb.fcsName) + "." : "Fire control: " + na + " — " + ovL(ta.fcsName) + "; " + nb + " — " + ovL(tb.fcsName) + ".";
+    var perf = ovPerf(a, b, [{ en: "road speed", id: "kecepatan jalan", v: function (it) { return (it.tank || {}).kmh; }, f: F_KMH }, { en: "range", id: "jangkauan", v: function (it) { return (it.tank || {}).rangeKm; }, f: F_KM }]);
+    var tail = s3 + (s3 && perf ? " " : "") + perf;
+    if (!!ta.amphib !== !!tb.amphib) { var am = ta.amphib ? a : b, o = ta.amphib ? b : a; tail += (tail ? " " : "") + (id ? "Hanya " + ovShort(am) + " yang amfibi" + (okN((am.tank || {}).waterKmh) ? " (" + ovNum((am.tank || {}).waterKmh) + " km/jam di air)" : "") + "." : "Only " + ovShort(am) + " is amphibious" + (okN((am.tank || {}).waterKmh) ? " (" + ovNum((am.tank || {}).waterKmh) + " km/h in water)" : "") + "."); }
+    else if (ta.amphib && tb.amphib) tail += (tail ? " " : "") + (id ? "Keduanya amfibi." : "Both are amphibious.");
+    s.push(tail);
+    return s;
+  }
+
+  // ---- Armoured vehicles ----
+  function ovApc(a, b) {
+    var id = ovID(), xa = a.apc || {}, xb = b.apc || {}, na = ovShort(a), nb = ovShort(b), s = [];
+    var tr = function (it) { var x = it.apc || {}; return typeof x.troops === "number" ? x.troops : null; };
+    var pa = tr(a), pb = tr(b);
+    var zero = function (it) { return id ? ovShort(it) + " (" + ovLc(ovRole(it)) + ") tidak membawa pasukan turun" : ovShort(it) + " (" + ovLc(ovRole(it)) + ") carries no dismounts"; };
+    var s1 = "";
+    if (pa != null && pb != null) {
+      if (pa === 0 && pb === 0) s1 = id ? "Tidak ada yang membawa pasukan turun: " + na + " adalah " + ovLc(ovRole(a)) + " dan " + nb + " adalah " + ovLc(ovRole(b)) + "." : "Neither carries dismounts: " + na + " is " + ovArt(ovLc(ovRole(a))) + " " + ovLc(ovRole(a)) + " and " + nb + " is " + ovArt(ovLc(ovRole(b))) + " " + ovLc(ovRole(b)) + ".";
+      else if (pa === 0 || pb === 0) { var z = pa === 0 ? a : b, o = pa === 0 ? b : a, n = Math.max(pa, pb); s1 = ovUp(zero(z)) + (id ? ", sedangkan " : ", while ") + ovShort(o) + (id ? " menurunkan " : " deploys ") + n + (id ? " pasukan." : " troop" + (n === 1 ? "" : "s") + "."); }
+      else if (pa === pb) s1 = id ? na + " dan " + nb + " sama-sama menurunkan " + pa + " pasukan." : na + " and " + nb + " both deploy " + pa + " troop" + (pa === 1 ? "" : "s") + ".";
+      else { var m = pa > pb ? a : b, l = pa > pb ? b : a, d = Math.abs(pa - pb); s1 = id ? ovShort(m) + " menurunkan " + d + " pasukan lebih banyak daripada " + ovShort(l) + " (" + Math.max(pa, pb) + " vs " + Math.min(pa, pb) + ")." : ovShort(m) + " deploys " + d + " more troop" + (d === 1 ? "" : "s") + " than " + ovShort(l) + " (" + Math.max(pa, pb) + " vs " + Math.min(pa, pb) + ")."; }
+      var note = [a, b].filter(function (it) { return (it.apc || {}).troopsNote; }).map(function (it) { return ovShort(it) + ": " + ovL(it.apc.troopsNote); });
+      if (note.length && s1) s1 = s1.replace(/\.$/, " (" + note.join("; ") + ").");
+    }
+    s.push(s1);
+    var drv = function (x) { return x.drive === "tracked" ? (id ? "rantai" : "tracked") : (id ? "beroda" + (x.wheels ? " " + x.wheels + "×" + x.wheels : "") : "wheeled" + (x.wheels ? " " + x.wheels + "×" + x.wheels : "")); };
+    var s2 = xa.drive === xb.drive ? (id ? "Keduanya " + (xa.drive === "tracked" ? "berpenggerak rantai." : "berpenggerak roda.") : "Both are " + (xa.drive === "tracked" ? "tracked." : "wheeled."))
+      : (id ? na + " berpenggerak " + drv(xa) + ", sedangkan " + nb + " " + drv(xb) + "." : na + " is " + drv(xa) + ", while " + nb + " is " + drv(xb) + ".");
+    var arm = ovTier(a, b, xa.arm, xb.arm), armr = ovTier(a, b, xa.armour, xb.armour);
+    var bits = [];
+    if (arm && !arm.same) bits.push(id ? ovShort(arm.hi) + " membawa persenjataan lebih berat (" + ovL((arm.hi.apc || {}).armament) + " vs " + ovL((arm.lo.apc || {}).armament) + ")" : ovShort(arm.hi) + " carries the heavier armament (" + ovL((arm.hi.apc || {}).armament) + " vs " + ovL((arm.lo.apc || {}).armament) + ")");
+    else if (arm && arm.same) bits.push(id ? "tingkat persenjataan setara (" + ovL(xa.armament) + "; " + ovL(xb.armament) + ")" : "armament is comparable (" + ovL(xa.armament) + "; " + ovL(xb.armament) + ")");
+    if (armr && !armr.same) bits.push(id ? ovShort(armr.hi) + " punya perlindungan lebih tinggi (" + ovL((armr.hi.apc || {}).armourName) + " vs " + ovL((armr.lo.apc || {}).armourName) + ")" : ovShort(armr.hi) + " has the higher protection (" + ovL((armr.hi.apc || {}).armourName) + " vs " + ovL((armr.lo.apc || {}).armourName) + ")");
+    else if (armr && armr.same) bits.push(id ? "tingkat perlindungan setara" : "protection is comparable");
+    if (bits.length) s2 += " " + ovUp(bits.join(id ? ", dan " : ", and ")) + ".";
+    s.push(s2);
+    var s3 = ovPerf(a, b, [{ en: "road speed", id: "kecepatan jalan", v: function (it) { return (it.apc || {}).kmh; }, f: F_KMH }, { en: "range", id: "jangkauan", v: function (it) { return (it.apc || {}).rangeKm; }, f: F_KM }]);
+    var wc = ovCmp(a, b, xa.weightT, xb.weightT);
+    if (wc) s3 += (s3 ? " " : "") + (wc.same ? (id ? "Bobot keduanya " + ovNum(wc.va) + " t." : "Both weigh " + ovNum(wc.va) + " t.") : (id ? ovShort(wc.hi) + " lebih berat (" + ovNum(wc.vh) + " t vs " + ovNum(wc.vl) + " t)." : ovShort(wc.hi) + " is heavier (" + ovNum(wc.vh) + " t vs " + ovNum(wc.vl) + " t)."));
+    if (!!xa.amphib !== !!xb.amphib) { var am = xa.amphib ? a : b; s3 += " " + (id ? "Hanya " + ovShort(am) + " yang amfibi" + (okN((am.apc || {}).waterKmh) ? " (" + ovNum((am.apc || {}).waterKmh) + " km/jam di air)" : "") + "." : "Only " + ovShort(am) + " is amphibious" + (okN((am.apc || {}).waterKmh) ? " (" + ovNum((am.apc || {}).waterKmh) + " km/h in water)" : "") + "."); }
+    else if (xa.amphib && xb.amphib) s3 += " " + (id ? "Keduanya amfibi." : "Both are amphibious.");
+    s.push(s3);
+    return s;
+  }
+
+  // ---- Artillery ----
+  var OV_ARTYPE = { en: { mlrs: "multiple rocket launcher", sph: "self-propelled howitzer", towed: "towed gun", missile: "missile launcher" }, id: { mlrs: "peluncur roket multilaras", sph: "howitzer swagerak", towed: "meriam tarik", missile: "peluncur rudal" } };
+  function ovArty(a, b) {
+    var id = ovID(), L = id ? "id" : "en", xa = a.arty || {}, xb = b.arty || {}, na = ovShort(a), nb = ovShort(b), s = [];
+    var c = ovCmp(a, b, xa.maxRangeKm, xb.maxRangeKm);
+    if (c && c.same) s.push(id ? na + " dan " + nb + " punya jangkauan maksimum tercatat yang sama (" + ovNum(c.va) + " km)." : na + " and " + nb + " have the same listed maximum range (" + ovNum(c.va) + " km).");
+    else if (c) s.push(id ? ovShort(c.hi) + " menjangkau " + ovNum(c.d) + " km lebih jauh daripada " + ovShort(c.lo) + " (" + ovNum(c.vh) + " km vs " + ovNum(c.vl) + " km)." : ovShort(c.hi) + " outranges " + ovShort(c.lo) + " by " + ovNum(c.d) + " km (" + ovNum(c.vh) + " km vs " + ovNum(c.vl) + " km).");
+    var ty = function (it, x) { return OV_ARTYPE[L][x.type] || ovLc(ovRole(it)); };
+    var par = /[()]/.test(ovL(xa.calibre) + ovL(xb.calibre)), o1 = par ? " — " : " (", c1 = par ? "" : ")";
+    var s2 = xa.type === xb.type ? (id ? "Keduanya " + ty(a, xa) + ": " : "Both are " + ty(a, xa) + "s: ") + na + " — " + ovL(xa.calibre) + "; " + nb + " — " + ovL(xb.calibre) + "."
+      : na + (id ? " adalah " : " is a ") + ty(a, xa) + o1 + ovL(xa.calibre) + c1 + (id ? ", sedangkan " : ", while ") + nb + (id ? " adalah " : " is a ") + ty(b, xb) + o1 + ovL(xb.calibre) + c1 + ".";
+    s.push(s2);
+    var s3 = id ? "Laju tembak/salvo: " + na + " — " + ovL(xa.rof) + "; " + nb + " — " + ovL(xb.rof) + ". Mobilitas: " + na + " — " + ovL(xa.mobility) + "; " + nb + " — " + ovL(xb.mobility) + "."
+      : "Rate of fire / salvo: " + na + " — " + ovL(xa.rof) + "; " + nb + " — " + ovL(xb.rof) + ". Mobility: " + na + " — " + ovL(xa.mobility) + "; " + nb + " — " + ovL(xb.mobility) + ".";
+    s.push(s3);
+    return s;
+  }
+
+  function ovText(kind, p) {
+    var a = p[0], b = p[1], arr = [];
+    try { arr = kind === "plane" ? ovPlane(a, b) : kind === "heli" ? ovHeli(a, b) : kind === "tank" ? ovTank(a, b) : kind === "apc" ? ovApc(a, b) : ovArty(a, b); } catch (e) { arr = []; }
+    arr = arr.map(ovClean).filter(function (x) { return x && x !== "."; });
+    var s = ovJoinS(arr);
+    if (/\b(undefined|null|NaN)\b|—\s*(vs|\)|,)/.test(s)) s = s.replace(/\b(undefined|null|NaN)\b/g, "—");
+    return s;
+  }
+  function ovFoot(kind, p) {
+    var L = ovID() ? "id" : "en";
+    return '<div class="df-foot df-ov"><span class="df-ov-lbl">' + esc(OV_LBL[L]) + '</span><p class="df-ov-txt">' + esc(ovText(kind, p)) + '</p><p class="df-ov-note">' + esc(OV_NOTE[L]) + '</p></div>';
+  }
   function dfRender() {
     var wrap = $("df-wrap");
     if (!wrap) return;
@@ -573,7 +819,7 @@
       calloutHTML(p[0], p[1], 0) +
       '<div class="df-hud" id="df-hud" aria-live="polite"></div>' +
       calloutHTML(p[1], p[0], 1) + '</div>' +
-      '<p class="df-foot"><span>' + esc(t("dfHint")) + '</span> <span class="df-note">' + esc(t("dfNote")) + '</span></p></section>';
+      ovFoot("plane", p) + '</section>';
     df.planes = p.map(function (it, i) { return { it: it, cfg: PLANES[it.id], pr: prof(it), i: i, x: 0, y: 0, ang: 0, sx: 1, sz: 100, ph: i ? 2.1 : 0, wph: 0, ev: 0 }; });
     df.race = race; df.raceT = 0; df.raceP = 0; df.noWeap = null; if (race) df.eng = null;
     df.hudKey = "";
@@ -1353,7 +1599,7 @@
       '<button type="button" class="df-btn" data-hf="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v16M3 7l4-4 4 4M17 21V5M13 17l4 4 4-4"/></svg>' + esc(t("dfSwap")) + '</button></div></div>' +
       '<div class="df-stage hf-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("hfAria", { a: p[0].name, b: p[1].name })) + '"></canvas>' +
       hCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + hCallout(p[1], p[0], 1) + '</div>' +
-      '<p class="df-foot"><span>' + esc(t("hfHint" + hf.mode)) + '</span> <span class="df-note">' + esc(t("hfNote")) + '</span></p></section>';
+      ovFoot("heli", hfPair()) + '</section>';
     hf.h = p.map(function (it, i) { return { it: it, r: RT(it), M: HM[RT(it).model], i: i, x: 0, y: 0, ang: 0, alt: 0.5, rpm: 1, sz: 100, ph: i ? 2.1 : 0, wph: 0, ev: 0, wi: 0, sol: [] }; });
     hf.hudKey = "";
     hf.cv = $("df-cv"); hf.ctx = hf.cv.getContext("2d");
@@ -2058,7 +2304,7 @@
       '<button type="button" class="df-btn" data-tk="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v16M3 7l4-4 4 4M17 21V5M13 17l4 4 4-4"/></svg>' + esc(t("dfSwap")) + '</button></div></div>' +
       '<div class="df-stage tk-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("tkAria", { a: p[0].name, b: p[1].name })) + '"></canvas>' +
       tkCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + tkCallout(p[1], p[0], 1) + '</div>' +
-      '<p class="df-foot"><span>' + esc(t("tkHint")) + '</span> <span class="df-note">' + esc(t("tkNote")) + '</span></p></section>';
+      ovFoot("tank", tkPair()) + '</section>';
     tk.v = p.map(function (it, i) { return { it: it, k: TK(it), i: i, x: 0, y: 0, ang: i ? 0 : Math.PI, sz: 100, ph: i ? 2.3 : 0, rec: 0, lx: 0, trail: [], dist: 0, back: 0 }; });
     tk.hudKey = "";
     tk.cv = $("df-cv"); tk.ctx = tk.cv.getContext("2d");
@@ -2428,7 +2674,7 @@
     wrap.innerHTML = xHead("ap", "apEb", p, "apMode", "ap", ap.pair, "apDeploy") +
       '<div class="df-stage tk-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("apAria", { a: p[0].name, b: p[1].name })) + '"></canvas>' +
       apCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + apCallout(p[1], p[0], 1) + '</div>' +
-      '<p class="df-foot"><span>' + esc(t("apHint")) + '</span> <span class="df-note">' + esc(t("apNote")) + '</span></p></section>';
+      ovFoot("apc", apPair()) + '</section>';
     ap.v = p.map(function (it, i) { return { it: it, k: AP(it), i: i, x: 0, y: 0, ang: Math.PI / 2, sz: 100, trail: [], dist: 0, slots: null }; });
     ap.hudKey = ""; ap.parts = []; ap.v.forEach(function (v) { v.trail = []; });
     ap.cv = $("df-cv"); ap.ctx = ap.cv.getContext("2d"); ap.cv.addEventListener("click", apClick);
@@ -2547,7 +2793,7 @@
     wrap.innerHTML = xHead("ar", "arEb", p, "arMode", "ar", ar.pair, "arFireB") +
       '<div class="df-stage tk-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("arAria", { a: p[0].name, b: p[1].name, d: nf(dk) })) + '"></canvas>' +
       arCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + arCallout(p[1], p[0], 1) + '</div>' +
-      '<p class="df-foot"><span>' + esc(t("arHint")) + '</span> <span class="df-note">' + esc(t("arNote")) + '</span></p></section>';
+      ovFoot("arty", arPair()) + '</section>';
     ar.v = p.map(function (it, i) { return { it: it, k: AR(it), i: i, x: 0, y: 0, ang: 0, sz: 100, rec: 0 }; });
     ar.hudKey = ""; ar.parts = []; ar.shots = []; ar.booms = []; ar.fired = [false, false];
     ar.cv = $("df-cv"); ar.ctx = ar.cv.getContext("2d"); ar.cv.addEventListener("click", arClick);

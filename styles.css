@@ -573,3 +573,9 @@ img,svg,video,table{max-width:100%}
 .df-hud.lift{color:#E0F2FE}
 .df-hud.lift .df-blip{background:#4ADE80;box-shadow:0 0 10px #4ADE80}
 .hf .df-hud{background:rgba(14,22,12,.84);border-color:rgba(214,230,180,.25)}
+/* Comparison Overview footer */
+.df-foot.df-ov{padding:11px 14px 10px}
+.df-ov-lbl{display:block;margin:0 0 5px;font:800 10px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#86EFAC}
+.df-ov-txt{margin:0;font-size:12.5px;line-height:1.55;color:#D8E0EA;overflow-wrap:anywhere}
+.df-ov-note{margin:6px 0 0;font-size:10.5px;line-height:1.4;color:#64748B}
+@media (max-width:640px){.df-foot.df-ov{padding:9px 11px 9px}.df-ov-lbl{font-size:9.5px;margin-bottom:4px}.df-ov-txt{font-size:12px;line-height:1.5}.df-ov-note{font-size:10px}}

@@ -444,3 +444,17 @@ body.has-tray{padding-bottom:84px}
   .about-body p,.about-list li{font-size:15.5px}
 }
 @media (max-width:560px){.edition-strip .ed{display:none}}
+
+/* Mobile hardening (20261212b): never let the layout viewport grow past the screen.
+   Flex items default to min-width:auto, so a nowrap pill row could stretch the page to ~1100px. */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+img,svg,video,table{max-width:100%}
+@media (max-width:640px){
+  .eq-page,.about-page,.eq-head,.eq-stats,.eq-filters,.eq-row,.eq-tools,.eq-grid,.eq-card{min-width:0;max-width:100%}
+  .eq-row{width:100%}
+  .pills{flex:0 1 auto;align-self:stretch;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+  .pill{flex:none}
+  .eq-tabs{max-width:100%;min-width:0}
+  .cmp-tray,.cmp-inner,.cmp-chips{max-width:100%;min-width:0}
+  .mast-grid,.mast-text,.strip-inner{min-width:0;max-width:100%}
+}

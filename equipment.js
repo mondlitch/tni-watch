@@ -988,13 +988,42 @@
     vg.addColorStop(0, "rgba(8,24,52,0)"); vg.addColorStop(1, "rgba(8,24,52,.32)"); x.fillStyle = vg; x.fillRect(0, 0, W, H);
   }
   function hexA(h, a) { var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + Math.max(0, Math.min(1, a)).toFixed(3) + ")"; }
+
+  // ===== Grok Imagine top-down plane sprites (1-to-1, nose up, longest side = 100 units); procedural fallback until loaded =====
+  // ar = width/height, tip = starboard wingtip (nav light) in sprite units, m = largest real dimension (span or length) in metres
+  var PSPR = { "a400m": { ar: 1.0159, tip: [49.8,3.9], m: 45.1 }, "b737-mpa": { ar: 0.9219, tip: [45.9,17.8], m: 30.5 }, "c-130h": { ar: 1.147, tip: [49.8,-2.9], m: 40.4 }, "c-130j": { ar: 1.0667, tip: [49.8,-5.2], m: 40.4 }, "cn235-c295": { ar: 1.0667, tip: [49.5,-1.2], m: 25.8 }, "cn235-mpa": { ar: 1.2261, tip: [49.5,-3.4], m: 25.8 }, "f-15ex": { ar: 0.7438, tip: [37,21.7], m: 19.4 }, "f-16": { ar: 0.8094, tip: [40.2,22], m: 15.1 }, "falcon-8x": { ar: 1.0127, tip: [49.8,29.6], m: 26.3 }, "flanker": { ar: 0.875, tip: [43.6,24.8], m: 21.9 }, "g120tp": { ar: 1.1073, tip: [49.8,-14.8], m: 10.2 }, "hawk-209": { ar: 0.8562, tip: [42.7,20.5], m: 11.4 }, "j-10ce": { ar: 0.6813, tip: [33.9,28.6], m: 16.9 }, "kaan": { ar: 0.775, tip: [38.6,22.7], m: 21 }, "kf-21": { ar: 0.7438, tip: [37,22.4], m: 16.9 }, "kt-1b": { ar: 0.9688, tip: [48.3,1.2], m: 10.6 }, "m-346f": { ar: 0.8031, tip: [40,22.8], m: 11.5 }, "n219": { ar: 1.1228, tip: [49.8,-1.7], m: 19.5 }, "nc212": { ar: 1.0884, tip: [49.8,-3.6], m: 20.3 }, "pc-21": { ar: 1.0356, tip: [49.8,-0.8], m: 11.2 }, "pc-24": { ar: 0.9594, tip: [47.8,15.5], m: 17.2 }, "rafale": { ar: 0.7438, tip: [37,31.3], m: 15.3 }, "super-tucano": { ar: 1.0224, tip: [49.8,-8.4], m: 11.4 }, "t-50i": { ar: 0.7375, tip: [36.7,19.7], m: 13.1 } };
+  // lazy: only the two airframes on screen are fetched
+  function loadPlaneSprites(ids) {
+    ids.forEach(function (k) {
+      var s = PSPR[k]; if (!s || s.img) return;
+      var im = new Image(); s.img = im; s.ok = false;
+      im.onload = function () {
+        var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d");
+        g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#081E3E"; g.fillRect(0, 0, c.width, c.height);
+        s.sh = c; s.ok = true; if (df.live && !df.raf && df.ctx) { try { dfDraw(); } catch (e) {} }
+      };
+      im.onerror = function () { s.ok = false; };
+      im.src = "./assets/sprites/plane-" + k + ".png?v=20261212l";
+    });
+  }
+  function planeSprite(id) { var s = PSPR[id]; return s && s.ok ? s : null; }
+  // relative size within the pair: biggest airframe fills its slot, the other shrinks (compressed so fighters stay readable next to airlifters)
+  function planeScale(p) {
+    var me = PSPR[p.it.id], big = 0;
+    df.planes.forEach(function (q) { var s = PSPR[q.it.id]; if (s && s.m > big) big = s.m; });
+    if (!me || !big) return 1;
+    return Math.max(0.56, Math.min(1, Math.pow(me.m / big, 0.55)));
+  }
   function drawPlane(x, p, i, t) {
-    var S = SHAPES[p.cfg.s], D = DETAIL[p.cfg.s], ph = shapePaths(p.cfg.s), k = p.sz / 100, Lv = LIVERY[LIV_BY_ID[p.it.id] || "fighter"];
+    loadPlaneSprites(df.planes.map(function (q) { return q.it.id; }));
+    var SP = planeSprite(p.it.id), Lw = SP ? 100 * Math.min(1, SP.ar) : 0, Lh = SP ? 100 * Math.min(1, 1 / SP.ar) : 0;
+    var S = SHAPES[p.cfg.s], D = DETAIL[p.cfg.s], ph = shapePaths(p.cfg.s), k = p.sz / 100 * planeScale(p), Lv = LIVERY[LIV_BY_ID[p.it.id] || "fighter"];
     var bank = Math.sin(p.wph || 0) * (1 - p.sx), so = p.sz * 0.075;
     // soft drop shadow on the cloud deck below (shifts as the aircraft banks)
     x.save(); x.translate(p.x + so + bank * p.sz * 0.14, p.y + so * 1.35); x.rotate(p.ang); x.scale(p.sx * k * 0.96, k * 0.96);
     x.shadowColor = "rgba(8,30,62,.45)"; x.shadowBlur = Math.max(2, p.sz * 0.05);
-    x.fillStyle = "rgba(8,30,62,.24)"; x.fill(ph.body); ph.parts.forEach(function (pp) { x.fill(pp); });
+    if (SP) { x.globalAlpha = .3; x.drawImage(SP.sh, -Lw / 2, -Lh / 2, Lw, Lh); x.globalAlpha = 1; }
+    else { x.fillStyle = "rgba(8,30,62,.24)"; x.fill(ph.body); ph.parts.forEach(function (pp) { x.fill(pp); }); }
     x.restore();
     x.save(); x.translate(p.x, p.y); x.rotate(p.ang); x.scale(p.sx * k, k);
     // sun (top-left of the screen) expressed in airframe coordinates
@@ -1015,6 +1044,11 @@
         x.shadowBlur = 0;
       }
     });
+    if (SP) {
+      // dedicated top-down sprite with a team-colour glow; sun sheen sits on the sprite via an offscreen-free soft highlight
+      x.shadowColor = hexA(GLOW[i], df.sel === i ? .95 : .55); x.shadowBlur = df.sel === i ? 22 : 8;
+      x.drawImage(SP.img, -Lw / 2, -Lh / 2, Lw, Lh); x.shadowBlur = 0;
+    } else {
     // airframe base paint, lit from the sun direction
     var bg = x.createLinearGradient(lx * 55, ly * 55, -lx * 55, -ly * 55);
     bg.addColorStop(0, Lv.a); bg.addColorStop(.5, Lv.b); bg.addColorStop(1, Lv.c);
@@ -1115,9 +1149,11 @@
       var sg = x.createRadialGradient(q[0] + lx * .8, q[1] + ly * .8, 0, q[0], q[1], 2.2); sg.addColorStop(0, "#F1F5F9"); sg.addColorStop(1, "#334155");
       x.fillStyle = sg; x.beginPath(); x.arc(q[0], q[1], 2, 0, 6.283); x.fill();
     });
+    }
     // nav lights (green starboard, red port) + tail strobe
-    [[1, "#4ADE80"], [-1, "#F87171"]].forEach(function (nl) { x.shadowColor = nl[1]; x.shadowBlur = 8; x.fillStyle = nl[1]; x.beginPath(); x.arc(nl[0] * S.tip[0], S.tip[1], 1.3, 0, 6.283); x.fill(); });
-    if ((t + i * .55) % 1.3 < .09) { x.shadowColor = "#fff"; x.shadowBlur = 12; x.fillStyle = "#fff"; x.beginPath(); x.arc(0, S.fins && S.fins[0] ? S.fins[0][3] - 1 : 45, 1.2, 0, 6.283); x.fill(); }
+    var TIP = SP ? SP.tip : S.tip;
+    [[1, "#4ADE80"], [-1, "#F87171"]].forEach(function (nl) { x.shadowColor = nl[1]; x.shadowBlur = 8; x.fillStyle = nl[1]; x.beginPath(); x.arc(nl[0] * TIP[0], TIP[1], 1.3, 0, 6.283); x.fill(); });
+    if ((t + i * .55) % 1.3 < .09) { x.shadowColor = "#fff"; x.shadowBlur = 12; x.fillStyle = "#fff"; x.beginPath(); x.arc(0, SP ? Lh / 2 - 2 : (S.fins && S.fins[0] ? S.fins[0][3] - 1 : 45), 1.2, 0, 6.283); x.fill(); }
     x.shadowBlur = 0;
     x.restore();
     // number tag
@@ -1559,12 +1595,12 @@
         s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; assetRedraw();
       };
       im.onerror = function () { s.ok = false; };
-      im.src = "./assets/sprites/" + s.f + "?v=20261212k";
+      im.src = "./assets/sprites/" + s.f + "?v=20261212l";
     });
     var t = new Image(); TERR.img = t;
     t.onload = function () { TERR.ok = true; TERR.tk = ""; FIELD.key = ""; assetRedraw(); };
     t.onerror = function () { TERR.ok = false; };
-    t.src = "./assets/sprites/terrain-plain-field.jpg?v=20261212k";
+    t.src = "./assets/sprites/terrain-plain-field.jpg?v=20261212l";
   }
   function heliSprite(model) { var s = HSPR[HSMAP[model]]; return s && s.ok ? s : null; }
   function terrPattern(x, W, H, d) {

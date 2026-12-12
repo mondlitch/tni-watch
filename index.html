@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TNI Watch — Indonesian Defence &amp; Military News</title>
+<meta name="description" content="TNI Watch: weekly-updated Indonesian defence and military news covering the Army (TNI-AD), Navy (TNI-AL), Air Force (TNI-AU) and Kemhan.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='16' fill='%23C8102E'/%3E%3Crect y='16' width='32' height='16' fill='%23ffffff'/%3E%3Crect x='.5' y='.5' width='31' height='31' fill='none' stroke='%23111315'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#feed">Skip to stories</a>
+
+<div class="edition-strip">
+  <div class="wrap strip-inner">
+    <span><b>Edition</b> <span id="ed-updated">—</span></span>
+    <span class="sep" aria-hidden="true"></span>
+    <span><b>Coverage</b> <span id="ed-window">—</span></span>
+    <span class="sep" aria-hidden="true"></span>
+    <span><b id="ed-count">0</b> stories</span>
+    <span class="live"><i class="dot" aria-hidden="true"></i> Auto-Updated Weekly</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <div class="flagbar" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1 class="logo"><a href="./">TNI <span>WATCH</span></a></h1>
+      <p class="tagline">Indonesian Defence &amp; Military Intelligence · Army · Navy · Air Force</p>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar" aria-label="Filters">
+  <div class="wrap nav-inner">
+    <div class="tabs" role="tablist" id="branch-tabs">
+      <button role="tab" data-branch="all" class="active" aria-selected="true">All</button>
+      <button role="tab" data-branch="Army" aria-selected="false">Army <small>TNI-AD</small></button>
+      <button role="tab" data-branch="Navy" aria-selected="false">Navy <small>TNI-AL</small></button>
+      <button role="tab" data-branch="Air Force" aria-selected="false">Air Force <small>TNI-AU</small></button>
+      <button role="tab" data-branch="Joint" aria-selected="false">Joint <small>Kemhan</small></button>
+    </div>
+    <div class="nav-tools">
+      <div class="seg" id="type-seg" role="group" aria-label="Source type">
+        <button data-type="all" class="active" aria-pressed="true">All</button>
+        <button data-type="Outlet" aria-pressed="false">News Outlets</button>
+        <button data-type="X" aria-pressed="false">X Dispatches</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search stories…" autocomplete="off" aria-label="Search stories">
+      </label>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="hero" class="hero" aria-label="Lead stories"></section>
+
+  <div class="layout">
+    <section class="feed-col" aria-label="Latest stories">
+      <div class="section-head">
+        <h2 id="feed-title">Latest Reports</h2>
+        <span id="feed-count" class="muted"></span>
+      </div>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="Briefing">
+      <div class="panel">
+        <h3 class="panel-title">Edition Breakdown</h3>
+        <div id="breakdown"></div>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">Latest X Dispatches</h3>
+        <ul id="wire" class="wire"></ul>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">Monitored Sources</h3>
+        <ul id="sources" class="sources"></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <div>
+      <div class="foot-logo">TNI <span>WATCH</span></div>
+      <p>Independent digest of Indonesian defence news. Stories are rewritten summaries of public reporting by the outlets and official X accounts credited on each item — always check the original source.</p>
+    </div>
+    <p class="muted small">Edition <span id="foot-updated"></span> · Refreshed weekly · Not affiliated with TNI or Kemhan.</p>
+  </div>
+</footer>
+
+<div id="reader" class="reader" hidden>
+  <div class="reader-backdrop" data-close></div>
+  <article class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <button class="reader-close" data-close aria-label="Close">×</button>
+    <div id="reader-body"></div>
+  </article>
+</div>
+
+<script src="./app.js" defer><\/script>
+</body>
+</html>

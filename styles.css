@@ -562,3 +562,14 @@ img,svg,video,table{max-width:100%}
 }
 @media (max-width:380px){.df-btn{font-size:10px;letter-spacing:.02em}.df-btn svg{width:12px;height:12px}.df-fire svg{display:none}}
 @media (prefers-reduced-motion:reduce){.df-hud .df-blip{animation:none!important}}
+
+/* helicopter Compare stage (plain field) */
+.hf-stage{background:linear-gradient(160deg,#6B8E3C,#7E9F48 50%,#5F8236)}
+.hf-stage canvas{cursor:pointer}
+.hf .df-call{background:rgba(14,22,12,.84);border-color:rgba(214,230,180,.22)}
+.hf .df-specs dt{color:#BFD88E}
+.hf .df-nm span{color:#C9D9AE}
+.df-mode.lift{border-color:rgba(125,211,252,.5);color:#7DD3FC}
+.df-hud.lift{color:#E0F2FE}
+.df-hud.lift .df-blip{background:#4ADE80;box-shadow:0 0 10px #4ADE80}
+.hf .df-hud{background:rgba(14,22,12,.84);border-color:rgba(214,230,180,.25)}

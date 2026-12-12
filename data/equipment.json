@@ -1351,20 +1351,56 @@
    "summary_en": "Anti-submarine helicopters with dipping sonar and torpedoes, completed by PTDI, able to operate from the Martadinata frigates.",
    "summary_id": "Helikopter antikapal selam dengan sonar celup dan torpedo, dirampungkan PTDI, mampu beroperasi dari fregat Martadinata.",
    "specs": {
-    "speed": "~280 km/h (cruise)",
-    "range": "~780 km",
+    "speed": {
+     "en": "306 km/h max",
+     "id": "306 km/jam maks."
+    },
+    "range": {
+     "en": "827 km",
+     "id": "827 km"
+    },
     "crew": "2–4",
-    "armament": "A244/S torpedo, dipping sonar"
+    "armament": {
+     "en": "A244/S lightweight torpedo",
+     "id": "Torpedo ringan A244/S"
+    },
+    "ceiling": "5,865 m (19,240 ft)",
+    "payload": {
+     "en": "Up to 10 troops (utility fit)",
+     "id": "Hingga 10 pasukan (konfigurasi utilitas)"
+    },
+    "radar": {
+     "en": "L3 HELRAS dipping sonar, search radar",
+     "id": "Sonar celup L3 HELRAS, radar pencari"
+    }
    },
    "key": [
     "speed",
-    "range"
+    "range",
+    "radar"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
    "image": "./assets/equipment/panther.jpg",
    "imageCredit": "Hindrawan (Puspenerbal TNI-AL) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Navy_Eurocopter_AS565_Panther.jpg",
-   "imageAlt": "AS565 MBe Panther"
+   "imageAlt": "AS565 MBe Panther",
+   "rotor": {
+    "cls": "asw",
+    "model": "panther",
+    "liv": "navy",
+    "maxKmh": 306,
+    "rangeKm": 827,
+    "ceilingM": 5865,
+    "pax": 10,
+    "crew": "2–4",
+    "radar": "asw",
+    "radarName": "Dipping sonar + search radar",
+    "torpedo": "A244/S",
+    "cm": false,
+    "blades": 4,
+    "engines": 2,
+    "tail": "fenestron"
+   }
   },
   {
    "id": "scaneagle",
@@ -2197,21 +2233,60 @@
    "summary_en": "Army Aviation's most potent strike asset: eight AH-64Es with Longbow radar, Hellfire missiles and Hydra rockets, all delivered.",
    "summary_id": "Aset serang paling kuat Penerbad: delapan AH-64E dengan radar Longbow, rudal Hellfire, dan roket Hydra, semuanya telah diterima.",
    "specs": {
-    "speed": "~290 km/h (max)",
-    "range": "~480 km",
-    "crew": "2",
-    "armament": "30 mm M230 chain gun, AGM-114 Hellfire, Hydra 70 rockets"
+    "speed": {
+     "en": "293 km/h max · 265 km/h cruise",
+     "id": "293 km/jam maks. · 265 km/jam jelajah"
+    },
+    "range": {
+     "en": "476 km (with Longbow mast)",
+     "id": "476 km (dengan tiang Longbow)"
+    },
+    "crew": "2 (pilot + co-pilot/gunner)",
+    "armament": {
+     "en": "30 mm M230 chain gun, AGM-114 Hellfire ATGM, Hydra 70 rockets",
+     "id": "Meriam rantai 30 mm M230, rudal antitank AGM-114 Hellfire, roket Hydra 70"
+    },
+    "ceiling": "6,100 m (20,000 ft)",
+    "radar": {
+     "en": "AN/APG-78 Longbow fire-control radar (4 sets in 2012 FMS notice); M-TADS/PNVS EO/IR sight",
+     "id": "Radar kendali tembak AN/APG-78 Longbow (4 set dalam notifikasi FMS 2012); bidik EO/IR M-TADS/PNVS"
+    },
+    "defence": {
+     "en": "CMWS missile warning, flares & chaff, RWR",
+     "id": "Peringatan rudal CMWS, flare & chaff, RWR"
+    }
    },
    "key": [
     "speed",
-    "crew",
+    "radar",
     "armament"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
    "image": "./assets/equipment/apache.jpg",
    "imageCredit": "TNI-AD / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Helikopter_AH-64E_Apache_Guardian_TNI_AD_1.jpg",
-   "imageAlt": "AH-64E Apache Guardian"
+   "imageAlt": "AH-64E Apache Guardian",
+   "rotor": {
+    "cls": "attack",
+    "model": "apache",
+    "liv": "armyDark",
+    "maxKmh": 293,
+    "cruiseKmh": 265,
+    "rangeKm": 476,
+    "ceilingM": 6100,
+    "pax": 0,
+    "crew": "2",
+    "radar": "fcr",
+    "radarName": "AN/APG-78 Longbow FCR",
+    "eo": "M-TADS/PNVS",
+    "atgm": "AGM-114 Hellfire",
+    "rockets": "Hydra 70",
+    "gun": "30 mm M230",
+    "cm": true,
+    "blades": 4,
+    "engines": 2,
+    "tail": "rotor"
+   }
   },
   {
    "id": "mi-35",
@@ -2233,19 +2308,63 @@
    "summary_en": "Russian gunships with a twin 30 mm cannon, rockets and Ataka anti-tank missiles, complementing the AH-64E.",
    "summary_id": "Helikopter serbu Rusia dengan kanon ganda 30 mm, roket, dan rudal antitank Ataka, melengkapi AH-64E.",
    "specs": {
-    "speed": "~310 km/h (max)",
+    "speed": {
+     "en": "320 km/h max · 270 km/h cruise",
+     "id": "320 km/jam maks. · 270 km/jam jelajah"
+    },
     "crew": "2–3",
-    "payload": "8 troops"
+    "payload": {
+     "en": "8 troops in cabin (gunship-transport)",
+     "id": "8 pasukan di kabin (heli serang-angkut)"
+    },
+    "range": {
+     "en": "450 km",
+     "id": "450 km"
+    },
+    "ceiling": "5,750 m (18,860 ft)",
+    "radar": {
+     "en": "Day/night optical & guidance sight (no radar)",
+     "id": "Bidik optik & pemandu siang/malam (tanpa radar)"
+    },
+    "armament": {
+     "en": "30 mm GSh-30K twin cannon, 9M114 Shturm-V / 9M120 Ataka-V ATGM, S-8 80 mm rocket pods",
+     "id": "Kanon ganda 30 mm GSh-30K, rudal antitank 9M114 Shturm-V / 9M120 Ataka-V, peluncur roket S-8 80 mm"
+    },
+    "defence": {
+     "en": "Armoured cockpit, flare dispensers",
+     "id": "Kokpit lapis baja, pelontar flare"
+    }
    },
    "key": [
     "speed",
-    "crew"
+    "payload",
+    "armament"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
    "image": "./assets/equipment/mi-35.jpg",
    "imageCredit": "PK-REN / Wikimedia Commons (CC BY-SA 2.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_Mil_Mi-35P_Hind-E;_@SRG_2018_(31333942438).jpg",
-   "imageAlt": "Mi-35P / Mi-35M"
+   "imageAlt": "Mi-35P / Mi-35M",
+   "rotor": {
+    "cls": "attack",
+    "model": "mi35",
+    "liv": "camo",
+    "maxKmh": 320,
+    "cruiseKmh": 270,
+    "rangeKm": 450,
+    "ceilingM": 5750,
+    "pax": 8,
+    "crew": "2–3",
+    "radar": "eo",
+    "radarName": "Day/night sight (no radar)",
+    "atgm": "9M114 Shturm-V / 9M120 Ataka-V",
+    "rockets": "S-8 80 mm",
+    "gun": "30 mm GSh-30K",
+    "cm": true,
+    "blades": 5,
+    "engines": 2,
+    "tail": "rotor"
+   }
   },
   {
    "id": "mi-17",
@@ -2267,19 +2386,58 @@
    "summary_en": "Army Aviation's heavy lifters for Papua and disaster relief; two more were delivered in July 2026, while one was lost in November 2026.",
    "summary_id": "Helikopter angkut berat Penerbad untuk Papua dan bantuan bencana; dua unit tambahan tiba Juli 2026, sementara satu unit jatuh pada November 2026.",
    "specs": {
-    "speed": "~250 km/h (max)",
-    "payload": "up to 36 troops",
-    "crew": "3"
+    "speed": {
+     "en": "250 km/h max · 230 km/h cruise",
+     "id": "250 km/jam maks. · 230 km/jam jelajah"
+    },
+    "payload": {
+     "en": "24 troops seated (up to 36 with extra seats) · 4,000 kg internal",
+     "id": "24 pasukan duduk (hingga 36 dengan kursi tambahan) · 4.000 kg di kabin"
+    },
+    "crew": "3",
+    "range": {
+     "en": "580 km (main tanks) · 1,065 km with aux tanks",
+     "id": "580 km (tangki utama) · 1.065 km dengan tangki tambahan"
+    },
+    "ceiling": "6,000 m (19,700 ft)",
+    "radar": {
+     "en": "Weather radar",
+     "id": "Radar cuaca"
+    },
+    "defence": {
+     "en": "Flare dispensers, armour panels",
+     "id": "Pelontar flare, panel lapis baja"
+    }
    },
    "key": [
     "payload",
-    "speed"
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
    "image": "./assets/equipment/mi-17.jpg",
    "imageCredit": "Pusat Pendidikan Pusat Penerbangan Angkatan Darat / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_Aviation_Mi-17V-5.jpg",
-   "imageAlt": "Mi-17V-5"
+   "imageAlt": "Mi-17V-5",
+   "rotor": {
+    "cls": "transport",
+    "model": "mi17",
+    "liv": "army",
+    "maxKmh": 250,
+    "cruiseKmh": 230,
+    "rangeKm": 580,
+    "ceilingM": 6000,
+    "pax": 24,
+    "paxMax": 36,
+    "crew": "3",
+    "radar": "wx",
+    "radarName": "Weather radar",
+    "cm": true,
+    "blades": 5,
+    "engines": 2,
+    "tail": "rotor",
+    "ramp": true
+   }
   },
   {
    "id": "bell-412",
@@ -2301,19 +2459,48 @@
    "summary_en": "The TNI's workhorse utility helicopter, licence-built by PTDI; air-assault versions carry machine guns or miniguns.",
    "summary_id": "Helikopter serbaguna andalan TNI, dibuat berlisensi oleh PTDI; versi serbu udara membawa senapan mesin atau minigun.",
    "specs": {
-    "speed": "~226 km/h (cruise)",
-    "payload": "13 troops",
-    "crew": "2"
+    "speed": {
+     "en": "260 km/h max · 226 km/h cruise",
+     "id": "260 km/jam maks. · 226 km/jam jelajah"
+    },
+    "payload": {
+     "en": "13 troops",
+     "id": "13 pasukan"
+    },
+    "crew": "2",
+    "range": {
+     "en": "~745 km (standard fuel, 412EP)",
+     "id": "~745 km (bahan bakar standar, 412EP)"
+    },
+    "ceiling": "6,100 m (20,000 ft)"
    },
    "key": [
     "payload",
-    "speed"
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
    "image": "./assets/equipment/bell-412.jpg",
    "imageCredit": "Kodam XVII Cenderawasih / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Bell_412_EP_Penerbad_TNI_AD.jpg",
-   "imageAlt": "Bell 412 (NBell-412)"
+   "imageAlt": "Bell 412 (NBell-412)",
+   "rotor": {
+    "cls": "utility",
+    "model": "bell412",
+    "liv": "army",
+    "maxKmh": 260,
+    "cruiseKmh": 226,
+    "rangeKm": 745,
+    "ceilingM": 6100,
+    "pax": 13,
+    "crew": "2",
+    "radar": "none",
+    "radarName": "No radar",
+    "cm": false,
+    "blades": 4,
+    "engines": 2,
+    "tail": "rotor"
+   }
   },
   {
    "id": "fennec",
@@ -2335,17 +2522,58 @@
    "summary_en": "Light helicopters armed with rocket and gun pods, replacing the ageing NBO-105 (about 12 Army and 8 Navy Bo 105s remain).",
    "summary_id": "Helikopter ringan bersenjata roket dan pod senapan, menggantikan NBO-105 yang menua (sekitar 12 TNI AD dan 8 TNI AL masih aktif).",
    "specs": {
-    "speed": "~245 km/h (max)",
-    "crew": "2"
+    "speed": {
+     "en": "287 km/h max (Vne) · 245 km/h cruise",
+     "id": "287 km/jam maks. (Vne) · 245 km/jam jelajah"
+    },
+    "crew": "2",
+    "range": {
+     "en": "662 km",
+     "id": "662 km"
+    },
+    "ceiling": "4,600 m (15,100 ft)",
+    "payload": {
+     "en": "Up to 5 passengers (unarmed fit)",
+     "id": "Hingga 5 penumpang (konfigurasi tanpa senjata)"
+    },
+    "radar": {
+     "en": "No radar; day/night optics",
+     "id": "Tanpa radar; optik siang/malam"
+    },
+    "armament": {
+     "en": "12.7 mm FN HMP400 gun pods, 70 mm rocket pods",
+     "id": "Pod senapan 12,7 mm FN HMP400, peluncur roket 70 mm"
+    }
    },
    "key": [
-    "speed"
+    "speed",
+    "range",
+    "armament"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
    "image": "./assets/equipment/fennec.jpg",
    "imageCredit": "Arturedo / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:AS_550_Fennec_TNI_AD.jpg",
-   "imageAlt": "AS550 / AS555 Fennec"
+   "imageAlt": "AS550 / AS555 Fennec",
+   "rotor": {
+    "cls": "attack",
+    "model": "fennec",
+    "liv": "army",
+    "maxKmh": 287,
+    "cruiseKmh": 245,
+    "rangeKm": 662,
+    "ceilingM": 4600,
+    "pax": 0,
+    "crew": "2",
+    "radar": "eo",
+    "radarName": "Day/night optics (no radar)",
+    "rockets": "70 mm rockets",
+    "gun": "12.7 mm HMP400 pod",
+    "cm": false,
+    "blades": 3,
+    "engines": 1,
+    "tail": "rotor"
+   }
   },
   {
    "id": "black-hawk",
@@ -2367,20 +2595,55 @@
    "summary_en": "The Ministry of Defence, PTDI and Sikorsky signed contracts in 2023 for 24 S-70Ms, later trimmed to 22. No deliveries had been reported as of December 2026.",
    "summary_id": "Kemhan, PTDI, dan Sikorsky meneken kontrak pada 2023 untuk 24 S-70M, kemudian dikurangi menjadi 22. Belum ada pengiriman yang dilaporkan per Desember 2026.",
    "specs": {
-    "speed": "~280 km/h (cruise)",
-    "payload": "11 troops",
-    "crew": "2–4"
+    "speed": {
+     "en": "294 km/h max · 282 km/h cruise",
+     "id": "294 km/jam maks. · 282 km/jam jelajah"
+    },
+    "payload": {
+     "en": "11 troops seated (14 high-density)",
+     "id": "11 pasukan duduk (14 kepadatan tinggi)"
+    },
+    "crew": "2–4",
+    "range": {
+     "en": "590 km",
+     "id": "590 km"
+    },
+    "ceiling": "5,800 m (19,000 ft)",
+    "defence": {
+     "en": "Flare & chaff dispensers (as fitted)",
+     "id": "Pelontar flare & chaff (sesuai konfigurasi)"
+    }
    },
    "key": [
     "payload",
-    "speed"
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
    "context": true,
    "image": "./assets/equipment/black-hawk.jpg",
    "imageCredit": "mpan / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Sikorsky_S-70i_(Polish_Police,_SN-71XP).jpg",
-   "imageAlt": "S-70M Black Hawk"
+   "imageAlt": "S-70M Black Hawk",
+   "rotor": {
+    "cls": "utility",
+    "model": "blackhawk",
+    "liv": "armyDark",
+    "maxKmh": 294,
+    "cruiseKmh": 282,
+    "rangeKm": 590,
+    "ceilingM": 5800,
+    "pax": 11,
+    "paxMax": 14,
+    "crew": "2–4",
+    "radar": "none",
+    "radarName": "FLIR / NVG (no radar)",
+    "cm": true,
+    "gun": "Door guns (as fitted)",
+    "blades": 4,
+    "engines": 2,
+    "tail": "rotor"
+   }
   },
   {
    "id": "nasams",
@@ -3735,19 +3998,57 @@
    "summary_en": "Twelve CSAR and two VIP Caracals, assembled with PTDI; used for combat rescue, troop lift and water-bombing from KRI Sriwijaya.",
    "summary_id": "Dua belas Caracal CSAR dan dua VIP, dirakit bersama PTDI; dipakai untuk SAR tempur, angkut pasukan, dan pemadaman dari KRI Sriwijaya.",
    "specs": {
-    "speed": "~260 km/h (cruise)",
-    "payload": "up to 28 troops",
-    "crew": "2–3"
+    "speed": {
+     "en": "324 km/h max · 262 km/h cruise",
+     "id": "324 km/jam maks. · 262 km/jam jelajah"
+    },
+    "payload": {
+     "en": "28 troops + 1 chief of stick · 5,670 kg payload",
+     "id": "28 pasukan + 1 komandan regu · muatan 5.670 kg"
+    },
+    "crew": "2–3",
+    "range": {
+     "en": "920 km · 1,253 km ferry",
+     "id": "920 km · feri 1.253 km"
+    },
+    "ceiling": "6,095 m (20,000 ft)",
+    "radar": {
+     "en": "Weather radar, FLIR turret",
+     "id": "Radar cuaca, turet FLIR"
+    },
+    "defence": {
+     "en": "Missile warning, flares & chaff",
+     "id": "Peringatan rudal, flare & chaff"
+    }
    },
    "key": [
     "payload",
-    "speed"
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/h225m.jpg",
    "imageCredit": "Dispenau / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:H225M_HT-7206_Nagari_Sungai_Limau_191225_(4).jpg",
-   "imageAlt": "H225M Caracal"
+   "imageAlt": "H225M Caracal",
+   "rotor": {
+    "cls": "transport",
+    "model": "h225m",
+    "liv": "afCamo",
+    "maxKmh": 324,
+    "cruiseKmh": 262,
+    "rangeKm": 920,
+    "ceilingM": 6095,
+    "pax": 28,
+    "crew": "2–3",
+    "radar": "wx",
+    "radarName": "Weather radar + FLIR",
+    "cm": true,
+    "blades": 5,
+    "engines": 2,
+    "tail": "rotor",
+    "sponson": true
+   }
   },
   {
    "id": "super-puma",
@@ -3769,18 +4070,53 @@
    "summary_en": "Licence-built Super Pumas for transport and VIP duties; AW189s on order will join them.",
    "summary_id": "Super Puma berlisensi untuk tugas angkut dan VIP; AW189 yang dipesan akan bergabung.",
    "specs": {
-    "speed": "~260 km/h (cruise)",
-    "payload": "~20 troops"
+    "speed": {
+     "en": "277 km/h max cruise · 256 km/h normal cruise (AS332 L1)",
+     "id": "277 km/jam jelajah maks. · 256 km/jam jelajah normal (AS332 L1)"
+    },
+    "payload": {
+     "en": "24 passengers / troops",
+     "id": "24 penumpang / pasukan"
+    },
+    "range": {
+     "en": "~830 km (full tanks)",
+     "id": "~830 km (tangki penuh)"
+    },
+    "ceiling": "4,200 m (13,780 ft)",
+    "crew": "2",
+    "radar": {
+     "en": "Weather radar",
+     "id": "Radar cuaca"
+    }
    },
    "key": [
     "payload",
-    "speed"
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/super-puma.jpg",
    "imageCredit": "Museum Pusat TNI AU Dirgantara Mandala, Yogyakarta, Indonesia / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:NAS-332-Super-Puma.jpg",
-   "imageAlt": "NAS 332 Super Puma"
+   "imageAlt": "NAS 332 Super Puma",
+   "rotor": {
+    "cls": "transport",
+    "model": "puma",
+    "liv": "afGrey",
+    "maxKmh": 277,
+    "cruiseKmh": 256,
+    "rangeKm": 832,
+    "ceilingM": 4200,
+    "pax": 24,
+    "crew": "2",
+    "radar": "wx",
+    "radarName": "Weather radar",
+    "cm": false,
+    "blades": 4,
+    "engines": 2,
+    "tail": "rotor",
+    "sponson": true
+   }
   },
   {
    "id": "aw189",
@@ -3802,18 +4138,53 @@
    "summary_en": "Six AW189s are on order for transport and VIP use; a single AW101 VIP helicopter is already in service.",
    "summary_id": "Enam AW189 dipesan untuk angkut dan VIP; satu helikopter VIP AW101 sudah beroperasi.",
    "specs": {
-    "speed": "~280 km/h (cruise)",
-    "payload": "~16 passengers"
+    "speed": {
+     "en": "313 km/h max · 267–278 km/h cruise",
+     "id": "313 km/jam maks. · 267–278 km/jam jelajah"
+    },
+    "payload": {
+     "en": "Up to 19 passengers (AW189); AW101 seats up to 30 troops",
+     "id": "Hingga 19 penumpang (AW189); AW101 hingga 30 pasukan"
+    },
+    "range": {
+     "en": "370–907 km (fuel fit)",
+     "id": "370–907 km (tergantung tangki)"
+    },
+    "ceiling": "3,000 m (10,000 ft, listed)",
+    "crew": "2",
+    "radar": {
+     "en": "Weather radar",
+     "id": "Radar cuaca"
+    }
    },
    "key": [
-    "payload"
+    "payload",
+    "speed",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "context": true,
    "image": "./assets/equipment/aw189.jpg",
    "imageCredit": "Niels Johannes / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:G-MCGW_AgustaWestland_AW189_Irish_Sea_2018.jpg",
-   "imageAlt": "Leonardo AW189 / AW101"
+   "imageAlt": "Leonardo AW189 / AW101",
+   "rotor": {
+    "cls": "utility",
+    "model": "aw189",
+    "liv": "vip",
+    "maxKmh": 313,
+    "cruiseKmh": 278,
+    "rangeKm": 907,
+    "ceilingM": 3000,
+    "pax": 19,
+    "crew": "2",
+    "radar": "wx",
+    "radarName": "Weather radar",
+    "cm": false,
+    "blades": 5,
+    "engines": 2,
+    "tail": "rotor"
+   }
   },
   {
    "id": "kt-1b",
@@ -3976,17 +4347,47 @@
    "summary_en": "EC120Bs train helicopter pilots at Kalijati; four H145s ordered in 2024 will add advanced training and light SAR.",
    "summary_id": "EC120B melatih pilot helikopter di Kalijati; empat H145 yang dipesan pada 2024 akan menambah latihan lanjut dan SAR ringan.",
    "specs": {
-    "speed": "~220 km/h (cruise)",
-    "crew": "2"
+    "speed": {
+     "en": "226 km/h max cruise (EC120B)",
+     "id": "226 km/jam jelajah maks. (EC120B)"
+    },
+    "crew": "2",
+    "range": {
+     "en": "727 km (EC120B) · 650 km (H145)",
+     "id": "727 km (EC120B) · 650 km (H145)"
+    },
+    "ceiling": "5,180 m (EC120B) · 6,096 m (H145)",
+    "payload": {
+     "en": "4 passengers (EC120B) · up to 10 (H145)",
+     "id": "4 penumpang (EC120B) · hingga 10 (H145)"
+    }
    },
    "key": [
-    "speed"
+    "speed",
+    "payload",
+    "range"
    ],
    "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "image": "./assets/equipment/ec120.jpg",
    "imageCredit": "TNI Angkatan Udara / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:EC120_Colibri_TNI_Angkatan_Udara._Skadron_Udara_7.jpg",
-   "imageAlt": "EC120B Colibri & H145"
+   "imageAlt": "EC120B Colibri & H145",
+   "rotor": {
+    "cls": "trainer",
+    "model": "ec120",
+    "liv": "trainer",
+    "cruiseKmh": 226,
+    "rangeKm": 727,
+    "ceilingM": 5180,
+    "pax": 4,
+    "crew": "2",
+    "radar": "none",
+    "radarName": "No radar",
+    "cm": false,
+    "blades": 3,
+    "engines": 1,
+    "tail": "fenestron"
+   }
   },
   {
    "id": "pc-21",
@@ -4230,5 +4631,7 @@
   }
  ],
  "flight_note_en": "Aircraft performance figures are publicly documented manufacturer / reference values (max vs cruise marked); they vary with load, altitude and variant.",
- "flight_note_id": "Angka performa pesawat berasal dari data publik produsen / referensi (maksimum dan jelajah ditandai); nilainya bervariasi menurut muatan, ketinggian, dan varian."
+ "flight_note_id": "Angka performa pesawat berasal dari data publik produsen / referensi (maksimum dan jelajah ditandai); nilainya bervariasi menurut muatan, ketinggian, dan varian.",
+ "rotor_note_en": "Helicopter Compare figures: manufacturer data, Jane's and Wikipedia specification tables (Mi-17V-5: Rosoboronexport; AH-64E sensors: 2012 DSCA notice). Troop counts are standard listed seating.",
+ "rotor_note_id": "Angka perbandingan helikopter: data pabrikan, Jane's dan tabel spesifikasi Wikipedia (Mi-17V-5: Rosoboronexport; sensor AH-64E: notifikasi DSCA 2012). Jumlah pasukan adalah kursi standar tercatat."
 }

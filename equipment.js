@@ -308,6 +308,8 @@
     document.addEventListener("click", function (e) {
       var el;
       if ((el = e.target.closest("[data-df]"))) { dfAction(el); return; }
+      if ((el = e.target.closest("[data-hf]"))) { hfAction(el); return; }
+      if ((el = e.target.closest("[data-hfsel]"))) { hfSelect(+el.getAttribute("data-hfsel")); return; }
       if ((el = e.target.closest("[data-dfsel]"))) { dfSelect(+el.getAttribute("data-dfsel")); return; }
       if ((el = e.target.closest("[data-eqbranch]"))) { state.branch = el.getAttribute("data-eqbranch"); setGroup("[data-eqbranch]", "data-eqbranch", state.branch); render(); return; }
       if ((el = e.target.closest("[data-cat]"))) { state.cat = el.getAttribute("data-cat"); render(); return; }
@@ -538,6 +540,7 @@
     var wrap = $("df-wrap");
     if (!wrap) return;
     var sel = state.cmp.map(byId);
+    if (sel.length >= 2 && sel.every(isHeli)) { dfStop(); df.key = ""; hfRender(wrap, sel); return; }
     if (sel.length < 2 || !sel.every(isPlane)) { dfStop(); wrap.innerHTML = ""; wrap.hidden = true; df.key = ""; return; }
     var key = state.cmp.join("|");
     if (key !== df.key) { df.key = key; df.pair = [0, 1]; df.swap = false; df.sel = -1; df.eng = null; df.parts = []; df.tracers = []; df.nextAuto = df.t + 1.4; df.attacker = 0;
@@ -604,6 +607,7 @@
   }
   function dfHalt() { if (df.raf) window.cancelAnimationFrame(df.raf); df.raf = 0; }
   function dfStop() {
+    hfStop();
     dfHalt(); df.live = false;
     if (df.ro) { df.ro.disconnect(); df.ro = null; }
     if (df.cv) df.cv.removeEventListener("click", dfCanvasClick);
@@ -1160,6 +1164,659 @@
   document.addEventListener("keydown", function (e) {
     var el = e.target && e.target.closest && e.target.closest("[data-dfsel]");
     if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); dfSelect(+el.getAttribute("data-dfsel")); }
+  });
+
+
+  /* ================= Top-down helicopter view (helicopters only) ================= */
+  var HFT = {
+    en: { hfEbA: "Top-down view · Spec-driven helicopter duel", hfEbT: "Top-down view · Air-assault troop lift", hfEbM: "Top-down view · Insertion with gunship overwatch",
+      hfModeA: "Attack vs attack", hfModeT: "Troop-lift comparison", hfModeM: "Gunship overwatch + troop insertion",
+      hfDeploy: "Replay / Deploy", hfTroopsL: "Troops", hfSensL: "Sensors", hfSpeedL: "Speed", hfRangeL: "Range", hfCeilL: "Ceiling", hfArmL: "Armament",
+      hfHintA: "Speed, agility, sensor lock time, ATGMs, rockets, guns and flares all come from each helicopter's listed specs. Tap a helicopter to highlight its sensor envelope.",
+      hfHintT: "Each helicopter flies in, flares onto its landing zone and unloads its exact listed troop capacity into a 360° defensive perimeter. Tap Replay / Deploy to run it again.",
+      hfHintM: "The gunship flies overwatch with its listed sensor and weapons while the transport inserts its exact listed troop capacity into a defensive perimeter.",
+      hfNote: "Spec-based visual illustration of listed figures — not a real-world combat or mission prediction.",
+      hfAria: "Animated top-down helicopter comparison over a plain field: {a} (1) and {b} (2).",
+      hfTroops: "{n} troops", hfTroopsMax: "{n} troops (max {m})", hfCabin: "{n} in cabin", hfUn: "Unarmed",
+      hfDeployed: "{n} troops deployed", hfDis: "{c}/{n} troops out",
+      eTroops: "+Troops", eAtgm: "+ATGM", eSonar: "+Sonar", eRadarH: "+Radar", eFcr: "+FCR",
+      hfIn: "Inbound to LZ — {a} {na} troops vs {b} {nb} troops", hfLand: "Flare & touchdown — rotor downwash on the LZ",
+      hfDis2: "Troops dismounting — {a} {ca}/{na} · {b} {cb}/{nb}", hfSet: "360° perimeter set — {a} {na} vs {b} {nb} troops", hfSetD: "Perimeter set — {w} lands {d} more troops ({a} {na} vs {b} {nb})",
+      hfMIn: "{t} inbound to LZ — {g} flying overwatch", hfMFlr: "{t} pops flares on approach — {g} scanning the treeline",
+      hfMTrk: "{g} {s} tracking hostile armour near the LZ", hfMLock: "{g} {s} lock on hostile armour", hfMAtgm: "{g} fires {m} — threat neutralised",
+      hfMRkt: "{g} rocket salvo — {m} on the threat", hfMGun: "{g} {m} pass on the threat", hfMDis: "{t} touchdown — {c}/{n} troops dismounting", hfMSet: "Perimeter set: {n} troops · {g} holds overwatch",
+      hfAIdle: "Low-level merge · {a} {ra} vs {b} {rb}", hfATrk: "{a} {s} tracking {b}", hfALock: "{a} {s} lock on {b}",
+      hfAAtgm: "{a} fires {m}", hfARkt: "{a} rocket salvo — {m}", hfAGun: "{a} {m} burst at {b}", hfAFlr: "{b} pops flares & chaff", hfAEv: "{b} no flares listed — jinks hard to evade", hfAEv2: "{b} breaks hard and drops behind terrain",
+      hfADec: "{m} decoyed by {b} flares", hfAMiss: "{b} masks behind terrain — shot misses",
+      sFcr: "Longbow FCR", sEo: "EO sight", sWx: "weather radar", sAsw: "sonar/radar", sNone: "visual" },
+    id: { hfEbA: "Tampak atas · Duel helikopter berbasis spesifikasi", hfEbT: "Tampak atas · Angkut pasukan serbu udara", hfEbM: "Tampak atas · Penyisipan pasukan dengan kawalan heli serang",
+      hfModeA: "Serang vs serang", hfModeT: "Perbandingan daya angkut pasukan", hfModeM: "Kawalan heli serang + penyisipan pasukan",
+      hfDeploy: "Ulangi / Turunkan", hfTroopsL: "Pasukan", hfSensL: "Sensor", hfSpeedL: "Kecepatan", hfRangeL: "Jangkauan", hfCeilL: "Plafon", hfArmL: "Senjata",
+      hfHintA: "Kecepatan, kelincahan, waktu kunci sensor, rudal antitank, roket, senjata, dan flare semuanya berasal dari spesifikasi tercatat tiap helikopter. Ketuk helikopter untuk menyorot jangkauan sensornya.",
+      hfHintT: "Setiap helikopter terbang masuk, mendarat di zona pendaratan, lalu menurunkan jumlah pasukan sesuai kapasitas tercatat ke perimeter pertahanan 360°. Ketuk Ulangi / Turunkan untuk memutar lagi.",
+      hfHintM: "Heli serang mengawal dengan sensor dan senjata tercatatnya sementara heli angkut menurunkan pasukan sesuai kapasitas tercatat ke perimeter pertahanan.",
+      hfNote: "Ilustrasi visual berbasis spesifikasi tercatat — bukan prediksi pertempuran atau misi nyata.",
+      hfAria: "Animasi perbandingan helikopter tampak atas di atas padang rumput: {a} (1) dan {b} (2).",
+      hfTroops: "{n} pasukan", hfTroopsMax: "{n} pasukan (maks. {m})", hfCabin: "{n} di kabin", hfUn: "Tak bersenjata",
+      hfDeployed: "{n} prajurit turun", hfDis: "{c}/{n} prajurit keluar",
+      eTroops: "+Pasukan", eAtgm: "+ATGM", eSonar: "+Sonar", eRadarH: "+Radar", eFcr: "+FCR",
+      hfIn: "Menuju LZ — {a} {na} pasukan vs {b} {nb} pasukan", hfLand: "Mengerem & mendarat — embusan rotor di LZ",
+      hfDis2: "Pasukan turun — {a} {ca}/{na} · {b} {cb}/{nb}", hfSet: "Perimeter 360° terbentuk — {a} {na} vs {b} {nb} pasukan", hfSetD: "Perimeter terbentuk — {w} menurunkan {d} pasukan lebih banyak ({a} {na} vs {b} {nb})",
+      hfMIn: "{t} menuju LZ — {g} mengawal dari udara", hfMFlr: "{t} melepas flare saat mendekat — {g} memindai tepi hutan",
+      hfMTrk: "{g} {s} melacak kendaraan lapis baja musuh dekat LZ", hfMLock: "{g} {s} mengunci kendaraan lapis baja musuh", hfMAtgm: "{g} menembakkan {m} — ancaman dinetralkan",
+      hfMRkt: "{g} salvo roket — {m} ke sasaran", hfMGun: "{g} menembakkan {m} ke sasaran", hfMDis: "{t} mendarat — {c}/{n} pasukan turun", hfMSet: "Perimeter terbentuk: {n} pasukan · {g} tetap mengawal",
+      hfAIdle: "Berpapasan rendah · {a} {ra} vs {b} {rb}", hfATrk: "{a} {s} melacak {b}", hfALock: "{a} {s} mengunci {b}",
+      hfAAtgm: "{a} menembakkan {m}", hfARkt: "{a} salvo roket — {m}", hfAGun: "{a} menembakkan {m} ke {b}", hfAFlr: "{b} melepas flare & chaff", hfAEv: "{b} tanpa flare tercatat — bermanuver tajam menghindar", hfAEv2: "{b} bermanuver tajam dan turun di balik medan",
+      hfADec: "{m} terkecoh flare {b}", hfAMiss: "{b} berlindung di balik medan — tembakan meleset",
+      sFcr: "FCR Longbow", sEo: "bidik EO", sWx: "radar cuaca", sAsw: "sonar/radar", sNone: "visual" }
+  };
+  Object.keys(HFT).forEach(function (l) { Object.keys(HFT[l]).forEach(function (k) { T[l][k] = HFT[l][k]; }); });
+  var HSHORT = { "apache": "Apache", "mi-35": "Mi-35P", "mi-17": "Mi-17", "bell-412": "Bell 412", "fennec": "Fennec", "black-hawk": "Black Hawk", "h225m": "Caracal", "super-puma": "Super Puma", "aw189": "AW189", "panther": "Panther", "ec120": "EC120" };
+  // top-down model geometry (nose at y=-50, tail at y=+46): fw fuselage half-width, ce cabin end, bw boom half-width, rr rotor radius, ry hub, nw engine cowl half-width
+  var HM = {
+    apache: { fw: 5, ce: 12, bw: 2.6, can: "tandem", wg: 18, wy: -6, py: [[-17, "rkt"], [-11.5, "atgm"], [11.5, "atgm"], [17, "rkt"]], side: 1, nw: 3.2, rr: 41, ry: -10, st: 9, tail: "rotor", nose: "ball", mast: 1 },
+    mi35: { fw: 7.2, ce: 16, bw: 2.8, can: "tandem", wg: 20, wy: -2, py: [[-19, "atgm"], [-14.5, "rkt"], [-9.5, "rkt"], [9.5, "rkt"], [14.5, "rkt"], [19, "atgm"]], nw: 5, rr: 48, ry: -6, st: 9, tail: "rotor", nose: "gun" },
+    fennec: { fw: 7, ce: 4, bw: 1.8, can: "bubble", wg: 11, wy: -10, py: [[-11, "rkt"], [11, "gun"]], nw: 3.6, rr: 44, ry: -14, st: 7.5, tail: "rotor" },
+    mi17: { fw: 10, ce: 22, bw: 3.4, can: "wide", nw: 6.5, rr: 50, ry: -8, st: 8, tail: "rotor", ramp: 1, nose: "wx" },
+    h225m: { fw: 9.8, ce: 18, bw: 3.2, can: "wide", sp: 1, nw: 6, rr: 46, ry: -8, st: 9, tail: "rotor", nose: "wx", flir: 1 },
+    puma: { fw: 9.4, ce: 18, bw: 3.1, can: "wide", sp: 1, nw: 5.8, rr: 46, ry: -8, st: 9, tail: "rotor", nose: "wx" },
+    blackhawk: { fw: 8.4, ce: 14, bw: 2.8, can: "wide", nw: 5.4, rr: 45, ry: -10, st: 11, tail: "rotor", flir: 1 },
+    bell412: { fw: 7.8, ce: 12, bw: 2.6, can: "wide", nw: 4.8, rr: 44, ry: -12, st: 8, tail: "rotor" },
+    aw189: { fw: 8.8, ce: 14, bw: 2.8, can: "wide", sp: 1, nw: 5.4, rr: 45, ry: -10, st: 8, tail: "rotor", nose: "wx" },
+    panther: { fw: 7.4, ce: 10, bw: 2.4, can: "wide", wg: 10, wy: -4, py: [[10, "torp"]], nw: 4.6, rr: 40, ry: -12, st: 6, tail: "fen", nose: "wx" },
+    ec120: { fw: 6.6, ce: 6, bw: 2, can: "bubble", nw: 3.6, rr: 40, ry: -14, st: 6, tail: "fen" }
+  };
+  var HLIV = {
+    armyDark: { a: "#6A7458", b: "#454E39", c: "#272D21", seam: "rgba(0,0,0,.32)", rim: "rgba(10,14,8,.8)" },
+    army: { a: "#86905E", b: "#5E683F", c: "#373E26", seam: "rgba(0,0,0,.3)", rim: "rgba(12,16,8,.8)" },
+    camo: { a: "#8E8A5E", b: "#64653F", c: "#383A24", seam: "rgba(0,0,0,.3)", rim: "rgba(12,16,8,.8)", camo: ["#2F3A22", "#9C8B5C", "#55603A"] },
+    afCamo: { a: "#97A08F", b: "#69745F", c: "#3E473A", seam: "rgba(0,0,0,.28)", rim: "rgba(12,16,12,.8)", camo: ["#4A5546", "#A5AC9C"] },
+    afGrey: { a: "#D4D9DE", b: "#A3ACB4", c: "#68717A", seam: "rgba(0,0,0,.22)", rim: "rgba(20,26,32,.75)" },
+    vip: { a: "#FFFFFF", b: "#E3E8EE", c: "#A9B4C1", seam: "rgba(0,0,0,.18)", rim: "rgba(20,26,40,.7)", stripe: "#1E3A8A" },
+    navy: { a: "#DADFE4", b: "#A5AFB9", c: "#606B76", seam: "rgba(0,0,0,.22)", rim: "rgba(20,26,32,.75)", stripe: "#0F2A4A" },
+    trainer: { a: "#FFFFFF", b: "#E7EAEE", c: "#AEB6BF", seam: "rgba(0,0,0,.18)", rim: "rgba(20,26,32,.7)", stripe: "#EA580C" }
+  };
+  function RT(it) { return (it && it.rotor) || {}; }
+  function isHeli(it) { return !!(it && it.rotor && HM[it.rotor.model]); }
+  function isAtk(it) { return RT(it).cls === "attack"; }
+  function hSpd(it) { var r = RT(it); return r.maxKmh || r.cruiseKmh || 220; }
+  var hf = { key: "", pair: [0, 1], swap: false, sel: -1, playing: true, raf: 0, ro: null, cv: null, ctx: null, w: 0, h: 0, dpr: 1, t: 0, T: 0, last: 0, mode: "T",
+    h: [], parts: [], tracers: [], eng: null, nextAuto: 1.2, attacker: 0, hudKey: "", reduce: false, live: false, scroll: 0, tgt: null, colW: 0, flr: [false, false] };
+  var PATHS = {};
+  function hPath(name) {
+    if (PATHS[name]) return PATHS[name];
+    var M = HM[name], fw = M.fw, ce = M.ce, bw = M.bw, p = new Path2D();
+    var nz = M.can === "tandem" ? 0.55 : 0.8;
+    p.moveTo(0, -50); p.bezierCurveTo(fw * nz, -50, fw, -50 + fw * 0.9, fw, -50 + fw * 1.7); p.lineTo(fw, ce - 6); p.quadraticCurveTo(fw, ce, bw, ce + 8);
+    p.lineTo(bw * 0.55, 44); p.quadraticCurveTo(0, 47, -bw * 0.55, 44); p.lineTo(-bw, ce + 8); p.quadraticCurveTo(-fw, ce, -fw, ce - 6);
+    p.lineTo(-fw, -50 + fw * 1.7); p.bezierCurveTo(-fw, -50 + fw * 0.9, -fw * nz, -50, 0, -50); p.closePath();
+    PATHS[name] = p; return p;
+  }
+  function hfPair() { var sel = state.cmp.map(byId), p = [sel[hf.pair[0]], sel[hf.pair[1]]]; return hf.swap ? [p[1], p[0]] : p; }
+  function sensS(it) { var r = RT(it); return r.radarName ? (lang() === "id" ? ({ "Weather radar": "Radar cuaca", "No radar": "Tanpa radar", "Weather radar + FLIR": "Radar cuaca + FLIR", "Dipping sonar + search radar": "Sonar celup + radar pencari", "FLIR / NVG (no radar)": "FLIR / NVG (tanpa radar)", "Day/night sight (no radar)": "Bidik siang/malam (tanpa radar)", "Day/night optics (no radar)": "Optik siang/malam (tanpa radar)" }[r.radarName] || r.radarName) : r.radarName) : "—"; }
+  function sensShort(it) { var r = RT(it).radar; return t(r === "fcr" ? "sFcr" : r === "eo" ? "sEo" : r === "wx" ? "sWx" : r === "asw" ? "sAsw" : "sNone"); }
+  function hSpeedS(it) { var r = RT(it); return r.maxKmh ? nf(r.maxKmh) + " " + kmh() + " " + t("dfMax") : r.cruiseKmh ? nf(r.cruiseKmh) + " " + kmh() + " " + t("dfCruise") : "—"; }
+  function troopS(it) { var r = RT(it); if (!r.pax) return "—"; if (isAtk(it)) return t("hfCabin", { n: r.pax }); return r.paxMax ? t("hfTroopsMax", { n: r.pax, m: r.paxMax }) : t("hfTroops", { n: r.pax }); }
+  function hArmS(it) { var r = RT(it), o = []; if (r.atgm) o.push(r.atgm); if (r.rockets) o.push(r.rockets); if (r.gun) o.push(lang() === "id" && r.gun === "Door guns (as fitted)" ? "Senapan pintu (sesuai konfigurasi)" : r.gun); if (r.torpedo) o.push(r.torpedo + (lang() === "id" ? " torpedo" : " torpedo")); var armed = o.length; if (r.cm) o.push(t("dfFlaresS")); if (!armed) o.unshift(t("hfUn")); return o.join(" · "); }
+  function hEdges(a, b) {
+    var ra = RT(a), rb = RT(b), out = [], gt = function (x, y) { return x != null && y != null && x > y * 1.02; };
+    if (gt(hSpd(a), hSpd(b))) out.push(t("eSpeed"));
+    if (gt(ra.rangeKm, rb.rangeKm)) out.push(t("eRange"));
+    if (gt(ra.ceilingM, rb.ceilingM)) out.push(t("eCeil"));
+    if (!isAtk(a) && gt(ra.pax || 0, isAtk(b) ? 0 : rb.pax || 0) && (ra.pax || 0) > 0) out.push(t("eTroops"));
+    var rk = { fcr: 3, asw: 2, wx: 1 };
+    if (ra.radar === "fcr" && rb.radar !== "fcr") out.push(t("eFcr")); else if (ra.radar === "asw" && rb.radar !== "asw") out.push(t("eSonar")); else if ((rk[ra.radar] || 0) > (rk[rb.radar] || 0)) out.push(t("eRadarH"));
+    if (ra.atgm && !rb.atgm) out.push(t("eAtgm"));
+    var arm = function (r) { return !!(r.atgm || r.rockets || r.gun || r.torpedo); };
+    if (arm(ra) && !arm(rb)) out.push(t("eArmed"));
+    if (ra.cm && !rb.cm) out.push(t("eCm"));
+    return out;
+  }
+  function hCallout(it, other, idx) {
+    var rows = [[t("hfSpeedL"), hSpeedS(it)], [t("hfRangeL"), RT(it).rangeKm ? nf(RT(it).rangeKm) + " km" : "—"], [t("hfCeilL"), RT(it).ceilingM ? nf(RT(it).ceilingM) + " m" : "—"], [t("hfTroopsL"), troopS(it)], [t("hfSensL"), sensS(it), 1], [t("hfArmL"), hArmS(it), 1]];
+    var on = hf.sel === idx, E2 = hEdges(it, other);
+    return '<div class="df-call df-c' + (idx + 1) + (on ? " on" : "") + '" data-hfsel="' + idx + '" role="button" tabindex="0" aria-pressed="' + on + '">' +
+      '<div class="df-call-hd"><span class="df-num" aria-hidden="true">' + (idx + 1) + '</span><div class="df-nm"><strong>' + esc(it.name) + '</strong><span>' + esc(tr(it, "role") || it.cls) + '</span></div></div>' +
+      '<div class="df-st">' + statusBadge(it) + '</div>' +
+      '<dl class="df-specs">' + rows.map(function (r) { return '<div' + (r[2] ? ' class="w"' : "") + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join("") + '</dl>' +
+      '<div class="df-leads"><span class="df-leads-h">' + esc(t("dfEdge")) + '</span>' + (E2.length ? E2.map(function (l) { return '<span class="df-edge">' + esc(l) + '</span>'; }).join("") : '<span class="df-chip muted">' + esc(t("dfNoLead")) + '</span>') + '</div></div>';
+  }
+  function playBtn(on) { return on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>' + esc(t("dfPause")) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc(t("dfPlay")); }
+  function hfRender(wrap, sel) {
+    var key = state.cmp.join("|");
+    if (key !== hf.key) { hf.key = key; hf.pair = [0, 1]; hf.swap = false; hf.sel = -1;
+      hf.reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); hf.playing = !hf.reduce; hfReset(); }
+    var p = hfPair(), na = isAtk(p[0]) + isAtk(p[1]);
+    hf.mode = na === 2 ? "A" : na === 1 ? "M" : "T";
+    var pairs = sel.length === 3 ? [[0, 1], [0, 2], [1, 2]] : [];
+    hfStop();
+    wrap.hidden = false;
+    var atk = hf.mode === "A";
+    wrap.innerHTML =
+      '<section class="df hf hf-' + hf.mode + '" aria-label="' + esc(t("hfEb" + hf.mode)) + '">' +
+      '<div class="df-head"><div class="df-ttl"><span class="df-eb">' + esc(t("hfEb" + hf.mode)) + '</span><strong>' + esc(p[0].name) + ' <i>vs</i> ' + esc(p[1].name) + '</strong><span class="df-mode' + (hf.mode === "M" ? " mix" : hf.mode === "T" ? " lift" : "") + '">' + esc(t("hfMode" + hf.mode)) + '</span></div>' +
+      (pairs.length ? '<div class="df-pairs" role="group" aria-label="' + esc(t("dfPairs")) + '">' + pairs.map(function (q) {
+        var on = q[0] === hf.pair[0] && q[1] === hf.pair[1];
+        return '<button type="button" data-hf="pair" data-hfp="' + q.join(",") + '" class="' + (on ? "on" : "") + '" aria-pressed="' + on + '">' + (q[0] + 1) + ' vs ' + (q[1] + 1) + '</button>';
+      }).join("") + '</div>' : "") +
+      '<div class="df-tools"><button type="button" class="df-btn df-fire" data-hf="fire">' + (atk ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>' + esc(t("dfEngage")) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>' + esc(t("hfDeploy"))) + '</button>' +
+      '<button type="button" class="df-btn" data-hf="play" aria-pressed="' + hf.playing + '">' + playBtn(hf.playing) + '</button>' +
+      '<button type="button" class="df-btn" data-hf="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v16M3 7l4-4 4 4M17 21V5M13 17l4 4 4-4"/></svg>' + esc(t("dfSwap")) + '</button></div></div>' +
+      '<div class="df-stage hf-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(t("hfAria", { a: p[0].name, b: p[1].name })) + '"></canvas>' +
+      hCallout(p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + hCallout(p[1], p[0], 1) + '</div>' +
+      '<p class="df-foot"><span>' + esc(t("hfHint" + hf.mode)) + '</span> <span class="df-note">' + esc(t("hfNote")) + '</span></p></section>';
+    hf.h = p.map(function (it, i) { return { it: it, r: RT(it), M: HM[RT(it).model], i: i, x: 0, y: 0, ang: 0, alt: 0.5, rpm: 1, sz: 100, ph: i ? 2.1 : 0, wph: 0, ev: 0, wi: 0, sol: [] }; });
+    hf.hudKey = "";
+    hf.cv = $("df-cv"); hf.ctx = hf.cv.getContext("2d");
+    hf.cv.addEventListener("click", hfClick);
+    hfResize();
+    if (window.ResizeObserver) { hf.ro = new ResizeObserver(function () { hfResize(); hfStep(0); hfDraw(); }); hf.ro.observe($("df-stage")); }
+    hf.live = true;
+    if (hf.reduce && !hf.playing && hf.mode !== "A") hf.T = 40;
+    hfStep(0); hfDraw();
+    if (hf.playing) hfStart();
+    window.requestAnimationFrame(function () { if (!hf.live) return; hfResize(); hfStep(0); hfDraw(); });
+  }
+  function hfReset() { hf.T = 0; hf.eng = null; hf.parts = []; hf.tracers = []; hf.nextAuto = hf.t + 1.2; hf.attacker = 0; hf.flr = [false, false]; hf.tgt = null; hf.hudKey = ""; hf.mEng = 0; }
+  function hfResize() {
+    var st = $("df-stage"); if (!st || !hf.cv) return;
+    var W = st.offsetWidth, H = st.offsetHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (!W || !H) return;
+    var resized = W !== hf.w || H !== hf.hh || dpr !== hf.dpr;
+    hf.w = W; hf.hh = H; hf.dpr = dpr;
+    if (resized || hf.cv.width !== Math.round(W * dpr)) { hf.cv.width = Math.round(W * dpr); hf.cv.height = Math.round(H * dpr); }
+    var c = st.querySelectorAll(".df-call"), colW = c[0] ? c[0].offsetLeft : W / 2;
+    hf.colW = colW;
+    hf.h.forEach(function (p, i) {
+      var top = c[i] ? c[i].offsetTop : (i ? H * .7 : 0), ch = c[i] ? c[i].offsetHeight : H * .3;
+      p.bx = colW / 2; p.by = top + ch / 2; p.lh = ch + 16; p.top = top;
+      p.ring = Math.max(46, Math.min(colW * 0.42, p.lh * 0.46, 118));
+      p.szL = p.ring * 1.62;
+      p.szA = Math.max(70, Math.min(colW * 0.72, ch * 0.9, 210));
+    });
+    if (hf.mode === "M") {
+      var gi = isAtk(hf.h[0].it) ? 0 : 1, ti = 1 - gi, gp = hf.h[gi], tp = hf.h[ti];
+      hf.tgtPos = [colW * 0.5 + colW * 0.22, (gp.by + tp.by) / 2 + (tp.by - gp.by) * 0.08];
+    }
+  }
+  function hfStart() {
+    if (hf.raf || !hf.live) return;
+    hf.last = 0;
+    var loop = function (ts) {
+      if (!hf.live) { hf.raf = 0; return; }
+      var dt = hf.last ? Math.min(0.05, (ts - hf.last) / 1000) : 0.016;
+      hf.last = ts; hfStep(dt); hfDraw();
+      hf.raf = window.requestAnimationFrame(loop);
+    };
+    hf.raf = window.requestAnimationFrame(loop);
+  }
+  function hfHalt() { if (hf.raf) window.cancelAnimationFrame(hf.raf); hf.raf = 0; }
+  function hfStop() {
+    hfHalt(); hf.live = false;
+    if (hf.ro) { hf.ro.disconnect(); hf.ro = null; }
+    if (hf.cv) hf.cv.removeEventListener("click", hfClick);
+    hf.cv = null; hf.ctx = null;
+  }
+  function hL2W(p, lx, ly) { var k = p.sz / 100 * (1 + p.alt * 0.22), c = Math.cos(p.ang), s = Math.sin(p.ang); return [p.x + (lx * c - ly * s) * k, p.y + (lx * s + ly * c) * k]; }
+  function hspawn(o) { if (hf.parts.length < 900) hf.parts.push(o); }
+  function ez(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+  // ---- landing timeline (deterministic from scene time T) ----
+  var FLY = 3.0, DESC = 1.5, DIS0 = 0.7;
+  function landTimes(p) { var pax = p.r.pax || 0, st = Math.min(0.13, 2.8 / Math.max(1, pax)), d0 = p.i * 0.7; return { d0: d0, td: d0 + FLY + DESC, s0: d0 + FLY + DESC + DIS0, st: st, end: d0 + FLY + DESC + DIS0 + pax * st + 1.9 }; }
+  function poseLand(p, T) {
+    var L = landTimes(p), u = T - L.d0, P0 = [-p.szL * 0.75, p.by + (p.i ? 0.32 : -0.32) * p.lh], C = [p.bx - hf.colW * 0.5, p.by], P1 = [p.bx, p.by];
+    p.sz = p.szL;
+    if (u < FLY) {
+      var s = 1 - Math.pow(1 - Math.max(0, u) / FLY, 2.2), o = 1 - s;
+      p.x = o * o * P0[0] + 2 * o * s * C[0] + s * s * P1[0]; p.y = o * o * P0[1] + 2 * o * s * C[1] + s * s * P1[1];
+      var dx = 2 * o * (C[0] - P0[0]) + 2 * s * (P1[0] - C[0]), dy = 2 * o * (C[1] - P0[1]) + 2 * s * (P1[1] - C[1]);
+      p.ang = Math.atan2(dx, -dy) - (1 - s) * 0.12; p.alt = 1 - 0.72 * s; p.rpm = 1; p.pitch = (1 - s) * 0.6;
+    } else if (T < L.td) {
+      var v = (u - FLY) / DESC; p.x = P1[0] + Math.sin(T * 2.3 + p.i) * 2 * (1 - v); p.y = P1[1] + Math.cos(T * 1.9) * 1.5 * (1 - v); p.ang = Math.PI / 2; p.alt = 0.28 * (1 - ez(v)); p.rpm = 1; p.pitch = 0;
+    } else { p.x = P1[0]; p.y = P1[1]; p.ang = Math.PI / 2; p.alt = 0; p.rpm = 1 - 0.42 * ez((T - L.td) / 1.2); p.pitch = 0; }
+    return L;
+  }
+  function soldierSlots(p) {
+    var pax = p.r.pax || 0, out = [], R = p.ring, circ = 2 * Math.PI * R, two = circ / Math.max(1, pax) < 14;
+    var cr = Math.ceil(pax / 2), cl = pax - cr, M = p.M, k = p.szL / 100;
+    for (var j = 0; j < pax; j++) {
+      var side = j % 2 ? -1 : 1, m = Math.floor(j / 2), cs = side > 0 ? cr : cl, a = -Math.PI / 2 + Math.PI * (m + 0.5) / Math.max(1, cs);
+      var rr = (two && m % 2 ? R * 0.8 : R) / k;
+      var ramp = M.ramp && j % 3 === 2;
+      out.push({ lx: side * Math.cos(a) * rr, ly: Math.sin(a) * rr, dx: ramp ? 0 : side * M.fw, dy: ramp ? M.ce + 4 : -8 + (m % 3) * 3, ox: ramp ? 0 : side * (M.fw + 7), oy: ramp ? M.ce + 12 : -6 });
+    }
+    return out;
+  }
+  function hfStep(dt) {
+    if (!hf.colW) return;
+    hf.t += dt; if (hf.playing || !dt) hf.T += dt;
+    var t = hf.t, T = hf.T, H = hf.h; if (H.length < 2) return;
+    if (hf.mode === "A") hf.scroll += dt * (14 + (hSpd(H[0].it) + hSpd(H[1].it)) / 18);
+    H.forEach(function (p, i) {
+      var atk = isAtk(p.it);
+      if (hf.mode === "T" || (hf.mode === "M" && !atk)) {
+        var L = poseLand(p, T);
+        if (!p.slots || p.slotsR !== p.ring) { p.slots = soldierSlots(p); p.slotsR = p.ring; }
+        p.out = 0; p.done = 0;
+        p.slots.forEach(function (s, j) { var ts = L.s0 + j * L.st; if (T > ts) p.out++; if (T > ts + 1.75) p.done++; });
+        if (dt && p.alt < 0.34 && T < L.td + 0.8 && T > L.d0 + FLY * 0.7) {
+          if (Math.random() < dt * 9) hspawn({ type: "ring", x: p.x, y: p.y, r: p.M.rr * p.sz / 100 * 0.6, vr: 60 + 40 * (1 - p.alt), life: 0, max: 1.1, a: 0.5 * (1 - p.alt / 0.34) + 0.15 });
+          for (var q = 0; q < 3; q++) { var an = Math.random() * 6.283, sp = 50 + Math.random() * 80; hspawn({ type: "dust", x: p.x + Math.cos(an) * p.sz * .3, y: p.y + Math.sin(an) * p.sz * .3, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, life: 0, max: .9 + Math.random() * .5, size: 2 + Math.random() * 3 }); }
+        }
+        if (dt && p.r.cm && !hf.flr[i] && T > L.d0 + 1.6) { hf.flr[i] = true; hFlares(p, 8); }
+      } else {
+        // attack helicopter: low-level weave in its lane (agility from listed speed)
+        var ag = Math.min(1, (hSpd(p.it) - 200) / 140), ev = p.ev || 0, fq = 0.45 + 0.6 * ag + ev * 0.7;
+        p.sz = p.szA; p.alt = 0.48 + Math.sin(t * 0.8 + p.ph) * 0.05; p.rpm = 1;
+        if (dt) p.wph = (p.wph || p.ph) + dt * fq;
+        var amp = hf.colW * (0.07 + 0.08 * ag + 0.07 * Math.min(1, ev)), w = p.wph || p.ph;
+        if (hf.mode === "M") {
+          p.x = p.bx - hf.colW * 0.12 + Math.sin(w * 0.7) * amp * 0.6; p.y = p.by + Math.sin(t * 0.6 + p.ph) * 4;
+          var tg = hf.tgtPos || [p.bx, p.by + 60]; p.ang = Math.atan2(tg[0] - p.x, -(tg[1] - p.y));
+        } else {
+          p.x = p.bx + Math.sin(w) * amp; p.y = p.by + Math.sin(t * 0.53 + p.ph) * 5;
+          var yaw = Math.cos(w) * 0.25; p.ang = i === 0 ? Math.PI + yaw : yaw;
+        }
+        p.pitch = 0.25; if (dt) p.ev = Math.max(0, ev - dt * 0.6);
+      }
+    });
+    // mixed mode: hostile armour near the LZ for the gunship
+    if (hf.mode === "M") {
+      if (!hf.tgt) hf.tgt = { alive: true, hit: 0 };
+      var gi = isAtk(H[0].it) ? 0 : 1;
+      if (dt && hf.playing && !hf.eng && hf.tgt.alive && T > 1.0) hfEngage(gi, true);
+    } else if (hf.mode === "A" && dt && !hf.eng && t >= hf.nextAuto && hf.playing) hfEngage(1 - hf.attacker, false);
+    // auto replay landing scenes
+    if (hf.mode !== "A" && dt && hf.playing) { var endT = Math.max(landTimes(H[0]).end, landTimes(H[1]).end); if (T > endT + 9) hfReset(); }
+    if (dt) {
+      hf.parts.forEach(function (q) {
+        q.life += dt;
+        if (q.type === "ring") q.r += q.vr * dt;
+        else { if (q.type === "flare") { q.vx *= 1 - 1.6 * dt; q.vy *= 1 - 1.6 * dt; if (Math.random() < .4) hspawn({ x: q.x, y: q.y, vx: 0, vy: 0, life: 0, max: .7, size: 2.6, type: "smoke" }); }
+          if (q.type === "dust" || q.type === "chaff" || q.type === "spark") { q.vx *= 1 - 2.2 * dt; q.vy *= 1 - 2.2 * dt; }
+          if (q.type === "smoke" || q.type === "dust") q.size += dt * 5;
+          q.x += q.vx * dt; q.y += q.vy * dt; }
+      });
+      hf.parts = hf.parts.filter(function (q) { return q.life < q.max; });
+      hf.tracers.forEach(function (q) { q.life += dt; q.x += q.vx * dt; q.y += q.vy * dt; });
+      hf.tracers = hf.tracers.filter(function (q) { return q.life < q.max; });
+      if (hf.tgt && !hf.tgt.alive && Math.random() < dt * 14 && hf.tgtPos) hspawn({ type: "smoke", x: hf.tgtPos[0] + (Math.random() - .5) * 6, y: hf.tgtPos[1], vx: 14 + Math.random() * 10, vy: -6 - Math.random() * 8, life: 0, max: 2.4, size: 3, dark: 1 });
+    }
+    var E = hf.eng;
+    if (E && dt) hfEngStep(E, dt);
+    hfHud();
+  }
+  function hFlares(B, n) {
+    var bk = [Math.sin(B.ang), -Math.cos(B.ang)];
+    for (var f = 0; f < n; f++) { var sd = f % 2 ? 1 : -1, w = hL2W(B, sd * 4, 26);
+      hspawn({ x: w[0], y: w[1], vx: -bk[0] * (50 + Math.random() * 60) + bk[1] * sd * (40 + Math.random() * 70), vy: -bk[1] * (50 + Math.random() * 60) - bk[0] * sd * (40 + Math.random() * 70), life: -f * 0.06, max: 1.6, size: 2.4, type: "flare" }); }
+  }
+  function hfEngage(a, ground) {
+    var A = hf.h[a], r = A.r, ws = [];
+    if (r.atgm) ws.push("atgm"); if (r.rockets) ws.push("rkt"); if (r.gun) ws.push("gun");
+    if (!ws.length) return;
+    var w = ws[A.wi % ws.length]; A.wi++;
+    var lock = r.radar === "fcr" ? 0.55 : 1.15, B = ground ? null : hf.h[1 - a];
+    hf.attacker = a;
+    var nm = w === "atgm" ? r.atgm.split(" / ")[0] : w === "rkt" ? r.rockets : r.gun;
+    hf.eng = { a: a, b: ground ? -1 : 1 - a, ground: ground, t: 0, w: w, m: nm, lockAt: 0.4 + lock, fireAt: 0.7 + lock, dur: w === "atgm" ? 1.2 : w === "rkt" ? 0.8 : 1.0,
+      def: B && B.r.cm && w === "atgm" ? "flares" : "evade", side: Math.random() < .5 ? -1 : 1, launched: false, defd: false, boom: false, lp: null, mp: null };
+    hf.eng.end = hf.eng.fireAt + hf.eng.dur + (ground ? 2.2 : 1.6);
+  }
+  function engTarget(E) { if (E.ground) return hf.tgtPos ? hf.tgtPos.slice() : [0, 0]; var B = hf.h[E.b]; return [B.x, B.y]; }
+  function hfEngStep(E, dt) {
+    E.t += dt;
+    var A = hf.h[E.a], an = hL2W(A, 0, -50), tg = engTarget(E), B = E.ground ? null : hf.h[E.b];
+    var miss = B ? [tg[0] + E.side * B.sz * 0.75, tg[1] + (E.b ? 1 : -1) * B.sz * 0.25] : tg;
+    if (E.w === "gun" && E.t > E.fireAt && E.t < E.fireAt + E.dur && Math.random() < 0.8) {
+      var aim = B ? miss : tg, dx = aim[0] - an[0] + (Math.random() - .5) * 14, dy = aim[1] - an[1] + (Math.random() - .5) * 14, d = Math.hypot(dx, dy) || 1, v = 800;
+      hf.tracers.push({ x: an[0], y: an[1], vx: dx / d * v, vy: dy / d * v, life: 0, max: d / v });
+      if (!B && Math.random() < .5) hspawn({ type: "dust", x: tg[0] + (Math.random() - .5) * 16, y: tg[1] + (Math.random() - .5) * 12, vx: (Math.random() - .5) * 30, vy: (Math.random() - .5) * 30, life: 0, max: .8, size: 2 });
+    }
+    if (E.w === "rkt" && E.t > E.fireAt && !E.launched) {
+      E.launched = true;
+      for (var k = 0; k < 6; k++) { var aim2 = B ? miss : tg, ex = aim2[0] + (Math.random() - .5) * 26, ey = aim2[1] + (Math.random() - .5) * 20, dd = Math.hypot(ex - an[0], ey - an[1]) || 1, vv = 520;
+        hf.tracers.push({ x: an[0], y: an[1], vx: (ex - an[0]) / dd * vv, vy: (ey - an[1]) / dd * vv, life: -k * 0.07, max: dd / vv, rkt: 1, ex: ex, ey: ey }); }
+    }
+    if (E.w === "atgm" && E.t > E.fireAt && !E.launched) { E.launched = true; E.lp = an.slice(); }
+    if (B && !E.defd && E.t > E.fireAt + E.dur * 0.35) { E.defd = true; if (E.def === "flares") { B.ev = Math.max(B.ev || 0, 0.9); hFlares(B, 10); } else B.ev = 1.8; }
+    if (E.w === "atgm" && E.launched && !E.boom) {
+      var u = Math.min(1, (E.t - E.fireAt) / E.dur), end = B ? [tg[0] + (miss[0] - tg[0]) * u, tg[1] + (miss[1] - tg[1]) * u] : tg;
+      var mx = (E.lp[0] + end[0]) / 2, my = (E.lp[1] + end[1]) / 2, ddx = end[0] - E.lp[0], ddy = end[1] - E.lp[1], dl = Math.hypot(ddx, ddy) || 1;
+      var cp = [mx - ddy / dl * E.side * dl * 0.18, my + ddx / dl * E.side * dl * 0.18], o = 1 - u, prev = E.mp || E.lp;
+      E.mp = [o * o * E.lp[0] + 2 * o * u * cp[0] + u * u * end[0], o * o * E.lp[1] + 2 * o * u * cp[1] + u * u * end[1]]; E.mdir = Math.atan2(E.mp[1] - prev[1], E.mp[0] - prev[0]);
+      hspawn({ x: E.mp[0], y: E.mp[1], vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, life: 0, max: 1.1, size: 1.8, type: "smoke" });
+      if (u >= 1) { E.boom = true; E.bp = E.mp.slice(); E.bt = E.t; hBoom(E.bp, B ? 0.7 : 1.3); if (!B) hf.tgt.alive = false; }
+    }
+    hf.tracers.forEach(function (q) { if (q.rkt && !q.hit && q.life >= q.max - 0.02) { q.hit = 1; hBoom([q.ex, q.ey], 0.5); if (!B && hf.tgt) hf.tgt.alive = false; } });
+    if (E.w === "gun" && !B && E.t > E.fireAt + E.dur * 0.8 && hf.tgt.alive) { hf.tgt.alive = false; hBoom(tg, 0.9); }
+    if (E.t > E.end) { hf.eng = null; hf.nextAuto = hf.t + 2.2; }
+  }
+  function hBoom(pt, s) {
+    hf.booms = hf.booms || []; hf.booms.push({ x: pt[0], y: pt[1], t: hf.t, s: s });
+    for (var i = 0; i < 20 * s; i++) { var a = Math.random() * 6.283, v = 40 + Math.random() * 140 * s; hspawn({ x: pt[0], y: pt[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: .45 + Math.random() * .5, size: 2, type: "spark" }); }
+    for (var j = 0; j < 6 * s; j++) hspawn({ x: pt[0] + (Math.random() - .5) * 8, y: pt[1] + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 20, vy: (Math.random() - .5) * 20, life: 0, max: 1.8, size: 4, type: "smoke", dark: 1 });
+  }
+  function hfHud() {
+    var H = hf.h, T = hf.T, E = hf.eng, k, txt, a1 = 0; if (H.length < 2) return;
+    var n = function (i) { return HSHORT[H[i].it.id] || H[i].it.name; };
+    if (hf.mode === "T") {
+      var L0 = landTimes(H[0]), L1 = landTimes(H[1]), na = H[0].r.pax || 0, nb = H[1].r.pax || 0;
+      if (T < Math.min(L0.d0, L1.d0) + FLY) { k = "in"; txt = t("hfIn", { a: n(0), na: na, b: n(1), nb: nb }); }
+      else if (T < Math.max(L0.td, L1.td) + 0.3) { k = "land"; txt = t("hfLand"); }
+      else if (H[0].done < na || H[1].done < nb) { k = "dis" + H[0].done + "." + H[1].done; txt = t("hfDis2", { a: n(0), ca: H[0].done, na: na, b: n(1), cb: H[1].done, nb: nb }); }
+      else { k = "set"; txt = na === nb ? t("hfSet", { a: n(0), na: na, b: n(1), nb: nb }) : t("hfSetD", { w: n(na > nb ? 0 : 1), d: Math.abs(na - nb), a: n(0), na: na, b: n(1), nb: nb }); }
+    } else if (hf.mode === "M") {
+      var gi = isAtk(H[0].it) ? 0 : 1, ti = 1 - gi, Tp = H[ti], Lt = landTimes(Tp), v = { g: n(gi), t: n(ti), s: sensShort(H[gi].it), n: Tp.r.pax || 0, c: Tp.done, m: E ? E.m : "" };
+      a1 = E ? gi + 1 : 0;
+      if (E && E.t < E.lockAt) { k = "trk"; txt = t("hfMTrk", v); }
+      else if (E && E.t < E.fireAt) { k = "lock"; txt = t("hfMLock", v); }
+      else if (E) { k = "fire"; txt = t(E.w === "atgm" ? "hfMAtgm" : E.w === "rkt" ? "hfMRkt" : "hfMGun", v); }
+      else if (T < Lt.d0 + 1.5 || (!Tp.r.cm && T < Lt.td)) { k = "min"; txt = t("hfMIn", v); }
+      else if (T < Lt.td) { k = "mflr"; txt = t("hfMFlr", v); }
+      else if (Tp.done < v.n) { k = "mdis" + Tp.done; txt = t("hfMDis", v); }
+      else { k = "mset"; txt = t("hfMSet", v); }
+      k += a1;
+    } else if (!E) { k = "idle"; txt = t("hfAIdle", { a: n(0), ra: sensShort(H[0].it), b: n(1), rb: sensShort(H[1].it) }); }
+    else {
+      var A = E.a, B = E.b, w = { a: n(A), b: n(B), s: sensShort(H[A].it), m: E.m };
+      a1 = A + 1;
+      if (E.t < E.lockAt) { k = "trk"; txt = t("hfATrk", w); }
+      else if (E.t < E.fireAt) { k = "lock"; txt = t("hfALock", w); }
+      else if (!E.defd) { k = "fire"; txt = t(E.w === "atgm" ? "hfAAtgm" : E.w === "rkt" ? "hfARkt" : "hfAGun", w); }
+      else if (E.t < E.fireAt + E.dur) { k = "def"; txt = t(E.def === "flares" ? "hfAFlr" : H[B].r.cm ? "hfAEv2" : "hfAEv", w); }
+      else { k = "res"; txt = t(E.def === "flares" ? "hfADec" : "hfAMiss", w); }
+      k += A;
+    }
+    k += lang();
+    if (k === hf.hudKey) return;
+    hf.hudKey = k;
+    var h = $("df-hud");
+    if (h) { h.className = "df-hud" + (a1 ? " hot a" + a1 : hf.mode === "T" ? " lift" : ""); h.innerHTML = '<span class="df-blip" aria-hidden="true"></span>' + esc(txt); }
+  }
+  // ===== plain-field terrain (seeded, cached) =====
+  var FIELD = { key: "", c: null };
+  function fieldSprite(W, H, d) {
+    var key = W + "x" + H + "@" + d;
+    if (FIELD.key === key) return FIELD.c;
+    var c = mkCanvas(W * d, H * d), g = c.getContext("2d"), R = rng(4242), i;
+    g.scale(d, d);
+    var bg = g.createLinearGradient(0, 0, W * .6, H); bg.addColorStop(0, "#7E9F48"); bg.addColorStop(.5, "#6B8E3C"); bg.addColorStop(1, "#7A9947");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    var wrapDraw = function (fn, y) { fn(y); if (y < 80) fn(y + H); if (y > H - 80) fn(y - H); };
+    for (i = 0; i < 26; i++) { var px = R() * W, py = R() * H, pr = 40 + R() * 120, light = R() < .5, al = .08 + R() * .1;
+      wrapDraw(function (yy) { var gr = g.createRadialGradient(px, yy, 0, px, yy, pr); gr.addColorStop(0, light ? "rgba(196,206,110," + al + ")" : "rgba(52,84,30," + al + ")"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(px - pr, yy - pr, pr * 2, pr * 2); }, py); }
+    // faint mowing bands / contours
+    g.strokeStyle = "rgba(255,255,230,.05)"; g.lineWidth = 14;
+    for (i = -2; i < 8; i++) { g.beginPath(); for (var xx = 0; xx <= W; xx += 20) { var yv = i * H / 6 + Math.sin(xx / 130 + i) * 18; g[xx ? "lineTo" : "moveTo"](xx, yv); } g.stroke(); }
+    // dirt track
+    g.strokeStyle = "rgba(168,140,92,.45)"; g.lineWidth = 7; g.lineCap = "round"; g.beginPath();
+    for (var yy2 = -10; yy2 <= H + 10; yy2 += 10) { var xv = W * .82 + Math.sin(yy2 / 90) * 30 + Math.sin(yy2 / 37) * 6; g[yy2 > -10 ? "lineTo" : "moveTo"](xv, yy2); } g.stroke();
+    g.strokeStyle = "rgba(120,96,60,.25)"; g.lineWidth = 1.2; g.stroke();
+    // grass texture
+    var n = Math.min(5000, Math.round(W * H / 55));
+    for (i = 0; i < n; i++) { var gx = R() * W, gy = R() * H, ga = -1.2 + R() * .5, gl = 2 + R() * 3.5;
+      g.strokeStyle = R() < .5 ? "rgba(40,70,22," + (.18 + R() * .2).toFixed(2) + ")" : "rgba(200,214,120," + (.12 + R() * .16).toFixed(2) + ")"; g.lineWidth = .7;
+      g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(ga) * gl, gy + Math.sin(ga) * gl); g.stroke(); }
+    // bush clusters
+    for (i = 0; i < 16; i++) { var bx = R() * W, by = R() * H, bn = 3 + Math.floor(R() * 5), bs = 5 + R() * 8, pts = [];
+      for (var j = 0; j < bn; j++) pts.push([bx + (R() - .5) * bs * 2.6, by + (R() - .5) * bs * 1.8, bs * (.6 + R() * .6)]);
+      wrapDraw(function (yy) { var dy = yy - by;
+        pts.forEach(function (q) { g.fillStyle = "rgba(28,44,16,.35)"; g.beginPath(); g.arc(q[0] + 3, q[1] + dy + 4, q[2], 0, 6.283); g.fill(); });
+        pts.forEach(function (q) { var gr = g.createRadialGradient(q[0] - q[2] * .35, q[1] + dy - q[2] * .35, 0, q[0], q[1] + dy, q[2]); gr.addColorStop(0, "#7FA046"); gr.addColorStop(.6, "#4A6B2A"); gr.addColorStop(1, "#2F4A1B"); g.fillStyle = gr; g.beginPath(); g.arc(q[0], q[1] + dy, q[2], 0, 6.283); g.fill(); });
+      }, by); }
+    FIELD.key = key; FIELD.c = c; return c;
+  }
+  function drawField(x, W, H) {
+    var sp = fieldSprite(W, H, hf.dpr), off = hf.mode === "A" ? hf.scroll % H : 0;
+    x.drawImage(sp, 0, off, W, H); if (off) x.drawImage(sp, 0, off - H, W, H);
+    var sun = x.createRadialGradient(W * .1, 0, 0, W * .1, 0, Math.max(W, H) * .9); sun.addColorStop(0, "rgba(255,246,200,.22)"); sun.addColorStop(1, "rgba(255,246,200,0)"); x.fillStyle = sun; x.fillRect(0, 0, W, H);
+  }
+  function drawLZ(x, p) {
+    var r = p.ring * 1.1;
+    var dg = x.createRadialGradient(p.bx, p.by, r * .15, p.bx, p.by, r); dg.addColorStop(0, "rgba(176,150,100,.55)"); dg.addColorStop(.7, "rgba(160,136,88,.32)"); dg.addColorStop(1, "rgba(150,128,80,0)");
+    x.fillStyle = dg; x.beginPath(); x.ellipse(p.bx, p.by, r, r * .92, 0, 0, 6.283); x.fill();
+    x.strokeStyle = "rgba(255,255,255,.35)"; x.setLineDash([3, 6]); x.lineWidth = 1; x.beginPath(); x.arc(p.bx, p.by, p.ring, 0, 6.283); x.stroke(); x.setLineDash([]);
+    [0, 1, 2, 3].forEach(function (k) { var a = k * Math.PI / 2 + Math.PI / 4, mx = p.bx + Math.cos(a) * p.ring * .62, my = p.by + Math.sin(a) * p.ring * .62; x.fillStyle = "#F97316"; x.fillRect(mx - 3, my - 1.5, 6, 3); });
+    x.fillStyle = "rgba(255,255,255,.55)"; x.font = "800 " + Math.round(p.ring * .3) + "px ui-monospace,Menlo,monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("H", p.bx, p.by); x.textBaseline = "alphabetic";
+  }
+  function drawSoldier(x, px, py, ang, s, run, ph) {
+    x.save(); x.translate(px, py); x.rotate(ang);
+    x.fillStyle = "rgba(24,36,12,.38)"; x.beginPath(); x.ellipse(s * .6, s * .7, s * 1.6, s * 1.15, 0, 0, 6.283); x.fill();
+    var sw = run ? Math.sin(ph) * s * .5 : 0;
+    x.strokeStyle = "#16180F"; x.lineWidth = Math.max(.8, s * .42); x.lineCap = "round";
+    x.beginPath(); x.moveTo(s * .1, s * .55 + sw * .2); x.lineTo(s * 2.6, s * .3); x.stroke();
+    x.fillStyle = "#5E6842"; x.beginPath(); x.ellipse(0, 0, s * .95, s * 1.5, 0, 0, 6.283); x.fill();
+    x.fillStyle = "#3B4228"; rrect(x, -s * 1.35, -s * .75, s * .8, s * 1.5, s * .3); x.fill();
+    var hg = x.createRadialGradient(-s * .1, -s * .35, 0, s * .1, 0, s * .95); hg.addColorStop(0, "#A3AD78"); hg.addColorStop(1, "#3E4628");
+    x.fillStyle = hg; x.beginPath(); x.arc(s * .12, 0, s * .88, 0, 6.283); x.fill();
+    x.restore();
+  }
+  function drawSoldiers(x, p) {
+    if (!p.slots) return;
+    var L = landTimes(p), T = hf.T, s = Math.max(2, Math.min(3.4, p.ring * 0.034));
+    p.slots.forEach(function (sl, j) {
+      var ts = L.s0 + j * L.st, u = T - ts; if (u <= 0) return;
+      var d = hL2W(p, sl.dx, sl.dy), o = hL2W(p, sl.ox, sl.oy), e = hL2W(p, sl.lx, sl.ly), px, py, ang, run = u < 1.75;
+      if (u < 0.35) { var v = u / 0.35; px = d[0] + (o[0] - d[0]) * v; py = d[1] + (o[1] - d[1]) * v; ang = Math.atan2(o[1] - d[1], o[0] - d[0]); }
+      else { var w = ez((u - 0.35) / 1.4); px = o[0] + (e[0] - o[0]) * w; py = o[1] + (e[1] - o[1]) * w; ang = w < 1 ? Math.atan2(e[1] - o[1], e[0] - o[0]) : Math.atan2(e[1] - p.y, e[0] - p.x) + Math.sin(hf.t * .7 + j) * .25; }
+      drawSoldier(x, px, py, ang, s, run, hf.t * 14 + j);
+    });
+    var pax = p.r.pax || 0; if (!pax || hf.T < L.s0 - 0.2) return;
+    var lbl = p.done >= pax ? t("hfDeployed", { n: pax }) : t("hfDis", { c: p.out, n: pax });
+    x.font = "800 10.5px Inter,system-ui,sans-serif"; var tw = x.measureText(lbl).width + 16, bx = Math.max(6, Math.min(hf.colW - tw - 6, p.bx - tw / 2)), by = Math.min(hf.hh - 24, p.by + p.ring + 6);
+    x.fillStyle = "rgba(11,22,38,.82)"; rrect(x, bx, by, tw, 18, 9); x.fill(); x.strokeStyle = hexA(COL[p.i], .9); x.lineWidth = 1; x.stroke();
+    x.fillStyle = p.done >= pax ? "#86EFAC" : "#F1F5F9"; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(lbl, bx + 8, by + 9.5); x.textBaseline = "alphabetic";
+  }
+  function drawTarget(x) {
+    if (!hf.tgt || !hf.tgtPos) return;
+    var px = hf.tgtPos[0], py = hf.tgtPos[1], al = hf.tgt.alive, s = Math.max(.8, hf.colW / 260);
+    x.save(); x.translate(px, py); x.rotate(-0.5); x.scale(s, s);
+    x.fillStyle = "rgba(20,30,10,.4)"; rrect(x, -9, -5, 22, 14, 3); x.fill();
+    x.fillStyle = al ? "#6E6448" : "#2A2620"; rrect(x, -11, -7, 22, 14, 3); x.fill(); x.strokeStyle = "rgba(0,0,0,.5)"; x.lineWidth = .8; x.stroke();
+    x.fillStyle = al ? "#4F4833" : "#1C1915"; x.fillRect(-11, -8.5, 22, 2.2); x.fillRect(-11, 6.3, 22, 2.2);
+    x.beginPath(); x.arc(1, 0, 4.2, 0, 6.283); x.fillStyle = al ? "#857A57" : "#24201B"; x.fill(); x.strokeStyle = al ? "#2E2A1E" : "#000"; x.lineWidth = 1.6; x.beginPath(); x.moveTo(4, 0); x.lineTo(14, 0); x.stroke();
+    if (!al) { x.shadowColor = "#F97316"; x.shadowBlur = 12; x.fillStyle = "rgba(251,146,60," + (.5 + .4 * Math.random()).toFixed(2) + ")"; x.beginPath(); x.arc(0, 0, 3 + Math.random() * 2, 0, 6.283); x.fill(); x.shadowBlur = 0; }
+    x.restore();
+    if (al) { x.strokeStyle = "rgba(239,68,68,.75)"; x.lineWidth = 1; x.setLineDash([2, 3]); x.beginPath(); x.arc(px, py, 16 * s, 0, 6.283); x.stroke(); x.setLineDash([]); }
+  }
+  function hfDraw() {
+    var x = hf.ctx; if (!x) return;
+    if (!hf.w || !hf.hh || !hf.colW) hfResize();
+    var W = hf.w, H = hf.hh, t = hf.t, P = hf.h;
+    if (!W || !H || !hf.colW || P.length < 2) return;
+    x.setTransform(hf.dpr, 0, 0, hf.dpr, 0, 0);
+    drawField(x, W, H);
+    P.forEach(function (p) { if (hf.mode === "T" || (hf.mode === "M" && !isAtk(p.it))) drawLZ(x, p); });
+    if (hf.mode === "M") drawTarget(x);
+    // downwash rings + dust (ground level)
+    hf.parts.forEach(function (q) {
+      if (q.life < 0) return; var a = 1 - q.life / q.max;
+      if (q.type === "ring") { x.strokeStyle = "rgba(226,214,170," + (a * q.a).toFixed(3) + ")"; x.lineWidth = 2 + 4 * a; x.beginPath(); x.ellipse(q.x, q.y, q.r, q.r * .94, 0, 0, 6.283); x.stroke();
+        x.strokeStyle = "rgba(190,214,120," + (a * q.a * .6).toFixed(3) + ")"; x.lineWidth = 1; x.setLineDash([3, 4]); x.beginPath(); x.arc(q.x, q.y, q.r * .82, 0, 6.283); x.stroke(); x.setLineDash([]); }
+      else if (q.type === "dust") { x.fillStyle = "rgba(214,196,150," + (a * .4).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); }
+      else if (q.type === "smoke") { x.fillStyle = q.dark ? "rgba(60,58,54," + (a * .55).toFixed(3) + ")" : "rgba(245,246,248," + (a * .6).toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size, 0, 6.283); x.fill(); }
+    });
+    P.forEach(function (p) { if (hf.mode !== "A" && !isAtk(p.it)) drawSoldiers(x, p); });
+    // sensor envelopes (attack helis / selected)
+    var E = hf.eng;
+    P.forEach(function (p, i) {
+      var atk = isAtk(p.it); if (!atk && hf.sel !== i) return;
+      var nose = hL2W(p, 0, -50), fwd = Math.atan2(-Math.cos(p.ang), Math.sin(p.ang)), fcr = p.r.radar === "fcr";
+      var len = (fcr ? 1.5 : 0.95) * p.sz, half = fcr ? 0.55 : 0.3, al = fcr ? 0.09 : 0.06, dir = fwd + Math.sin(t * 1.4 + i) * 0.25;
+      if (E && E.a === i && E.t < E.fireAt + 0.6) { var tg = engTarget(E); dir = Math.atan2(tg[1] - nose[1], tg[0] - nose[0]); half = Math.max(0.05, half * (1 - Math.min(1, E.t / E.lockAt) * 0.85)); len = Math.max(len, Math.hypot(tg[0] - nose[0], tg[1] - nose[1]) * 1.1); al = 0.2; }
+      if (hf.sel === i) { half = Math.max(half, .5); len *= 1.25; al = Math.max(al, .16); }
+      if (fcr && !(E && E.a === i)) { var mh = hL2W(p, 0, p.M.ry), rr = p.sz * 1.3, sa = t * 2.2; x.strokeStyle = hexA(GLOW[i], .18); x.setLineDash([3, 4]); x.lineWidth = 1; x.beginPath(); x.arc(mh[0], mh[1], rr, 0, 6.283); x.stroke(); x.setLineDash([]);
+        var sg = x.createRadialGradient(mh[0], mh[1], 0, mh[0], mh[1], rr); sg.addColorStop(0, hexA(GLOW[i], .02)); sg.addColorStop(1, hexA(GLOW[i], .22)); x.fillStyle = sg; x.beginPath(); x.moveTo(mh[0], mh[1]); x.arc(mh[0], mh[1], rr, sa - .5, sa); x.closePath(); x.fill(); }
+      var rg = x.createRadialGradient(nose[0], nose[1], 0, nose[0], nose[1], len); rg.addColorStop(0, hexA(GLOW[i], al * 2.6)); rg.addColorStop(1, hexA(GLOW[i], 0));
+      x.fillStyle = rg; x.beginPath(); x.moveTo(nose[0], nose[1]); x.arc(nose[0], nose[1], len, dir - half, dir + half); x.closePath(); x.fill();
+    });
+    // tracers / rockets
+    x.lineCap = "round";
+    hf.tracers.forEach(function (q) { if (q.life < 0) return;
+      if (q.rkt) { x.strokeStyle = "rgba(255,237,213,.95)"; x.lineWidth = 2; x.shadowColor = "#FB923C"; x.shadowBlur = 8; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(q.x - q.vx * .03, q.y - q.vy * .03); x.stroke();
+        hspawn({ x: q.x, y: q.y, vx: 0, vy: 0, life: 0, max: .5, size: 1.4, type: "smoke" }); }
+      else { x.strokeStyle = "rgba(253,230,138,.95)"; x.lineWidth = 1.8; x.shadowColor = "#FBBF24"; x.shadowBlur = 7; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(q.x - q.vx * .02, q.y - q.vy * .02); x.stroke(); } });
+    x.shadowBlur = 0;
+    // helicopters (lower altitude first)
+    P.slice().sort(function (a, b) { return a.alt - b.alt; }).forEach(function (p) { drawHeli(x, p, p.i, t); });
+    // ATGM
+    if (E && E.mp && !E.boom) {
+      x.save(); x.translate(E.mp[0], E.mp[1]); x.rotate(E.mdir || 0);
+      var mg = x.createRadialGradient(-7, 0, 0, -7, 0, 9); mg.addColorStop(0, "rgba(255,251,235,1)"); mg.addColorStop(.3, "rgba(251,146,60,.9)"); mg.addColorStop(1, "rgba(239,68,68,0)");
+      x.fillStyle = mg; x.beginPath(); x.arc(-7, 0, 9, 0, 6.283); x.fill();
+      x.fillStyle = "#E2E8F0"; x.strokeStyle = "rgba(15,23,42,.85)"; x.lineWidth = .8; x.beginPath(); x.moveTo(-5, -1.6); x.lineTo(6, -1.6); x.lineTo(8.5, 0); x.lineTo(6, 1.6); x.lineTo(-5, 1.6); x.closePath(); x.fill(); x.stroke();
+      x.restore();
+    }
+    hf.parts.forEach(function (q) {
+      if (q.life < 0) return; var a = 1 - q.life / q.max;
+      if (q.type === "flare") { x.shadowColor = "#F97316"; x.shadowBlur = 14; x.fillStyle = "rgba(255,226,140," + a.toFixed(3) + ")"; x.beginPath(); x.arc(q.x, q.y, q.size + a * 1.4, 0, 6.283); x.fill(); x.shadowBlur = 0; }
+      else if (q.type === "spark") { x.fillStyle = "rgba(253,186,116," + a.toFixed(3) + ")"; x.fillRect(q.x - 1, q.y - 1, 2.2, 2.2); }
+    });
+    (hf.booms || []).forEach(function (b) { var bu = (hf.t - b.t) / 0.55; if (bu > 1) return;
+      x.strokeStyle = "rgba(254,215,170," + (1 - bu).toFixed(3) + ")"; x.lineWidth = 3 * (1 - bu) + .5; x.beginPath(); x.arc(b.x, b.y, 5 + bu * 30 * b.s, 0, 6.283); x.stroke();
+      x.fillStyle = "rgba(255,247,237," + ((1 - bu) * .85).toFixed(3) + ")"; x.beginPath(); x.arc(b.x, b.y, 8 * b.s * (1 - bu) + 2, 0, 6.283); x.fill(); });
+    hf.booms = (hf.booms || []).filter(function (b) { return hf.t - b.t < 0.6; });
+    // lock reticle
+    if (E && E.t > 0.1 && E.t < E.fireAt + 1.2) {
+      var tg2 = engTarget(E), sz = E.ground ? 30 : hf.h[E.b].sz, u = Math.min(1, (E.t - 0.1) / Math.max(0.2, E.lockAt - 0.1)), e3 = 1 - Math.pow(1 - u, 3), r = sz * (1.2 - 0.7 * e3) * 0.6, locked = E.t >= E.lockAt;
+      x.save(); x.translate(tg2[0], tg2[1]); x.rotate((1 - e3) * Math.PI / 2); x.strokeStyle = locked ? GLOW[E.a] : "rgba(241,245,249,.9)"; x.lineWidth = locked ? 2.2 : 1.4;
+      if (locked) { x.shadowColor = GLOW[E.a]; x.shadowBlur = 10; }
+      for (var k = 0; k < 4; k++) { x.save(); x.rotate(k * Math.PI / 2); x.beginPath(); x.moveTo(-r, -r + r * .35); x.lineTo(-r, -r); x.lineTo(-r + r * .35, -r); x.stroke(); x.restore(); }
+      x.restore(); x.shadowBlur = 0;
+      if (locked && Math.floor(E.t * 8) % 2 === 0) { x.font = "800 10px ui-monospace,Menlo,monospace"; x.textAlign = "center"; x.fillStyle = GLOW[E.a]; x.shadowColor = "rgba(4,14,32,.9)"; x.shadowBlur = 4; x.fillText("LOCK", tg2[0], tg2[1] - r - 6); x.shadowBlur = 0; }
+    }
+    var vg = x.createRadialGradient(W * .35, H / 2, Math.min(W, H) * .35, W * .35, H / 2, Math.max(W, H) * .8);
+    vg.addColorStop(0, "rgba(20,30,10,0)"); vg.addColorStop(1, "rgba(20,30,10,.28)"); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  }
+  function drawHeli(x, p, i, t) {
+    var M = p.M, ph = hPath(p.r.model), Lv = HLIV[p.r.liv] || HLIV.army, k = p.sz / 100 * (1 + p.alt * 0.22), alt = p.alt;
+    // ground shadow: farther, larger and softer with altitude; tight and sharp on touchdown
+    var so = 3 + alt * p.sz * 0.42;
+    x.save(); x.translate(p.x + so * .8, p.y + so); x.rotate(p.ang); x.scale(k * (1 + alt * .12), k * (1 + alt * .12));
+    x.shadowColor = "rgba(14,24,8," + (0.55 - alt * .25).toFixed(2) + ")"; x.shadowBlur = 1 + alt * 14; x.fillStyle = "rgba(14,24,8," + (0.42 - alt * .2).toFixed(2) + ")";
+    x.fill(ph); if (M.wg) x.fillRect(-M.wg, M.wy - 2.5, M.wg * 2, 5); x.fillRect(-M.st, 37, M.st * 2, 3);
+    x.shadowBlur = 0; x.fillStyle = "rgba(14,24,8," + (0.12 - alt * .06).toFixed(3) + ")"; x.beginPath(); x.arc(0, M.ry, M.rr, 0, 6.283); x.fill();
+    x.restore();
+    x.save(); x.translate(p.x, p.y); x.rotate(p.ang); x.scale(k, k);
+    var c0 = Math.cos(-p.ang), s0 = Math.sin(-p.ang), lx = -0.7071 * c0 + 0.7071 * s0, ly = -0.7071 * s0 - 0.7071 * c0, lite = lx < 0;
+    var bg = x.createLinearGradient(lx * 30, ly * 30, -lx * 30, -ly * 30); bg.addColorStop(0, Lv.a); bg.addColorStop(.5, Lv.b); bg.addColorStop(1, Lv.c);
+    // stub wings + stores
+    if (M.wg) {
+      x.fillStyle = bg; rrect(x, -M.wg, M.wy - 2.6, M.wg * 2, 5.2, 1.4); x.fill(); x.strokeStyle = Lv.rim; x.lineWidth = .5; x.stroke();
+      (M.py || []).forEach(function (q) { var px = q[0], y0 = M.wy;
+        if (q[1] === "atgm") { [-1.3, 1.3].forEach(function (o) { [-1, 1].forEach(function (o2) { x.fillStyle = "#3A3F33"; x.fillRect(px + o - .6 + o2 * 0, y0 - 6 + o2 * .5, 1.2, 9); x.fillStyle = "#C7CCC2"; x.fillRect(px + o - .6, y0 - 6.5, 1.2, 1.4); }); }); }
+        else if (q[1] === "rkt") { var rg2 = x.createLinearGradient(px - 2.6, 0, px + 2.6, 0); rg2.addColorStop(0, "#2E3426"); rg2.addColorStop(.5, "#5C6448"); rg2.addColorStop(1, "#22271C"); x.fillStyle = rg2; rrect(x, px - 2.6, y0 - 7, 5.2, 13, 2.6); x.fill(); x.fillStyle = "rgba(0,0,0,.55)"; [-1, 1].forEach(function (o) { x.beginPath(); x.arc(px + o, y0 - 5.6, .6, 0, 6.283); x.fill(); }); }
+        else if (q[1] === "gun") { x.fillStyle = "#23261F"; rrect(x, px - 1.6, y0 - 9, 3.2, 14, 1.4); x.fill(); x.fillStyle = "#0B0C0A"; x.fillRect(px - .4, y0 - 12, .8, 3.5); }
+        else if (q[1] === "torp") { x.fillStyle = "#9AA3AB"; rrect(x, px - 1.5, y0 - 10, 3, 18, 1.5); x.fill(); x.fillStyle = "#EA580C"; x.beginPath(); x.arc(px, y0 - 9, 1.5, Math.PI, 0); x.fill(); }
+      });
+    }
+    if (M.sp) [1, -1].forEach(function (sd) { x.fillStyle = bg; rrect(x, sd > 0 ? M.fw - 1 : -M.fw - 4.5, -2, 5.5, 15, 2.6); x.fill(); x.strokeStyle = Lv.rim; x.lineWidth = .5; x.stroke(); });
+    if (M.side) [1, -1].forEach(function (sd) { var nx = sd * (M.fw + 1.8), ng = x.createLinearGradient(nx - 2.6, 0, nx + 2.6, 0); ng.addColorStop(0, lite ? Lv.a : Lv.c); ng.addColorStop(1, lite ? Lv.c : Lv.a); x.fillStyle = ng; rrect(x, nx - 2.6, -18, 5.2, 20, 2.4); x.fill(); x.strokeStyle = Lv.rim; x.lineWidth = .5; x.stroke(); x.fillStyle = "rgba(12,12,10,.8)"; x.beginPath(); x.ellipse(nx, 1, 1.6, 1, 0, 0, 6.283); x.fill(); });
+    // horizontal stabiliser
+    x.fillStyle = bg; rrect(x, -M.st, 37, M.st * 2, 3.2, 1.2); x.fill(); x.strokeStyle = Lv.rim; x.lineWidth = .45; x.stroke();
+    // fuselage
+    x.shadowColor = hexA(GLOW[i], hf.sel === i ? .9 : .4); x.shadowBlur = hf.sel === i ? 18 : 5;
+    x.fillStyle = bg; x.fill(ph); x.shadowBlur = 0;
+    x.save(); x.clip(ph);
+    if (Lv.camo) { var R = rng(31 + i); x.globalAlpha = .55; for (var m = 0; m < 26; m++) { x.fillStyle = Lv.camo[m % Lv.camo.length]; x.beginPath(); x.ellipse((R() - .5) * 22, -48 + R() * 94, 2 + R() * 4, 3 + R() * 6, R() * 3, 0, 6.283); x.fill(); } x.globalAlpha = 1; }
+    if (Lv.stripe) { x.fillStyle = Lv.stripe; x.fillRect(-M.fw, M.ce - 14, M.fw * 2, 2.2); x.fillRect(-.8, M.ce, 1.6, 30); }
+    var fg = x.createLinearGradient(-M.fw, 0, M.fw, 0); fg.addColorStop(0, "rgba(0,0,0,.32)"); fg.addColorStop(lite ? .3 : .7, "rgba(255,255,255,.26)"); fg.addColorStop(1, "rgba(0,0,0,.34)");
+    x.fillStyle = fg; x.fillRect(-M.fw, -52, M.fw * 2, 100);
+    x.strokeStyle = Lv.seam; x.lineWidth = .45; x.beginPath();
+    [-30, -18, M.ce - 2, M.ce + 14, 30].forEach(function (y) { x.moveTo(-M.fw, y); x.lineTo(M.fw, y); });
+    if (!M.can || M.can !== "tandem") { [1, -1].forEach(function (sd) { x.moveTo(sd * M.fw * .82, -26); x.lineTo(sd * M.fw * .82, M.ce - 6); }); }
+    x.stroke();
+    // cargo door / ramp outline
+    if (!isAtk(p.it)) { x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = .6; [1, -1].forEach(function (sd) { x.strokeRect(sd > 0 ? M.fw - 2.2 : -M.fw + .2, -12, 2, 10); }); if (M.ramp) { x.strokeRect(-M.fw * .6, M.ce - 3, M.fw * 1.2, 7); } }
+    // TNI red-white mark on the boom
+    x.fillStyle = "#C8102E"; x.fillRect(-1.6, 24, 1.6, 4); x.fillStyle = "#F8FAFC"; x.fillRect(0, 24, 1.6, 4);
+    x.restore();
+    x.lineJoin = "round"; x.strokeStyle = Lv.rim; x.lineWidth = .7; x.stroke(ph);
+    x.strokeStyle = hexA(COL[i], .9); x.lineWidth = .9 / Math.min(1, k * 1.2); x.stroke(ph);
+    // engine cowling + exhausts
+    var cg2 = x.createLinearGradient(-M.nw, 0, M.nw, 0); cg2.addColorStop(0, lite ? Lv.a : Lv.c); cg2.addColorStop(.5, Lv.b); cg2.addColorStop(1, lite ? Lv.c : Lv.a);
+    x.fillStyle = cg2; rrect(x, -M.nw, M.ry - 13, M.nw * 2, 24, M.nw * .9); x.fill(); x.strokeStyle = Lv.rim; x.lineWidth = .5; x.stroke();
+    x.strokeStyle = Lv.seam; x.beginPath(); x.moveTo(0, M.ry - 12); x.lineTo(0, M.ry + 10); x.stroke();
+    x.fillStyle = "rgba(10,10,8,.85)"; [1, -1].forEach(function (sd) { x.beginPath(); x.ellipse(sd * M.nw * .55, M.ry + 10, M.nw * .3, 1.3, 0, 0, 6.283); x.fill(); });
+    if (p.rpm > .6 && alt > 0) { [1, -1].forEach(function (sd) { var hg2 = x.createLinearGradient(0, M.ry + 11, 0, M.ry + 20); hg2.addColorStop(0, "rgba(255,255,255,.18)"); hg2.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = hg2; x.fillRect(sd * M.nw * .55 - 1.5, M.ry + 11, 3, 9); }); }
+    // nose sensors
+    if (M.nose === "ball") { var sg2 = x.createRadialGradient(-.6, -50.5, 0, 0, -50, 2.6); sg2.addColorStop(0, "#6B7280"); sg2.addColorStop(1, "#111827"); x.fillStyle = sg2; x.beginPath(); x.arc(0, -50, 2.6, 0, 6.283); x.fill(); }
+    else if (M.nose === "gun") { x.fillStyle = "#1A1C17"; x.fillRect(M.fw * .55, -46, 1.4, 6); }
+    else if (M.nose === "wx") { x.fillStyle = "rgba(0,0,0,.35)"; x.beginPath(); x.ellipse(0, -47.5, M.fw * .45, 1.6, 0, 0, 6.283); x.fill(); }
+    if (M.flir) { x.fillStyle = "#1F2937"; x.beginPath(); x.arc(0, -44 + M.fw * .4, 1.8, 0, 6.283); x.fill(); }
+    // canopy glass
+    var glass = function (cx, cy, rx, ry) { var gg = x.createRadialGradient(cx + lx * rx * .4, cy + ly * ry * .4, 0, cx, cy, Math.max(rx, ry) * 1.15); gg.addColorStop(0, "#5B86AD"); gg.addColorStop(.45, "#1D3A57"); gg.addColorStop(1, "#060D16");
+      x.fillStyle = gg; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 6.283); x.fill(); x.strokeStyle = "rgba(15,23,42,.9)"; x.lineWidth = .6; x.stroke();
+      var hx = cx + lx * rx * .35, hy = cy + ly * ry * .4, hg3 = x.createRadialGradient(hx, hy, 0, hx, hy, Math.max(rx, ry) * .55); hg3.addColorStop(0, "rgba(255,255,255,.85)"); hg3.addColorStop(.4, "rgba(165,243,252,.35)"); hg3.addColorStop(1, "rgba(165,243,252,0)");
+      x.fillStyle = hg3; x.beginPath(); x.ellipse(hx, hy, rx * .4, ry * .45, 0, 0, 6.283); x.fill(); };
+    if (M.can === "tandem") { glass(0, -41, M.fw * .72, 4.6); glass(0, -31, M.fw * .82, 5.4); x.strokeStyle = "rgba(15,23,42,.85)"; x.lineWidth = .5; x.beginPath(); x.moveTo(-M.fw * .7, -36); x.lineTo(M.fw * .7, -36); x.stroke(); }
+    else if (M.can === "bubble") { glass(0, -40, M.fw * .9, 9); x.strokeStyle = "rgba(15,23,42,.7)"; x.lineWidth = .5; x.beginPath(); x.moveTo(0, -48); x.lineTo(0, -31); x.stroke(); }
+    else { glass(0, -43.5, M.fw * .78, 4.8); x.strokeStyle = "rgba(15,23,42,.85)"; x.lineWidth = .6; x.beginPath(); x.moveTo(0, -48.5); x.lineTo(0, -39); x.stroke(); }
+    // tail: rotor blur or Fenestron shroud
+    if (M.tail === "fen") { var fg3 = x.createLinearGradient(-3, 0, 3, 0); fg3.addColorStop(0, Lv.c); fg3.addColorStop(.5, Lv.a); fg3.addColorStop(1, Lv.c); x.fillStyle = fg3; rrect(x, -2.6, 37, 5.2, 11, 2.4); x.fill(); x.strokeStyle = Lv.rim; x.lineWidth = .5; x.stroke();
+      x.strokeStyle = "rgba(226,232,240,.4)"; x.lineWidth = .9; x.beginPath(); x.ellipse(0, 42.5, 1.1, 4.4, 0, 0, 6.283); x.stroke(); }
+    else { var tx0 = M.bw * .55 + 1.4; x.fillStyle = Lv.c; x.fillRect(-.9, 38, 1.8, 8); x.fillStyle = "rgba(226,232,240," + (.22 * p.rpm).toFixed(2) + ")"; x.beginPath(); x.ellipse(tx0, 42, 1.3, 6.6, 0, 0, 6.283); x.fill();
+      x.strokeStyle = "rgba(30,34,30,.55)"; x.lineWidth = .8; var ta = t * 50 * p.rpm; x.beginPath(); x.moveTo(tx0, 42 - Math.cos(ta) * 6.4); x.lineTo(tx0, 42 + Math.cos(ta) * 6.4); x.stroke(); }
+    // nav lights + beacon
+    var ex = M.wg || M.st; [[1, "#4ADE80"], [-1, "#F87171"]].forEach(function (nl) { x.shadowColor = nl[1]; x.shadowBlur = 7; x.fillStyle = nl[1]; x.beginPath(); x.arc(nl[0] * ex, M.wg ? M.wy : 38.6, 1.1, 0, 6.283); x.fill(); });
+    if ((t + i * .6) % 1.1 < .1) { x.shadowColor = "#EF4444"; x.shadowBlur = 12; x.fillStyle = "#FCA5A5"; x.beginPath(); x.arc(0, M.ry + 14, 1.2, 0, 6.283); x.fill(); }
+    x.shadowBlur = 0;
+    // main rotor: translucent motion-blur disc + ghosted blades
+    var rr = M.rr, hy = M.ry, rot = t * 24 * p.rpm + i, nb = p.r.blades || 4;
+    var dg = x.createRadialGradient(0, hy, rr * .12, 0, hy, rr);
+    dg.addColorStop(0, "rgba(28,32,26,.04)"); dg.addColorStop(.82, "rgba(28,32,26," + (.08 + .08 * p.rpm).toFixed(3) + ")"); dg.addColorStop(.97, "rgba(40,44,36," + (.2 * p.rpm).toFixed(3) + ")"); dg.addColorStop(1, "rgba(28,32,26,0)");
+    x.fillStyle = dg; x.beginPath(); x.arc(0, hy, rr, 0, 6.283); x.fill();
+    x.strokeStyle = "rgba(255,255,255," + (.1 + .06 * p.rpm).toFixed(3) + ")"; x.lineWidth = .6; x.beginPath(); x.arc(0, hy, rr * .985, 0, 6.283); x.stroke();
+    x.lineCap = "butt";
+    for (var b = 0; b < nb; b++) for (var g = 3; g >= 0; g--) {
+      var ba = rot + b * 6.283 / nb - g * 0.11 * p.rpm;
+      x.strokeStyle = "rgba(24,26,22," + (g ? .1 : .5).toFixed(2) + ")"; x.lineWidth = g ? 2.6 : 2.1;
+      x.beginPath(); x.moveTo(Math.cos(ba) * 3, hy + Math.sin(ba) * 3); x.lineTo(Math.cos(ba) * rr * .97, hy + Math.sin(ba) * rr * .97); x.stroke();
+      if (!g) { x.strokeStyle = "rgba(250,204,21,.55)"; x.lineWidth = 2.1; x.beginPath(); x.moveTo(Math.cos(ba) * rr * .9, hy + Math.sin(ba) * rr * .9); x.lineTo(Math.cos(ba) * rr * .97, hy + Math.sin(ba) * rr * .97); x.stroke(); }
+    }
+    var hg4 = x.createRadialGradient(lx * 1.2, hy + ly * 1.2, 0, 0, hy, 3.6); hg4.addColorStop(0, "#E5E7EB"); hg4.addColorStop(1, "#1F2937");
+    x.fillStyle = hg4; x.beginPath(); x.arc(0, hy, 3.4, 0, 6.283); x.fill();
+    if (M.mast) { x.fillStyle = "#2B2F27"; x.beginPath(); x.ellipse(0, hy, 3.2, 2.2, 0, 0, 6.283); x.fill(); x.fillStyle = "rgba(255,255,255,.35)"; x.beginPath(); x.ellipse(-.8, hy - .6, 1.2, .7, 0, 0, 6.283); x.fill(); }
+    x.restore();
+    // number tag
+    var tx = Math.max(12, p.x - p.sz * .55), ty = Math.max(12, p.y - p.sz * .5);
+    x.shadowColor = "rgba(4,14,32,.5)"; x.shadowBlur = 6; x.fillStyle = COL[i]; x.beginPath(); x.arc(tx, ty, 10, 0, 6.283); x.fill(); x.shadowBlur = 0;
+    x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = i ? "#0B1626" : "#fff"; x.font = "800 11px Inter,system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(i + 1), tx, ty + .5); x.textBaseline = "alphabetic";
+  }
+  function hfClick(e) {
+    if (!hf.cv) return;
+    var r = hf.cv.getBoundingClientRect(), sc = r.width / (hf.w || r.width || 1), mx = (e.clientX - r.left) / sc, my = (e.clientY - r.top) / sc, hit = -1;
+    hf.h.forEach(function (p, i) { if (Math.hypot(mx - p.x, my - p.y) < p.sz * .55) hit = i; });
+    if (hit !== -1) hfSelect(hit);
+  }
+  function hfSelect(i) {
+    hf.sel = hf.sel === i ? -1 : i;
+    var st = $("df-stage"); if (!st) return;
+    var p = hfPair(), c = st.querySelectorAll(".df-call"), tmp = document.createElement("div");
+    [0, 1].forEach(function (j) { tmp.innerHTML = hCallout(p[j], p[1 - j], j); c[j].parentNode.replaceChild(tmp.firstChild, c[j]); });
+    hfResize(); if (!hf.raf) hfDraw();
+  }
+  function hfAction(el) {
+    var a = el.getAttribute("data-hf");
+    if (a === "fire") {
+      if (hf.mode === "A") hfEngage(hf.sel !== -1 ? hf.sel : (hf.eng ? 1 - hf.eng.a : 1 - hf.attacker), false);
+      else { hfReset(); if (!hf.playing) { hf.playing = true; var pb = document.querySelector('[data-hf="play"]'); if (pb) { pb.setAttribute("aria-pressed", "true"); pb.innerHTML = playBtn(true); } } }
+      if (!hf.raf) hfStart();
+    } else if (a === "play") {
+      hf.playing = !hf.playing; el.setAttribute("aria-pressed", hf.playing); el.innerHTML = playBtn(hf.playing);
+      if (hf.playing) { hf.nextAuto = hf.t + 1; hfStart(); } else hfHalt();
+    } else if (a === "swap") {
+      hf.swap = !hf.swap; hfReset(); if (hf.sel !== -1) hf.sel = 1 - hf.sel; dfRender();
+    } else if (a === "pair") {
+      hf.pair = el.getAttribute("data-hfp").split(",").map(Number); hf.swap = false; hf.sel = -1; hfReset(); dfRender();
+    }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) hfHalt(); else if (hf.live && hf.playing) hfStart(); });
+  document.addEventListener("keydown", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-hfsel]");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hfSelect(+el.getAttribute("data-hfsel")); }
   });
 
   if (L) L.on(function () { applyStatic(); render(); if (openId) renderDrawer(); if (!$("cmp-modal").hidden) renderModal(); });

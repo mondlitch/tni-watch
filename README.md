@@ -43,6 +43,14 @@ No framework, no build step. All paths are relative, so it works from a domain r
 
 Stories are sorted newest-first by `sortKey`. The first five `lead: true` stories (by date) make up the hero.
 
+## Rolling archive (1 year)
+
+`data/stories.json` holds up to a rolling **1 year** of stories (append new editions, drop anything older than 365 days). The site only features the **latest week** first:
+
+- "This week" = stories within 7 days of the newest story of `sortKey`. The hero, side leads and initial feed use only these.
+- Older stories sit in the archive behind a **Load more stories (N older)** button (12 per click), under an "Earlier archive" divider.
+- Search always covers the whole archive (15 results per page); branch / source filters reset back to this-week-first (or show the first archive batch if a filter has nothing this week).
+
 ## Run locally
 
 ```bash
@@ -59,7 +67,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Weekly updates
 
-The update routine replaces `data/stories.json` with the new edition (same schema), commits, and pushes to `main`. GitHub Pages redeploys automatically.
+The update routine merges the new edition into `data/stories.json` (same schema, dedupe by `id`, prune anything older than 1 year), commits, and pushes to `main`. GitHub Pages redeploys automatically.
 
 ---
 

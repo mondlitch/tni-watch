@@ -8,7 +8,11 @@
     "Joint": "Joint · Kemhan"
   };
   var BRANCH_ORDER = ["Army", "Navy", "Air Force", "Joint"];
-  var state = { branch: "all", type: "all", q: "" };
+  var state = { branch: "all", type: "all", q: "", extra: 0 };
+  var BATCH = 12;          // older stories revealed per "Load more" click
+  var SEARCH_BATCH = 15;   // search results shown per page
+  var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  var weekCut = 0;         // stories at/after this time are "this week"
   var edition = null;
   var stories = [];
 
@@ -66,6 +70,8 @@
       (isX(s) ? "View post on X " : "Original source ") + EXT + '</a></div>';
   }
 
+  function isWeek(s) { return Date.parse(s.sortKey) >= weekCut; }
+
   function matches(s) {
     if (state.branch !== "all" && s.branch !== state.branch) return false;
     if (state.type !== "all" && s.sourceType !== state.type) return false;
@@ -77,13 +83,14 @@
 
   function renderHero(showHero) {
     var hero = $("hero");
-    var leads = stories.filter(function (s) { return s.lead; });
-    if (!showHero || !leads.length) { hero.hidden = true; hero.innerHTML = ""; return []; }
-    var main = leads[0];
-    var side = leads.slice(1, 5);
+    var weekStories = stories.filter(isWeek);
+    var leads = weekStories.filter(function (s) { return s.lead; });
+    if (!showHero || !weekStories.length) { hero.hidden = true; hero.innerHTML = ""; return []; }
+    var main = leads[0] || weekStories[0];
+    var side = leads.filter(function (s) { return s !== main; }).slice(0, 4);
     // top up the side column with the latest non-lead stories if fewer than 4 leads
     if (side.length < 4) {
-      stories.forEach(function (s) {
+      weekStories.forEach(function (s) {
         if (side.length < 4 && s !== main && side.indexOf(s) === -1) side.push(s);
       });
     }
@@ -103,31 +110,62 @@
     return [main].concat(side);
   }
 
+  function card(s) {
+    return '<article class="card' + (isX(s) ? " is-x" : "") + '">' + pic(s, 'pic-card') + '<div>' +
+      '<span class="eyebrow">' + esc(label(s.branch)) + '</span>' +
+      '<h3><button class="hl-link" data-open="' + esc(s.id) + '">' + highlight(s.headline) + '</button></h3>' +
+      '<p>' + highlight(s.summary) + '</p>' + metaLine(s) + actions(s) + '</div></article>';
+  }
+
   function renderFeed() {
     var filtered = stories.filter(matches);
-    var showHero = state.branch === "all" && state.type === "all" && !state.q.trim();
+    var searching = !!state.q.trim();
+    var showHero = state.branch === "all" && state.type === "all" && !searching;
     var inHero = renderHero(showHero);
-    var list = showHero ? filtered.filter(function (s) { return inHero.indexOf(s) === -1; }) : filtered;
 
-    var title = state.q.trim() ? 'Search: “' + state.q.trim() + '”'
+    var title = searching ? 'Search: “' + state.q.trim() + '”'
       : state.branch === "all" ? (showHero ? "Latest Reports" : "All Reports") : label(state.branch);
     if (state.type === "X") title += " · X Dispatches";
     if (state.type === "Outlet") title += " · News Outlets";
     $("feed-title").textContent = title;
-    $("feed-count").textContent = filtered.length + " of " + stories.length + " stories";
 
-    if (!list.length) {
-      $("feed").innerHTML = '<div class="empty"><strong>No stories match these filters.</strong><br>Try another branch, source type or search term.</div>';
-      return;
+    var weekAll = filtered.filter(isWeek);
+    var older = filtered.filter(function (s) { return !isWeek(s); });
+    var html = "", remaining = 0, btnLabel = "", countText = "";
+
+    if (searching) {
+      // search spans the whole archive, paginated
+      var shownN = Math.min(filtered.length, SEARCH_BATCH + state.extra);
+      html = filtered.slice(0, shownN).map(card).join("");
+      remaining = filtered.length - shownN;
+      countText = "Showing " + shownN + " of " + filtered.length + " matching " + (filtered.length === 1 ? "story" : "stories");
+      btnLabel = "Load more results (" + remaining + " more)";
+    } else {
+      var weekList = showHero ? weekAll.filter(function (s) { return inHero.indexOf(s) === -1; }) : weekAll;
+      var noWeek = weekAll.length === 0 && older.length > 0;
+      var olderShown = Math.min(older.length, (noWeek ? BATCH : 0) + state.extra);
+      remaining = older.length - olderShown;
+      if (noWeek) html += '<div class="archive-note">No stories this week — showing earlier archive</div>';
+      html += weekList.map(card).join("");
+      if (olderShown > 0) {
+        if (weekAll.length > 0) html += '<div class="archive-divider" role="separator"><span>Earlier archive</span></div>';
+        html += older.slice(0, olderShown).map(card).join("");
+      }
+      countText = weekAll.length + " this week · " + older.length + " in archive";
+      if (olderShown > 0) countText = "Showing " + (weekAll.length + olderShown) + " of " + filtered.length + " stories";
+      btnLabel = "Load more stories (" + remaining + " older)";
     }
-    $("feed").innerHTML = list.map(function (s) {
-      return '<article class="card' + (isX(s) ? " is-x" : "") + '">' + pic(s, 'pic-card') + '<div>' +
-        '<span class="eyebrow">' + esc(label(s.branch)) + '</span>' +
-        '<h3><button class="hl-link" data-open="' + esc(s.id) + '">' + highlight(s.headline) + '</button></h3>' +
-        '<p>' + highlight(s.summary) + '</p>' + metaLine(s) + actions(s) + '</div></article>';
-    }).join("");
-  }
+    $("feed-count").textContent = countText;
 
+    if (!html) {
+      $("feed").innerHTML = '<div class="empty"><strong>No stories match these filters.</strong><br>Try another branch, source type or search term.</div>';
+    } else {
+      $("feed").innerHTML = html;
+    }
+    var more = $("more");
+    more.hidden = remaining <= 0;
+    $("more-btn").textContent = btnLabel;
+  }
   function renderSidebar() {
     var total = stories.length;
     var max = 0, counts = {};
@@ -141,7 +179,8 @@
       return '<button class="bd-row" data-branch-jump="' + esc(b) + '"><div class="bd-top"><span>' + esc(label(b)) +
         '</span><span>' + counts[b] + '</span></div><div class="bar"><i style="width:' + pct + '%"></i></div></button>';
     }).join("") +
-      '<div class="bd-total"><span>' + outlets + ' outlet reports</span><span>' + (total - outlets) + ' X dispatches</span></div>';
+      '<div class="bd-total"><span>' + stories.filter(isWeek).length + ' this week</span><span>' + (total - stories.filter(isWeek).length) + ' in archive</span></div>' +
+      '<div class="bd-total bd-sub"><span>' + outlets + ' outlet reports</span><span>' + (total - outlets) + ' X dispatches</span></div>';
 
     var xs = stories.filter(isX).slice(0, 6);
     $("wire").innerHTML = xs.length ? xs.map(function (s) {
@@ -180,6 +219,7 @@
 
   function setBranch(b) {
     state.branch = b;
+    state.extra = 0;
     Array.prototype.forEach.call(document.querySelectorAll("#branch-tabs button"), function (btn) {
       var on = btn.getAttribute("data-branch") === b;
       btn.classList.toggle("active", on);
@@ -189,6 +229,7 @@
   }
   function setType(t) {
     state.type = t;
+    state.extra = 0;
     Array.prototype.forEach.call(document.querySelectorAll("#type-seg button"), function (btn) {
       var on = btn.getAttribute("data-type") === t;
       btn.classList.toggle("active", on);
@@ -210,7 +251,7 @@
     $("q").addEventListener("input", function (e) {
       clearTimeout(t);
       var v = e.target.value;
-      t = setTimeout(function () { state.q = v; renderFeed(); }, 120);
+      t = setTimeout(function () { state.q = v; state.extra = 0; renderFeed(); }, 120);
     });
     document.addEventListener("click", function (e) {
       var o = e.target.closest("[data-open]");
@@ -221,6 +262,7 @@
         document.querySelector(".layout").scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
+      if (e.target.closest("#more-btn")) { state.extra += state.q.trim() ? SEARCH_BATCH : BATCH; renderFeed(); return; }
       if (e.target.closest("[data-close]")) closeReader();
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeReader(); });
@@ -234,7 +276,10 @@
     $("ed-updated").textContent = data.updated || "—";
     $("foot-updated").textContent = data.updated || "";
     $("ed-window").textContent = data.window || "—";
+    weekCut = stories.length ? Date.parse(stories[0].sortKey) - WEEK_MS : 0;
+    var wk = stories.filter(isWeek).length;
     $("ed-count").textContent = stories.length;
+    $("ed-week").textContent = " · " + wk + " this week";
     renderSidebar();
     renderFeed();
     var hash = decodeURIComponent(location.hash.slice(1));

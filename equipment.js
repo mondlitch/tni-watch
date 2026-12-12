@@ -1539,10 +1539,14 @@
   // hub/tail: fraction of sprite height where the main rotor mast and the tail rotor sit
   var HSPR = {
     apache: { f: "heli-apache.png", hub: .41, tail: .93 }, mi35: { f: "heli-mi35.png", hub: .40, tail: .95 },
-    heavy: { f: "heli-heavy.png", hub: .27, tail: .95 }, utility: { f: "heli-utility.png", hub: .32, tail: .93 },
-    light: { f: "heli-light.png", hub: .37, tail: 0 }
+    bell412: { f: "heli-bell412.png", hub: .36, tail: .93 }, blackhawk: { f: "heli-blackhawk.png", hub: .32, tail: .96 },
+    aw189: { f: "heli-aw189.png", hub: .36, tail: .97 }, h225m: { f: "heli-h225m.png", hub: .40, tail: .94 },
+    mi17: { f: "heli-mi17.png", hub: .29, tail: .94 }, puma: { f: "heli-superpuma.png", hub: .35, tail: .93 },
+    panther: { f: "heli-panther.png", hub: .37, tail: 0 }, fennec: { f: "heli-fennec.png", hub: .32, tail: .95 },
+    ec120: { f: "heli-ec120.png", hub: .33, tail: 0 }
   };
-  var HSMAP = { apache: "apache", mi35: "mi35", h225m: "heavy", mi17: "heavy", puma: "heavy", blackhawk: "utility", bell412: "utility", aw189: "utility", fennec: "light", panther: "light", ec120: "light" };
+  // 1-to-1: every helicopter model has its own dedicated sprite
+  var HSMAP = { apache: "apache", mi35: "mi35", h225m: "h225m", mi17: "mi17", puma: "puma", blackhawk: "blackhawk", bell412: "bell412", aw189: "aw189", fennec: "fennec", panther: "panther", ec120: "ec120" };
   var TERR = { img: null, ok: false, tile: null, tk: "" };
   function assetRedraw() { if (hf.live && !hf.raf && hf.ctx) { try { hfDraw(); } catch (e) {} } }
   function loadHeliAssets() {
@@ -1555,12 +1559,12 @@
         s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; assetRedraw();
       };
       im.onerror = function () { s.ok = false; };
-      im.src = "./assets/sprites/" + s.f + "?v=20261212i";
+      im.src = "./assets/sprites/" + s.f + "?v=20261212j";
     });
     var t = new Image(); TERR.img = t;
     t.onload = function () { TERR.ok = true; TERR.tk = ""; FIELD.key = ""; assetRedraw(); };
     t.onerror = function () { TERR.ok = false; };
-    t.src = "./assets/sprites/terrain-plain-field.jpg?v=20261212i";
+    t.src = "./assets/sprites/terrain-plain-field.jpg?v=20261212j";
   }
   function heliSprite(model) { var s = HSPR[HSMAP[model]]; return s && s.ok ? s : null; }
   function terrPattern(x, W, H, d) {

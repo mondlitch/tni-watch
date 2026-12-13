@@ -18,7 +18,7 @@ function localApiStub() {
       res.setHeader("Cache-Control", "no-store");
       res.end(JSON.stringify(body));
     };
-    if (url === "/api/public-state") return send(200, { hiddenStories: [], hiddenEquipment: [] });
+    if (url === "/api/public-state") return send(200, { hiddenStories: [], hiddenEquipment: [], equipmentOverrides: {} });
     if (url === "/api/admin/session") return send(200, { ok: false, preview: true });
     return send(501, { ok: false, error: "preview", message: "The admin API only runs on Cloudflare Pages (or wrangler pages dev)." });
   };

@@ -1,6 +1,6 @@
-// GET/POST /api/admin/state (auth required): sources, hidden stories/equipment, update timing.
+// GET/POST /api/admin/state (auth required): sources, hidden stories/equipment, equipment edits, update timing.
 import { json, requireAdmin, sameOrigin } from "../_auth.js";
-import { loadState, saveState, validId, slugify, validTimezone, TYPES, BRANCHES, CADENCES, DAYS, LOOKBACKS } from "../_store.js";
+import { loadState, saveState, validId, slugify, validTimezone, validEquipmentId, sanitizeEquipmentPatch, MAX_EQUIPMENT_OVERRIDES, TYPES, BRANCHES, CADENCES, DAYS, LOOKBACKS } from "../_store.js";
 
 const bad = (message) => json({ ok: false, error: "bad_request", message }, 400);
 
@@ -9,6 +9,18 @@ export async function onRequestGet({ request, env }) {
   if (auth instanceof Response) return auth;
   const s = await loadState(env);
   return json({ ok: true, kvBound: !!env.TNI_ADMIN_KV, ...s });
+}
+
+// Confirms the id is a real platform in the deployed equipment.json (served by the Pages asset binding).
+// Returns true/false, or null when the asset can't be read (format validation still applies then).
+async function equipmentExists(request, env, id) {
+  if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") return null;
+  try {
+    const r = await env.ASSETS.fetch(new URL("/data/equipment.json", request.url));
+    if (!r.ok) return null;
+    const d = await r.json();
+    return Array.isArray(d.platforms) && d.platforms.some((p) => p && p.id === id);
+  } catch { return null; }
 }
 
 export async function onRequestPost({ request, env }) {
@@ -68,6 +80,20 @@ export async function onRequestPost({ request, env }) {
     case "restore_story": if (!unhide("hiddenStories", b.id)) return bad("Invalid story id."); break;
     case "hide_equipment": if (!hide(s.hiddenEquipment, b.id)) return bad("Invalid equipment id."); break;
     case "restore_equipment": if (!unhide("hiddenEquipment", b.id)) return bad("Invalid equipment id."); break;
+    case "save_equipment_override": {
+      if (!validEquipmentId(b.id)) return bad("Invalid equipment id.");
+      if (await equipmentExists(request, env, b.id) === false) return bad("Unknown equipment id.");
+      const r = sanitizeEquipmentPatch(b.patch);
+      if (!r.ok) return bad(r.message);
+      if (!Object.prototype.hasOwnProperty.call(s.equipmentOverrides, b.id) && Object.keys(s.equipmentOverrides).length >= MAX_EQUIPMENT_OVERRIDES) return bad("Too many edited platforms.");
+      s.equipmentOverrides[b.id] = r.patch;
+      break;
+    }
+    case "reset_equipment_override": {
+      if (!validEquipmentId(b.id)) return bad("Invalid equipment id.");
+      delete s.equipmentOverrides[b.id];
+      break;
+    }
     case "update_schedule": {
       const cadence = b.cadence, dayOfWeek = b.dayOfWeek, time = b.time;
       const timezone = b.timezone == null || b.timezone === "" ? "Pacific/Auckland" : b.timezone;

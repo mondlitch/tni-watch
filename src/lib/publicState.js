@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
+import { normalizeOverrides } from "./equipmentOverrides.js";
 
-const EMPTY = { hiddenStories: new Set(), hiddenEquipment: new Set() };
+export { applyEquipmentOverrides, mergeEquipment } from "./equipmentOverrides.js";
+
+const EMPTY = { hiddenStories: new Set(), hiddenEquipment: new Set(), equipmentOverrides: {} };
 
 /**
- * Live "hidden" lists set from the /admin developer page (Cloudflare Pages Function + KV).
- * Silently falls back to "nothing hidden" when the API is absent (vite dev/preview, GitHub Pages)
- * or returns anything other than JSON.
+ * Live state set from the /admin developer page (Cloudflare Pages Function + KV):
+ * hidden story / equipment IDs and per-platform equipment edits.
+ * Silently falls back to "nothing hidden, nothing edited" when the API is absent (vite dev/preview,
+ * GitHub Pages) or returns anything other than JSON.
  */
 export function usePublicState() {
   const [state, setState] = useState(EMPTY);
@@ -16,7 +20,11 @@ export function usePublicState() {
       .then((d) => {
         if (!alive || !d) return;
         const arr = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
-        setState({ hiddenStories: new Set(arr(d.hiddenStories)), hiddenEquipment: new Set(arr(d.hiddenEquipment)) });
+        setState({
+          hiddenStories: new Set(arr(d.hiddenStories)),
+          hiddenEquipment: new Set(arr(d.hiddenEquipment)),
+          equipmentOverrides: normalizeOverrides(d.equipmentOverrides),
+        });
       })
       .catch(() => {});
     return () => { alive = false; };

@@ -9,7 +9,7 @@ import AnimatedNumber from "../components/AnimatedNumber.jsx";
 import { useLang, Bi } from "../context/LangContext.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { t, isOrder, isPlanned, matches, ALLCATS, ASSET } from "../lib/equipmentCore.js";
-import { usePublicState } from "../lib/publicState.js";
+import { usePublicState, applyEquipmentOverrides } from "../lib/publicState.js";
 
 const BRANCHES = ["Navy", "Army", "Air Force"];
 const DESC = "Interactive guide to the equipment of the Indonesian Armed Forces (TNI): ships, submarines, armour, artillery, missiles, air defence, aircraft, helicopters and drones, in service, on order and planned. Small arms excluded.";
@@ -26,7 +26,7 @@ export default function EquipmentPage() {
   usePageMeta(lang === "id" ? "Alutsista — TNI Watch" : "Equipment — TNI Watch", DESC);
 
   const [data, setData] = useState(null);
-  const { hiddenEquipment } = usePublicState();
+  const { hiddenEquipment, equipmentOverrides } = usePublicState();
   const [err, setErr] = useState(null);
   const [branch, setBranch] = useState("all");
   const [cat, setCat] = useState("all");
@@ -54,7 +54,11 @@ export default function EquipmentPage() {
   // debounced search (100 ms, as before)
   useEffect(() => { const tm = setTimeout(() => setQ(qInput), 100); return () => clearTimeout(tm); }, [qInput]);
 
-  const items = useMemo(() => ((data && data.platforms) || []).filter((i) => !hiddenEquipment.has(i.id)), [data, hiddenEquipment]);
+  // base platforms (never mutated) + live /admin edits, minus deleted ones; feeds cards, filters, search, SpecModal and Compare
+  const items = useMemo(
+    () => applyEquipmentOverrides((data && data.platforms) || [], equipmentOverrides).filter((i) => !hiddenEquipment.has(i.id)),
+    [data, hiddenEquipment, equipmentOverrides]
+  );
   const index = useMemo(() => { const m = new Map(); items.forEach((i) => m.set(i.id, i)); return m; }, [items]);
   const byId = useCallback((id) => index.get(id), [index]);
   const catsByBranch = useMemo(() => {

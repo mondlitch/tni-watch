@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta.js";
-import { ASSET } from "../lib/equipmentCore.js";
+import { ASSET, T, SPEC_ORDER, ALLCATS } from "../lib/equipmentCore.js";
+import { mergeEquipment, normalizeOverrides } from "../lib/equipmentOverrides.js";
 
 /**
  * Hidden developer page (/admin). Not linked from the Navbar or Footer.
@@ -160,11 +161,13 @@ function SourcesTab({ state, act, busy }) {
 }
 
 /* ---------------- Stories / Equipment tabs ---------------- */
-function ItemsTab({ kind, items, hidden, act, busy }) {
+function ItemsTab({ kind, items, hidden, act, busy, overrides, onEdit }) {
   const [q, setQ] = useState("");
   const [branch, setBranch] = useState("all");
   const [showDeleted, setShowDeleted] = useState(false);
   const isStory = kind === "story";
+  const edited = overrides || {};
+  const editedCount = isStory ? 0 : items.filter((i) => Object.prototype.hasOwnProperty.call(edited, i.id)).length;
   const hiddenSet = useMemo(() => new Set(hidden), [hidden]);
   const branches = useMemo(() => Array.from(new Set(items.map((i) => i.branch))).sort(), [items]);
   const list = useMemo(() => {
@@ -184,7 +187,7 @@ function ItemsTab({ kind, items, hidden, act, busy }) {
     <section>
       <div className="adm-sec-head">
         <h2>{isStory ? "Stories" : "Equipment"}</h2>
-        <span className="muted small">{items.length - hiddenSet.size} live · {hiddenSet.size} deleted</span>
+        <span className="muted small">{items.length - hiddenSet.size} live · {hiddenSet.size} deleted{isStory ? "" : " · " + editedCount + " edited"}</span>
       </div>
       <div className="adm-filter">
         <label className="search adm-search">
@@ -205,7 +208,7 @@ function ItemsTab({ kind, items, hidden, act, busy }) {
         {list.map((i) => (
           <li key={i.id}>
             <div className="adm-main">
-              <strong>{isStory ? i.headline : i.name}</strong>
+              <strong>{isStory ? i.headline : i.name}{!isStory && Object.prototype.hasOwnProperty.call(edited, i.id) && <span className="adm-edited">Edited</span>}</strong>
               <span className="adm-tags">
                 <span className="tag">{i.branch}</span>
                 {isStory ? <span className="tag plain">{i.published || ""}{i.source ? " · " + i.source : ""}</span>
@@ -216,7 +219,10 @@ function ItemsTab({ kind, items, hidden, act, busy }) {
               {showDeleted ? (
                 <button type="button" className="btn ghost" disabled={busy} onClick={() => act({ action: restA, id: i.id })}>Restore</button>
               ) : (
-                <button type="button" className="btn ghost adm-del" disabled={busy} onClick={() => act({ action: hideA, id: i.id })}>Delete</button>
+                <>
+                  {!isStory && onEdit && <button type="button" className="btn ghost adm-edit" disabled={busy} onClick={() => onEdit(i.id)} aria-label={"Edit " + i.name}>Edit</button>}
+                  <button type="button" className="btn ghost adm-del" disabled={busy} onClick={() => act({ action: hideA, id: i.id })} aria-label={"Delete " + (isStory ? i.headline : i.name)}>Delete</button>
+                </>
               )}
             </div>
           </li>
@@ -224,6 +230,221 @@ function ItemsTab({ kind, items, hidden, act, busy }) {
         {!list.length && <li className="adm-empty">{showDeleted ? "Nothing deleted." : "No matches."}</li>}
       </ul>
     </section>
+  );
+}
+
+/* ---------------- Equipment editor ---------------- */
+const EQ_BRANCHES = ["Navy", "Army", "Air Force"];
+const EQ_STATUS = [{ v: "service", l: "In service" }, { v: "order", l: "On order" }, { v: "planned", l: "Planned" }];
+const TEXT_FIELDS = ["name", "cls", "count_en", "count_id", "origin_en", "origin_id", "manufacturer", "role_en", "role_id", "units", "summary_en", "summary_id", "ref"];
+const REQUIRED = { name: "Name", count_en: "Fleet (English)", role_en: "Role (English)", origin_en: "Origin (English)", summary_en: "English summary" };
+const MAX = { name: 120, cls: 200, count_en: 200, count_id: 200, origin_en: 120, origin_id: 120, manufacturer: 200, role_en: 200, role_id: 200, units: 800, summary_en: 2500, summary_id: 2500, ref: 500 };
+const specName = (k) => (T.en[k] && T.en[k] !== k ? T.en[k] : k.charAt(0).toUpperCase() + k.slice(1));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+let rowSeq = 0;
+
+function toForm(it) {
+  const f = {};
+  TEXT_FIELDS.forEach((k) => { f[k] = it[k] == null ? "" : String(it[k]); });
+  f.branch = it.branch; f.category = it.category; f.status = it.status;
+  f.inService = String(it.inService ?? 0); f.onOrder = String(it.onOrder ?? 0);
+  const keys = Array.isArray(it.key) ? it.key : [];
+  f.specs = Object.keys(it.specs || {}).map((k) => {
+    const v = it.specs[k];
+    const o = v && typeof v === "object";
+    return { rid: ++rowSeq, key: k, en: o ? v.en || "" : String(v), id: o ? v.id || "" : "", card: keys.includes(k) };
+  });
+  return f;
+}
+
+/** Full set of editable fields from the form, shaped exactly like equipment.json. */
+function fromForm(f) {
+  const out = {};
+  TEXT_FIELDS.forEach((k) => { out[k] = f[k].trim(); });
+  out.branch = f.branch; out.category = f.category; out.status = f.status;
+  out.inService = Number(f.inService); out.onOrder = Number(f.onOrder);
+  out.specs = {};
+  f.specs.forEach((r) => { const en = r.en.trim(), id = r.id.trim(); if (r.key && en) out.specs[r.key] = id ? { en, id } : en; });
+  out.key = f.specs.filter((r) => r.card && r.key && r.en.trim() && out.specs[r.key] !== undefined).map((r) => r.key).filter((k, i, a) => a.indexOf(k) === i);
+  return out;
+}
+
+function validate(f) {
+  for (const k of Object.keys(REQUIRED)) if (!f[k].trim()) return REQUIRED[k] + " is required.";
+  for (const k of Object.keys(MAX)) if (f[k].length > MAX[k]) return k + " is too long (max " + MAX[k] + ").";
+  for (const k of ["inService", "onOrder"]) { const n = Number(f[k]); if (f[k] === "" || !Number.isInteger(n) || n < 0 || n > 100000) return (k === "inService" ? "In service" : "On order") + " must be a whole number (0–100000)."; }
+  if (f.ref.trim() && !/^https?:\/\/\S+$/i.test(f.ref.trim())) return "Source link must start with http:// or https://.";
+  const seen = new Set();
+  for (const r of f.specs) {
+    if (!r.key) return "Pick a name for every spec row.";
+    if (seen.has(r.key)) return "Spec \"" + specName(r.key) + "\" is listed twice.";
+    seen.add(r.key);
+    if (!r.en.trim()) return "Spec \"" + specName(r.key) + "\" needs an English value (or delete the row).";
+    if (r.en.length > 300 || r.id.length > 300) return "Spec values are limited to 300 characters.";
+  }
+  if (f.specs.length > 30) return "Up to 30 specs per platform.";
+  if (f.specs.filter((r) => r.card).length > 6) return "Show at most 6 specs on the card.";
+  return null;
+}
+
+function EquipmentEditor({ base, override, act, busy, onClose }) {
+  const effective = useMemo(() => mergeEquipment(base, override), [base, override]);
+  const [f, setF] = useState(() => toForm(effective));
+  const [err, setErr] = useState(null);
+  const initial = useRef(JSON.stringify(fromForm(toForm(effective))));
+  const bodyRef = useRef(null);
+  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const setRow = (rid, k, v) => setF((x) => ({ ...x, specs: x.specs.map((r) => (r.rid === rid ? { ...r, [k]: v } : r)) }));
+  const delRow = (rid) => setF((x) => ({ ...x, specs: x.specs.filter((r) => r.rid !== rid) }));
+  const addRow = () => {
+    setF((x) => {
+      const used = new Set(x.specs.map((r) => r.key));
+      const key = SPEC_ORDER.find((k) => !used.has(k)) || "";
+      return { ...x, specs: x.specs.concat({ rid: ++rowSeq, key, en: "", id: "", card: false }) };
+    });
+    setTimeout(() => { const b = bodyRef.current; if (b) { const rows = b.querySelectorAll(".adm-spec"); const last = rows[rows.length - 1]; if (last) { last.scrollIntoView({ block: "nearest" }); const i = last.querySelector("input"); if (i) i.focus(); } } }, 30);
+  };
+  const hasOverride = !!override;
+  const dirty = JSON.stringify(fromForm(f)) !== initial.current;
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape" && !busy) onClose(); };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [onClose, busy]);
+
+  const save = async (e) => {
+    e.preventDefault();
+    const v = validate(f);
+    if (v) { setErr(v); return; }
+    setErr(null);
+    const full = fromForm(f);
+    const baseFull = fromForm(toForm(base));
+    const patch = {};
+    Object.keys(full).forEach((k) => { if (!same(full[k], baseFull[k])) patch[k] = full[k]; });
+    if (patch.specs && !patch.key) patch.key = full.key; // keep card chips consistent with replaced specs
+    if (!Object.keys(patch).length) {
+      if (hasOverride) { if (await act({ action: "reset_equipment_override", id: base.id }, "Matches the original data, so the edit was removed.")) onClose(); }
+      else onClose();
+      return;
+    }
+    if (await act({ action: "save_equipment_override", id: base.id, patch }, "Saved \"" + full.name + "\". Live site updated.")) onClose();
+  };
+  const reset = async () => {
+    if (!window.confirm("Reset \"" + base.name + "\" to its original data? Your edits will be removed.")) return;
+    if (await act({ action: "reset_equipment_override", id: base.id }, "Reset \"" + base.name + "\" to default.")) onClose();
+  };
+
+  const used = new Set(f.specs.map((r) => r.key));
+  const keyOptions = (cur) => {
+    const opts = SPEC_ORDER.slice();
+    Object.keys(base.specs || {}).forEach((k) => { if (!opts.includes(k)) opts.push(k); });
+    if (cur && !opts.includes(cur)) opts.push(cur);
+    return opts;
+  };
+  const txt = (k, label, opts = {}) => (
+    <div className={"adm-field" + (opts.wide ? " adm-span" : "")}>
+      <label htmlFor={"ee-" + k}>{label}</label>
+      {opts.area
+        ? <textarea id={"ee-" + k} value={f[k]} onChange={set(k)} rows={opts.rows || 4} maxLength={MAX[k]} lang={opts.lang} />
+        : <input id={"ee-" + k} value={f[k]} onChange={set(k)} maxLength={MAX[k]} lang={opts.lang} type={opts.type || "text"} inputMode={opts.inputMode} />}
+    </div>
+  );
+
+  return (
+    <div className="adm-modal" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}>
+      <form className="adm-sheet" role="dialog" aria-modal="true" aria-labelledby="ee-title" onSubmit={save}>
+        <header className="adm-sheet-head">
+          <div className="adm-sheet-title">
+            <span className="eyebrow">Edit equipment{hasOverride ? " · edited" : ""}</span>
+            <h2 id="ee-title">{f.name || base.name}</h2>
+            <span className="adm-id">{base.id}</span>
+          </div>
+          <button type="button" className="adm-x" onClick={onClose} disabled={busy} aria-label="Close editor">×</button>
+        </header>
+        <div className="adm-sheet-body" ref={bodyRef}>
+          <fieldset className="adm-fs">
+            <legend>Identity</legend>
+            <div className="adm-eg">
+              {txt("name", "Name", { wide: true })}
+              {txt("cls", "Class / variant", { wide: true })}
+              <div className="adm-field"><label htmlFor="ee-branch">Branch</label>
+                <select id="ee-branch" value={f.branch} onChange={set("branch")}>{EQ_BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}</select></div>
+              <div className="adm-field"><label htmlFor="ee-category">Category</label>
+                <select id="ee-category" value={f.category} onChange={set("category")}>{ALLCATS.map((c) => <option key={c} value={c}>{T.en[c] || c}</option>)}</select></div>
+              {txt("manufacturer", "Manufacturer", { wide: true })}
+            </div>
+          </fieldset>
+          <fieldset className="adm-fs">
+            <legend>Status &amp; fleet</legend>
+            <div className="adm-eg">
+              <div className="adm-field"><label htmlFor="ee-status">Status</label>
+                <select id="ee-status" value={f.status} onChange={set("status")}>{EQ_STATUS.map((s) => <option key={s.v} value={s.v}>{s.l}</option>)}</select></div>
+              <div className="adm-field adm-pair">
+                <div className="adm-field"><label htmlFor="ee-inService">In service</label>
+                  <input id="ee-inService" type="number" min="0" max="100000" step="1" inputMode="numeric" value={f.inService} onChange={set("inService")} /></div>
+                <div className="adm-field"><label htmlFor="ee-onOrder">On order</label>
+                  <input id="ee-onOrder" type="number" min="0" max="100000" step="1" inputMode="numeric" value={f.onOrder} onChange={set("onOrder")} /></div>
+              </div>
+              {txt("count_en", "Fleet text (English)")}
+              {txt("count_id", "Fleet text (Bahasa Indonesia)", { lang: "id" })}
+              {txt("units", "Units / hulls", { wide: true, area: true, rows: 2 })}
+            </div>
+          </fieldset>
+          <fieldset className="adm-fs">
+            <legend>Role &amp; origin</legend>
+            <div className="adm-eg">
+              {txt("role_en", "Role (English)")}
+              {txt("role_id", "Role (Bahasa Indonesia)", { lang: "id" })}
+              {txt("origin_en", "Origin / country (English)")}
+              {txt("origin_id", "Origin / country (Bahasa Indonesia)", { lang: "id" })}
+            </div>
+          </fieldset>
+          <fieldset className="adm-fs">
+            <legend>Summary</legend>
+            <div className="adm-eg">
+              {txt("summary_en", "English summary", { wide: true, area: true, rows: 5 })}
+              {txt("summary_id", "Bahasa Indonesia summary", { wide: true, area: true, rows: 5, lang: "id" })}
+              {txt("ref", "Source link", { wide: true, type: "url", inputMode: "url" })}
+            </div>
+          </fieldset>
+          <fieldset className="adm-fs">
+            <legend>Specs <span className="adm-legend-note">· tick "Card" to show a spec on the equipment card (max 6)</span></legend>
+            <ul className="adm-specs">
+              {f.specs.map((r) => (
+                <li key={r.rid} className="adm-spec">
+                  <div className="adm-spec-top">
+                    <select value={r.key} onChange={(e) => setRow(r.rid, "key", e.target.value)} aria-label="Spec name">
+                      {!r.key && <option value="">Choose…</option>}
+                      {keyOptions(r.key).map((k) => <option key={k} value={k} disabled={k !== r.key && used.has(k)}>{specName(k)}{SPEC_ORDER.includes(k) ? "" : " (not shown on site)"}</option>)}
+                    </select>
+                    <label className="adm-card-chk"><input type="checkbox" checked={r.card} onChange={(e) => setRow(r.rid, "card", e.target.checked)} /> Card</label>
+                    <button type="button" className="adm-spec-del" onClick={() => delRow(r.rid)} aria-label={"Remove spec " + specName(r.key)}>Remove</button>
+                  </div>
+                  <div className="adm-spec-vals">
+                    <input value={r.en} onChange={(e) => setRow(r.rid, "en", e.target.value)} maxLength={300} placeholder="Value (English)" aria-label={specName(r.key) + " value (English)"} />
+                    <input value={r.id} onChange={(e) => setRow(r.rid, "id", e.target.value)} maxLength={300} placeholder="Nilai (Indonesia, optional)" aria-label={specName(r.key) + " value (Bahasa Indonesia)"} lang="id" />
+                  </div>
+                </li>
+              ))}
+              {!f.specs.length && <li className="adm-empty">No specs. Add one below.</li>}
+            </ul>
+            <button type="button" className="btn ghost adm-add-spec" onClick={addRow} disabled={f.specs.length >= 30}>+ Add spec</button>
+          </fieldset>
+        </div>
+        <footer className="adm-sheet-foot">
+          {err && <p className="adm-err" role="alert">{err}</p>}
+          <div className="adm-sheet-acts">
+            {hasOverride && <button type="button" className="btn ghost adm-reset" onClick={reset} disabled={busy}>Reset to default</button>}
+            <span className="adm-flex" />
+            <button type="button" className="btn ghost" onClick={onClose} disabled={busy}>Cancel</button>
+            <button type="submit" className="btn" disabled={busy || !dirty}>{busy ? "Saving…" : "Save changes"}</button>
+          </div>
+        </footer>
+      </form>
+    </div>
   );
 }
 
@@ -297,6 +518,11 @@ export default function AdminPage() {
   const [toast, setToast] = useState(null);
   const [stories, setStories] = useState([]);
   const [equipment, setEquipment] = useState([]);
+  const [editId, setEditId] = useState(null);
+  const overrides = useMemo(() => normalizeOverrides(state && state.equipmentOverrides), [state]);
+  const effectiveEquipment = useMemo(() => equipment.map((i) => (overrides[i.id] ? mergeEquipment(i, overrides[i.id]) : i)), [equipment, overrides]);
+  const editBase = editId ? equipment.find((i) => i.id === editId) : null;
+  const closeEditor = useCallback(() => setEditId(null), []);
 
   const load = useCallback(async () => {
     const ses = await api("/api/admin/session");
@@ -364,12 +590,15 @@ export default function AdminPage() {
             <div className="adm-panel">
               {tab === "sources" && <SourcesTab state={state} act={act} busy={busy} />}
               {tab === "stories" && <ItemsTab kind="story" items={stories} hidden={state.hiddenStories} act={act} busy={busy} />}
-              {tab === "equipment" && <ItemsTab kind="equipment" items={equipment} hidden={state.hiddenEquipment} act={act} busy={busy} />}
+              {tab === "equipment" && <ItemsTab kind="equipment" items={effectiveEquipment} hidden={state.hiddenEquipment} act={act} busy={busy} overrides={overrides} onEdit={setEditId} />}
               {tab === "timing" && <TimingTab state={state} act={act} busy={busy} />}
             </div>
           </>
         )}
       </main>
+      {phase === "ready" && editBase && (
+        <EquipmentEditor key={editBase.id} base={editBase} override={overrides[editBase.id] || null} act={act} busy={busy} onClose={closeEditor} />
+      )}
       {toast && <div className={"adm-toast" + (toast.ok ? "" : " err")} role="status">{toast.text}</div>}
     </div>
   );

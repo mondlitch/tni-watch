@@ -3904,16 +3904,16 @@
    "status": "order",
    "inService": 0,
    "onOrder": 12,
-   "count_en": "12 on order (2026)",
-   "count_id": "12 dipesan (2026)",
+   "count_en": "12 on order (2026) · LoI for 24 more (+12 options, Feb 2026)",
+   "count_id": "12 dipesan (2026) · LoI 24 unit lagi (+12 opsi, Feb 2026)",
    "origin_en": "Italy",
    "origin_id": "Italia",
    "manufacturer": "Leonardo",
    "role_en": "Light fighter & fighter trainer",
    "role_id": "Pesawat tempur ringan & latih tempur",
    "units": "—",
-   "summary_en": "Ordered in 2026, firming a February letter of intent, to train fighter pilots and fly light-combat missions.",
-   "summary_id": "Dipesan pada 2026 setelah surat minat Februari, untuk melatih pilot tempur sekaligus misi tempur ringan.",
+   "summary_en": "Ordered in 2026, firming a February letter of intent, to train fighter pilots and fly light-combat missions. Alongside the 12 contracted, a Feb 2026 LoI covers 24 more (+12 options).",
+   "summary_id": "Dipesan pada 2026 setelah surat minat Februari, untuk melatih pilot tempur sekaligus misi tempur ringan. Selain 12 yang dikontrak, LoI Feb 2026 mencakup 24 unit lagi (+12 opsi).",
    "specs": {
     "speed": {
      "en": "~1,090 km/h (max, Mach 0.95)",
@@ -4210,8 +4210,8 @@
    "manufacturer": "Airbus Defence and Space",
    "role_en": "Strategic airlifter & aerial tanker",
    "role_id": "Pesawat angkut strategis & tanker udara",
-   "summary_en": "Two multi-role transport/tanker A400Ms ordered in 2021. On 30 November 2026 the Air Force stood up Air Squadron 30 at Halim dedicated to the type; it has also flown aid to Wamena.",
-   "summary_id": "Dua A400M multiperan angkut/tanker yang dipesan pada 2021. Pada 30 November 2026 TNI AU meresmikan Skadron Udara 30 di Halim khusus untuk pesawat ini; A400M juga telah mengangkut bantuan ke Wamena.",
+   "summary_en": "Two multi-role transport/tanker A400Ms ordered in 2021. On 30 November 2026 the Air Force stood up Air Squadron 30 at Halim dedicated to the type; it has also flown aid to Wamena. A 2021 Letter of Intent also covers 4 additional aircraft.",
+   "summary_id": "Dua A400M multiperan angkut/tanker yang dipesan pada 2021. Pada 30 November 2026 TNI AU meresmikan Skadron Udara 30 di Halim khusus untuk pesawat ini; A400M juga telah mengangkut bantuan ke Wamena. Letter of Intent 2021 juga mencakup 4 pesawat tambahan.",
    "specs": {
     "payload": "up to ~37 t",
     "speed": {
@@ -4554,10 +4554,10 @@
    "name": "NC212 / NC212i",
    "cls": "Light tactical transport",
    "status": "service",
-   "inService": 13,
+   "inService": 17,
    "onOrder": 1,
-   "count_en": "13 in service · +1",
-   "count_id": "13 aktif · +1",
+   "count_en": "~18: 17 in service (13 transport + 3 recce/cloud-seeding + 2 nav trainers) · +1 on order",
+   "count_id": "~18: 17 aktif (13 angkut + 3 intai/modifikasi cuaca + 2 latih navigasi) · +1 dipesan",
    "origin_en": "Indonesia / Spain",
    "origin_id": "Indonesia / Spanyol",
    "manufacturer": "PTDI",
@@ -9733,6 +9733,1317 @@
    "imageCredit": "Indonesian Marine Corps; Pasmar 1 / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Uavtek_Bug_FX_Nano_UAS_Quadcopter_1A.jpg",
    "imageAlt": "Uavtek Bug Nano"
+  },
+  {
+   "id": "trisula-u",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "TriSula-U (SİPER Block 2)",
+   "cls": "Long-range SAM / ABM system",
+   "status": "order",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "On order",
+   "count_id": "Dipesan",
+   "origin_en": "Türkiye",
+   "origin_id": "Turki",
+   "manufacturer": "Roketsan / Aselsan",
+   "role_en": "Long-range air & missile defence",
+   "role_id": "Pertahanan udara & rudal jarak jauh",
+   "units": "Kopasgat",
+   "summary_en": "Indonesian designation for the Turkish SİPER Block 2 long-range surface-to-air system, ordered as the top tier of the TriSula layered network.",
+   "summary_id": "Sebutan Indonesia untuk sistem rudal permukaan-ke-udara jarak jauh SİPER Block 2 Turki, dipesan sebagai lapis teratas jaringan TriSula.",
+   "specs": {
+    "range": {
+     "en": "~150 km (Block 2, reported)",
+     "id": "~150 km (Block 2, dilaporkan)"
+    },
+    "speed": {
+     "en": "Mach 4+ class (reported)",
+     "id": "Kelas Mach 4+ (dilaporkan)"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/trisula-u.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "imageAlt": "TriSula-U (SİPER Block 2)",
+   "context": true
+  },
+  {
+   "id": "trisula-o",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "TriSula-O (Hisar-O)",
+   "cls": "Medium-range SAM system",
+   "status": "order",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "On order",
+   "count_id": "Dipesan",
+   "origin_en": "Türkiye",
+   "origin_id": "Turki",
+   "manufacturer": "Roketsan / Aselsan",
+   "role_en": "Medium-range air defence",
+   "role_id": "Pertahanan udara jarak menengah",
+   "units": "Kopasgat",
+   "summary_en": "Indonesian variant of the Turkish Hisar-O medium-range missile system, the middle tier of TriSula.",
+   "summary_id": "Varian Indonesia dari sistem rudal jarak menengah Hisar-O Turki, lapis tengah TriSula.",
+   "specs": {
+    "range": {
+     "en": "~25 km (Hisar-O)",
+     "id": "~25 km (Hisar-O)"
+    },
+    "speed": {
+     "en": "Mach 2+ class",
+     "id": "Kelas Mach 2+"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/trisula-o.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "imageAlt": "TriSula-O (Hisar-O)",
+   "context": true
+  },
+  {
+   "id": "skyshield",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "Oerlikon Skyshield Mk2 35 mm",
+   "cls": "Gun-based air defence system",
+   "status": "service",
+   "inService": 10,
+   "onOrder": 0,
+   "count_en": "10 fire units (× 4 guns)",
+   "count_id": "10 unit tembak (× 4 meriam)",
+   "origin_en": "Switzerland / Germany",
+   "origin_id": "Swiss / Jerman",
+   "manufacturer": "Rheinmetall Air Defence",
+   "role_en": "Point air defence (AHEAD 35 mm)",
+   "role_id": "Pertahanan udara titik (AHEAD 35 mm)",
+   "units": "Kopasgat",
+   "summary_en": "Revolver 35 mm guns firing programmable AHEAD ammunition, protecting air bases and key sites alongside NASAMS.",
+   "summary_id": "Meriam revolver 35 mm dengan amunisi AHEAD yang dapat diprogram, melindungi pangkalan udara dan objek vital bersama NASAMS.",
+   "specs": {
+    "range": {
+     "en": "~4 km effective",
+     "id": "~4 km efektif"
+    },
+    "speed": {
+     "en": "1,000 rds/min per gun",
+     "id": "1.000 butir/menit per meriam"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/skyshield.jpg",
+   "imageCredit": "Supadio Air Force Base / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_Oerlikon_Skyshield_GBADS_at_Supadio_AFB,_West_Kalimantan._March_2023.jpg",
+   "imageAlt": "Oerlikon Skyshield Mk2 35 mm",
+   "context": true
+  },
+  {
+   "id": "chiron",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "LIG Nex1 KP-SAM Chiron",
+   "cls": "MANPADS",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "South Korea",
+   "origin_id": "Korea Selatan",
+   "manufacturer": "LIG Nex1",
+   "role_en": "Very-short-range missile",
+   "role_id": "Rudal jarak sangat pendek",
+   "units": "Kopasgat",
+   "summary_en": "Korean shoulder-fired / tripod missiles used for point defence of air bases.",
+   "summary_id": "Rudal panggul / tripod Korea untuk pertahanan titik pangkalan udara.",
+   "specs": {
+    "range": {
+     "en": "~7 km",
+     "id": "~7 km"
+    },
+    "speed": {
+     "en": "Mach 2.1",
+     "id": "Mach 2,1"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/chiron.jpg",
+   "imageCredit": "대한민국 국군 Republic of Korea Armed Forces / Wikimedia Commons (CC BY-SA 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KP-SAM_of_the_Republic_of_Korea_Navy,_2013.jpg",
+   "imageAlt": "LIG Nex1 KP-SAM Chiron",
+   "context": true
+  },
+  {
+   "id": "qw-19",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "QW-19",
+   "cls": "MANPADS",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "China",
+   "origin_id": "Tiongkok",
+   "manufacturer": "CPMIEC",
+   "role_en": "Very-short-range missile",
+   "role_id": "Rudal jarak sangat pendek",
+   "units": "Kopasgat",
+   "summary_en": "Chinese shoulder-fired infrared-guided missiles for close air-base defence.",
+   "summary_id": "Rudal panggul berpemandu inframerah Tiongkok untuk pertahanan dekat pangkalan udara.",
+   "specs": {
+    "range": {
+     "en": "~6 km (reported)",
+     "id": "~6 km (dilaporkan)"
+    },
+    "speed": {
+     "en": "Supersonic",
+     "id": "Supersonik"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/qw-19.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "imageAlt": "QW-19",
+   "context": true
+  },
+  {
+   "id": "zastava-m55",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "Zastava M55 A2 20 mm",
+   "cls": "Triple-barrel towed AA gun",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Yugoslavia / Serbia",
+   "origin_id": "Yugoslavia / Serbia",
+   "manufacturer": "Zastava Arms",
+   "role_en": "Towed AA gun",
+   "role_id": "Meriam hanud tarik",
+   "units": "Kopasgat",
+   "summary_en": "Triple 20 mm Hispano-derived light AA guns for last-ditch air-base defence.",
+   "summary_id": "Meriam hanud ringan 20 mm laras tiga turunan Hispano untuk pertahanan terakhir pangkalan udara.",
+   "specs": {
+    "range": {
+     "en": "~1.5–2 km effective",
+     "id": "~1,5–2 km efektif"
+    },
+    "speed": {
+     "en": "3 × 700 rds/min",
+     "id": "3 × 700 butir/menit"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/zastava-m55.jpg",
+   "imageCredit": "MoserB at de.wikipedia / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:20_mm_M55.JPG",
+   "imageAlt": "Zastava M55 A2 20 mm",
+   "context": true
+  },
+  {
+   "id": "cheongung",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "Cheongung II (KM-SAM Block 2)",
+   "cls": "Medium-range SAM / ABM system",
+   "status": "planned",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "2 batteries (LoI, June 2026)",
+   "count_id": "2 baterai (LoI, Juni 2026)",
+   "origin_en": "South Korea",
+   "origin_id": "Korea Selatan",
+   "manufacturer": "LIG Nex1 / Hanwha",
+   "role_en": "Medium-range air & missile defence",
+   "role_id": "Pertahanan udara & rudal jarak menengah",
+   "units": "Kopasgat",
+   "summary_en": "Korean hit-to-kill medium-range SAM; a June 2026 Letter of Intent covers two batteries, so it is listed as planned.",
+   "summary_id": "SAM jarak menengah hit-to-kill Korea; Letter of Intent Juni 2026 mencakup dua baterai, sehingga dicatat sebagai rencana.",
+   "specs": {
+    "range": {
+     "en": "~40–50 km",
+     "id": "~40–50 km"
+    },
+    "speed": {
+     "en": "Mach 4.5",
+     "id": "Mach 4,5"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/cheongung.jpg",
+   "imageCredit": "방위사업청 - Defense Acquisition Program Administration (DAPA) / Wikimedia Commons (KOGL Type 1)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:M-SAM_Block-2_battery.jpg",
+   "imageAlt": "Cheongung II (KM-SAM Block 2)",
+   "context": true
+  },
+  {
+   "id": "af-radars",
+   "branch": "Air Force",
+   "category": "airdef",
+   "name": "TNI-AU air surveillance radars",
+   "cls": "Surveillance radar network (grouped)",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "GM403 ×13 · RETIA ×12 · TRS-2230D ×10 · Master-T ×8 · MLAAD-SR ×16 · more",
+   "count_id": "GM403 ×13 · RETIA ×12 · TRS-2230D ×10 · Master-T ×8 · MLAAD-SR ×16 · lainnya",
+   "origin_en": "France / Czechia / Italy / Germany",
+   "origin_id": "Prancis / Ceko / Italia / Jerman",
+   "manufacturer": "Thales / RETIA / Leonardo / Weibel / ERA",
+   "role_en": "Air surveillance & early warning",
+   "role_id": "Pengamatan udara & peringatan dini",
+   "units": "Kopasgat",
+   "summary_en": "Grouped card for the Kosekhanudnas radar network: Ground Master 403, RETIA, TRS-2230D, Master-T, AR-325, RAT-31DL/M, Weibel, MLAAD-SR and VERA-NG passive sensors.",
+   "summary_id": "Kartu gabungan jaringan radar Kosekhanudnas: Ground Master 403, RETIA, TRS-2230D, Master-T, AR-325, RAT-31DL/M, Weibel, MLAAD-SR, dan sensor pasif VERA-NG.",
+   "specs": {
+    "range": {
+     "en": "~250–470 km detection (type dependent)",
+     "id": "Deteksi ~250–470 km (tergantung tipe)"
+    },
+    "speed": {
+     "en": "3D long-range surveillance",
+     "id": "Pengamatan 3D jarak jauh"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/af-radars.jpg",
+   "imageCredit": "MKFI / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Ground_Master_403_(KEVA2010)_Kokonaisturvallisuus_2015_04.JPG",
+   "imageAlt": "TNI-AU air surveillance radars",
+   "context": true
+  },
+  {
+   "id": "b737-vip",
+   "branch": "Air Force",
+   "category": "transports",
+   "name": "Boeing 737 VIP fleet",
+   "cls": "VIP / government transport jets",
+   "status": "service",
+   "inService": 8,
+   "onOrder": 0,
+   "count_en": "8 (737-400/500/800, BBJ1, BBJ2)",
+   "count_id": "8 (737-400/500/800, BBJ1, BBJ2)",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Boeing",
+   "role_en": "VIP & government transport",
+   "role_id": "Angkut VIP & pemerintah",
+   "units": "Skadron Udara 17",
+   "summary_en": "Skadron 17 VIP jets for the President, Vice President and government, including Boeing Business Jets.",
+   "summary_id": "Jet VIP Skadron Udara 17 untuk Presiden, Wakil Presiden, dan pemerintah, termasuk Boeing Business Jet.",
+   "specs": {
+    "speed": {
+     "en": "946 km/h max · 842 km/h cruise",
+     "id": "946 km/jam maks. · jelajah 842 km/jam"
+    },
+    "range": {
+     "en": "~5,700 km range",
+     "id": "Jangkauan ~5.700 km"
+    },
+    "crew": "2 + VIP cabin",
+    "ceiling": "12,500 m",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/b737-vip.jpg",
+   "imageCredit": "TNI Angkatan Udara, Kopasgat / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_Boeing_737-400_(A-7306).jpg",
+   "imageAlt": "Boeing 737 VIP fleet",
+   "flight": {
+    "maxKmh": 946,
+    "cruiseKmh": 842,
+    "rangeKm": 5700,
+    "ceilingM": 12500,
+    "jet": "tf",
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false
+   }
+  },
+  {
+   "id": "a340",
+   "branch": "Air Force",
+   "category": "transports",
+   "name": "Airbus A340-500",
+   "cls": "VIP long-range transport",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "France / EU",
+   "origin_id": "Prancis / UE",
+   "manufacturer": "Airbus",
+   "role_en": "Long-range VIP transport",
+   "role_id": "Angkut VIP jarak jauh",
+   "units": "Skadron Udara 17",
+   "summary_en": "Four-engined ultra-long-range wide-body used for presidential and government long-haul flights.",
+   "summary_id": "Pesawat berbadan lebar empat mesin berjangkauan sangat jauh untuk penerbangan jarak jauh presiden dan pemerintah.",
+   "specs": {
+    "speed": {
+     "en": "907 km/h max · 871 km/h cruise",
+     "id": "907 km/jam maks. · jelajah 871 km/jam"
+    },
+    "range": {
+     "en": "~16,670 km range",
+     "id": "Jangkauan ~16.670 km"
+    },
+    "crew": "3–4 + VIP cabin",
+    "ceiling": "12,527 m",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/a340.jpg",
+   "imageCredit": "Olivier Cleynen / Wikimedia Commons (CC0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:A340-500_leaving_NCE_(1).jpg",
+   "imageAlt": "Airbus A340-500",
+   "flight": {
+    "maxKmh": 907,
+    "cruiseKmh": 871,
+    "rangeKm": 16670,
+    "ceilingM": 12527,
+    "jet": "tf",
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false
+   }
+  },
+  {
+   "id": "l-100",
+   "branch": "Air Force",
+   "category": "transports",
+   "name": "Lockheed L-100-30 Hercules",
+   "cls": "Stretched civil Hercules",
+   "status": "service",
+   "inService": 4,
+   "onOrder": 0,
+   "count_en": "4 (3 transport + 1 VIP)",
+   "count_id": "4 (3 angkut + 1 VIP)",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Lockheed",
+   "role_en": "Transport / VIP",
+   "role_id": "Angkut / VIP",
+   "units": "Skadron Udara 31 / 32",
+   "summary_en": "Stretched civil-certified Hercules used for heavy airlift, with one configured for VIP flights.",
+   "summary_id": "Hercules sipil versi panjang untuk angkut berat, satu di antaranya dikonfigurasi VIP.",
+   "specs": {
+    "speed": {
+     "en": "583 km/h max · 571 km/h cruise",
+     "id": "583 km/jam maks. · jelajah 571 km/jam"
+    },
+    "range": {
+     "en": "~2,470 km range",
+     "id": "Jangkauan ~2.470 km"
+    },
+    "crew": "4–5",
+    "ceiling": "10,060 m",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/l-100.jpg",
+   "imageCredit": "kitmasterbloke / Wikimedia Commons (CC BY 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Lockheed_L-100-30_Hercules_PK-PLR_of_HeavyLift_Cargo_Airlines.jpg",
+   "imageAlt": "Lockheed L-100-30 Hercules",
+   "flight": {
+    "maxKmh": 583,
+    "cruiseKmh": 571,
+    "rangeKm": 2470,
+    "ceilingM": 10060,
+    "payloadKg": 23000,
+    "jet": "tp",
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false
+   }
+  },
+  {
+   "id": "c-130b",
+   "branch": "Air Force",
+   "category": "transports",
+   "name": "Lockheed C-130B Hercules",
+   "cls": "Tactical transport",
+   "status": "service",
+   "inService": 2,
+   "onOrder": 0,
+   "count_en": "2 in service",
+   "count_id": "2 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Lockheed",
+   "role_en": "Tactical airlifter",
+   "role_id": "Angkut taktis",
+   "units": "Skadron Udara 32",
+   "summary_en": "The oldest Hercules variant still flying with TNI-AU, from the original 1960 deliveries.",
+   "summary_id": "Varian Hercules tertua yang masih terbang di TNI-AU, dari pengiriman awal tahun 1960.",
+   "specs": {
+    "speed": {
+     "en": "618 km/h max · 547 km/h cruise",
+     "id": "618 km/jam maks. · jelajah 547 km/jam"
+    },
+    "range": {
+     "en": "~3,000 km range",
+     "id": "Jangkauan ~3.000 km"
+    },
+    "crew": "4–5",
+    "ceiling": "10,060 m",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/c-130b.jpg",
+   "imageCredit": "Museum Pusat TNI AU Dirgantara Mandala, Yogyakarta, Indonesia / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:C-130B-Hercules-T-301.jpg",
+   "imageAlt": "Lockheed C-130B Hercules",
+   "flight": {
+    "maxKmh": 618,
+    "cruiseKmh": 547,
+    "rangeKm": 3000,
+    "ceilingM": 10060,
+    "payloadKg": 15880,
+    "jet": "tp",
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false
+   }
+  },
+  {
+   "id": "kc-130b",
+   "branch": "Air Force",
+   "category": "transports",
+   "name": "Lockheed KC-130B Hercules",
+   "cls": "Aerial refuelling tanker",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Lockheed",
+   "role_en": "Aerial refuelling tanker",
+   "role_id": "Pesawat tanker pengisi bahan bakar udara",
+   "units": "Skadron Udara 32",
+   "summary_en": "Hose-and-drogue tanker Hercules that refuels Hawk 209s and other probe-equipped fighters.",
+   "summary_id": "Hercules tanker hose-and-drogue yang mengisi bahan bakar Hawk 209 dan pesawat tempur berprobe lainnya.",
+   "specs": {
+    "speed": {
+     "en": "618 km/h max · 547 km/h cruise",
+     "id": "618 km/jam maks. · jelajah 547 km/jam"
+    },
+    "range": {
+     "en": "~3,000 km range",
+     "id": "Jangkauan ~3.000 km"
+    },
+    "crew": "5–6",
+    "ceiling": "10,060 m",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/kc-130b.jpg",
+   "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KC-130B_A-1309_%26_Hawk_209_HUT_TNI_2025.jpg",
+   "imageAlt": "Lockheed KC-130B Hercules",
+   "flight": {
+    "maxKmh": 618,
+    "cruiseKmh": 547,
+    "rangeKm": 3000,
+    "ceilingM": 10060,
+    "payloadKg": 15880,
+    "jet": "tp",
+    "radar": "wx",
+    "radarName": "Weather / nav",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false
+   }
+  },
+  {
+   "id": "su-35",
+   "branch": "Air Force",
+   "category": "fighters",
+   "name": "Sukhoi Su-35",
+   "cls": "Air superiority fighter (4++ gen)",
+   "status": "planned",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "11 (stalled 2018 contract)",
+   "count_id": "11 (kontrak 2018 terhenti)",
+   "origin_en": "Russia",
+   "origin_id": "Rusia",
+   "manufacturer": "KnAAPO (Sukhoi)",
+   "role_en": "Air superiority / multirole",
+   "role_id": "Superioritas udara / multiperan",
+   "units": "TNI-AU (prospective)",
+   "summary_en": "Eleven Su-35s were contracted in 2018 but the deal stalled under CAATSA sanctions pressure; listed as planned.",
+   "summary_id": "Sebelas Su-35 dikontrak pada 2018 namun kesepakatan terhenti akibat tekanan sanksi CAATSA; dicatat sebagai rencana.",
+   "specs": {
+    "speed": {
+     "en": "2,400 km/h max",
+     "id": "2.400 km/jam maks."
+    },
+    "range": {
+     "en": "~3,600 km range",
+     "id": "Jangkauan ~3.600 km"
+    },
+    "crew": "1",
+    "ceiling": "18,000 m",
+    "radar": {
+     "en": "Irbis-E passive electronically scanned array",
+     "id": "Irbis-E pindai elektronik pasif (PESA)"
+    },
+    "armament": {
+     "en": "30 mm GSh-30-1; R-77 (BVR), R-73 (IR); Kh-31, Kh-59",
+     "id": "30 mm GSh-30-1; R-77 (BVR), R-73 (IR); Kh-31, Kh-59"
+    },
+    "stealth": {
+     "en": "4.5-gen (conventional airframe)",
+     "id": "Generasi 4,5 (badan konvensional)"
+    },
+    "defence": {
+     "en": "Khibiny EW suite, flares & chaff",
+     "id": "Sistem EW Khibiny, flare & chaff"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/su-35.jpg",
+   "imageCredit": "Oleg Belyakov / Wikimedia Commons (CC BY-SA 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Russian_Air_Force_Sukhoi_Su-35_Belyakov.jpg",
+   "imageAlt": "Sukhoi Su-35",
+   "flight": {
+    "maxKmh": 2400,
+    "mach": 2.25,
+    "rangeKm": 3600,
+    "ceilingM": 18000,
+    "radar": "mech",
+    "radarName": "Irbis-E PESA",
+    "obs": "g45",
+    "arm": "bvr",
+    "bvr": "R-77",
+    "wvr": "R-73",
+    "gun": "30 mm",
+    "cm": true,
+    "jet": "ab"
+   }
+  },
+  {
+   "id": "cessna",
+   "branch": "Air Force",
+   "category": "trainers",
+   "name": "Cessna light trainers (T-41D / 172S / 182T)",
+   "cls": "Light trainer",
+   "status": "service",
+   "inService": 5,
+   "onOrder": 0,
+   "count_en": "5 in service",
+   "count_id": "5 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Cessna (Textron Aviation)",
+   "role_en": "Light trainer / liaison",
+   "role_id": "Latih ringan / penghubung",
+   "units": "Lanud Adisutjipto",
+   "summary_en": "High-wing Cessnas used for screening, light training and liaison.",
+   "summary_id": "Cessna sayap tinggi untuk seleksi, latihan ringan, dan penghubung.",
+   "specs": {
+    "speed": {
+     "en": "233 km/h max · 226 km/h cruise",
+     "id": "233 km/jam maks. · jelajah 226 km/jam"
+    },
+    "range": {
+     "en": "~1,185 km range",
+     "id": "Jangkauan ~1.185 km"
+    },
+    "crew": "1 + 3",
+    "ceiling": "4,100 m",
+    "radar": {
+     "en": "No radar",
+     "id": "Tanpa radar"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Trainer (non-stealth)",
+     "id": "Latih (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/cessna.jpg",
+   "imageCredit": "US Air Force / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Cessna_T-41_Mescalero_(cropped).jpg",
+   "imageAlt": "Cessna light trainers (T-41D / 172S / 182T)",
+   "flight": {
+    "maxKmh": 233,
+    "cruiseKmh": 226,
+    "rangeKm": 1185,
+    "ceilingM": 4100,
+    "radar": "none",
+    "radarName": "—",
+    "obs": "trainer",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
+  },
+  {
+   "id": "aw139",
+   "branch": "Air Force",
+   "category": "helicopters",
+   "name": "Leonardo AW139",
+   "cls": "Search-and-rescue helicopter",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "Italy",
+   "origin_id": "Italia",
+   "manufacturer": "Leonardo (AgustaWestland)",
+   "role_en": "SAR helicopter",
+   "role_id": "Helikopter SAR",
+   "units": "Skadron Udara 8 / SAR",
+   "summary_en": "Medium twin-engine helicopter used by TNI-AU for search and rescue.",
+   "summary_id": "Helikopter bermesin ganda kelas menengah yang dipakai TNI-AU untuk SAR.",
+   "specs": {
+    "speed": {
+     "en": "310 km/h max · 306 km/h cruise",
+     "id": "310 km/jam maks. · 306 km/jam jelajah"
+    },
+    "range": {
+     "en": "1,061 km",
+     "id": "1.061 km"
+    },
+    "crew": "2",
+    "payload": {
+     "en": "15 passengers",
+     "id": "15 penumpang"
+    },
+    "ceiling": "6,096 m",
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    }
+   },
+   "key": [
+    "speed",
+    "payload",
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/aw139.jpg",
+   "imageCredit": "PK-REN from Jakarta, Indonesia / Wikimedia Commons (CC BY-SA 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Travira_Air_AgustaWestland_AW139.jpg",
+   "imageAlt": "Leonardo AW139",
+   "rotor": {
+    "cls": "utility",
+    "model": "aw139",
+    "liv": "vip",
+    "maxKmh": 310,
+    "cruiseKmh": 306,
+    "rangeKm": 1061,
+    "ceilingM": 6096,
+    "pax": 15,
+    "crew": "2",
+    "radar": "wx",
+    "radarName": "Weather radar",
+    "cm": false,
+    "blades": 5,
+    "engines": 2,
+    "tail": "rotor"
+   }
+  },
+  {
+   "id": "orbiter-2b",
+   "branch": "Air Force",
+   "category": "uavs",
+   "name": "Aeronautics Orbiter 2B",
+   "cls": "Tactical mini UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service (Kopasgat)",
+   "count_id": "Aktif (Kopasgat)",
+   "origin_en": "Israel",
+   "origin_id": "Israel",
+   "manufacturer": "Aeronautics Ltd",
+   "role_en": "UAV",
+   "role_id": "UAV",
+   "units": "Kopasgat",
+   "summary_en": "Hand / catapult-launched mini drones for Kopasgat ground surveillance.",
+   "summary_id": "Drone mini luncur tangan / katapel untuk pengintaian darat Kopasgat.",
+   "specs": {
+    "range": {
+     "en": "~100 km datalink",
+     "id": "Datalink ~100 km"
+    },
+    "endurance": {
+     "en": "~4 h",
+     "id": "~4 jam"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/orbiter-2b.jpg",
+   "imageCredit": "original author Pibwl / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Aeronautics_Orbiter_UAV_(cropped).jpg",
+   "imageAlt": "Aeronautics Orbiter 2B"
+  },
+  {
+   "id": "tb2",
+   "branch": "Air Force",
+   "category": "uavs",
+   "name": "Bayraktar TB2",
+   "cls": "MALE armed UAV",
+   "status": "planned",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "Planned",
+   "count_id": "Direncanakan",
+   "origin_en": "Türkiye",
+   "origin_id": "Turki",
+   "manufacturer": "Baykar",
+   "role_en": "UAV",
+   "role_id": "UAV",
+   "units": "TNI-AU",
+   "summary_en": "Medium-altitude armed drone included in TNI-AU plans with Baykar.",
+   "summary_id": "Drone bersenjata ketinggian menengah yang masuk rencana TNI-AU bersama Baykar.",
+   "specs": {
+    "range": {
+     "en": "~300 km LOS (150 km typical)",
+     "id": "~300 km LOS (umumnya 150 km)"
+    },
+    "endurance": {
+     "en": "~27 h",
+     "id": "~27 jam"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/tb2.jpg",
+   "imageCredit": "Bayhaluk / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Bayraktar_TB2_Runway.jpg",
+   "imageAlt": "Bayraktar TB2"
+  },
+  {
+   "id": "akinci",
+   "branch": "Air Force",
+   "category": "uavs",
+   "name": "Bayraktar Akıncı",
+   "cls": "HALE armed UAV",
+   "status": "planned",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "Planned",
+   "count_id": "Direncanakan",
+   "origin_en": "Türkiye",
+   "origin_id": "Turki",
+   "manufacturer": "Baykar",
+   "role_en": "UAV",
+   "role_id": "UAV",
+   "units": "TNI-AU",
+   "summary_en": "High-altitude, heavy-payload strike drone planned for TNI-AU.",
+   "summary_id": "Drone serang ketinggian tinggi bermuatan berat yang direncanakan untuk TNI-AU.",
+   "specs": {
+    "range": {
+     "en": "SATCOM (beyond line of sight)",
+     "id": "SATCOM (di luar garis pandang)"
+    },
+    "endurance": {
+     "en": "~24 h",
+     "id": "~24 jam"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/akinci.jpg",
+   "imageCredit": "ArmyInForm / Wikimedia Commons (CC BY 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Bayraktar_Ak%C4%B1nc%C4%B1_UCAV.jpg",
+   "imageAlt": "Bayraktar Akıncı"
+  },
+  {
+   "id": "kizilelma",
+   "branch": "Air Force",
+   "category": "uavs",
+   "name": "Bayraktar Kızılelma",
+   "cls": "Unmanned combat jet",
+   "status": "planned",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "Planned",
+   "count_id": "Direncanakan",
+   "origin_en": "Türkiye",
+   "origin_id": "Turki",
+   "manufacturer": "Baykar",
+   "role_en": "UAV",
+   "role_id": "UAV",
+   "units": "TNI-AU",
+   "summary_en": "Jet-powered low-observable unmanned fighter planned under the Baykar cooperation.",
+   "summary_id": "Pesawat tempur nirawak bertenaga jet berjejak radar rendah yang direncanakan dalam kerja sama Baykar.",
+   "specs": {
+    "range": {
+     "en": "~900 km combat radius (reported)",
+     "id": "Radius tempur ~900 km (dilaporkan)"
+    },
+    "endurance": {
+     "en": "~5 h",
+     "id": "~5 jam"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/kizilelma.jpg",
+   "imageCredit": "Erişim / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Bayraktar_K%C4%B1z%C4%B1lelma_Teknofest_2023.jpg",
+   "imageAlt": "Bayraktar Kızılelma"
+  },
+  {
+   "id": "turangga",
+   "branch": "Air Force",
+   "category": "armour",
+   "name": "TAD Turangga APC",
+   "cls": "4×4 armoured personnel carrier",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT Tri Daya (TAD)",
+   "role_en": "Armoured personnel carrier",
+   "role_id": "Pengangkut personel lapis baja",
+   "units": "Kopasgat",
+   "summary_en": "Locally built 4×4 APCs on a commercial truck chassis for Kopasgat air-base defence and rapid reaction.",
+   "summary_id": "APC 4×4 buatan lokal di atas sasis truk komersial untuk pertahanan pangkalan dan reaksi cepat Kopasgat.",
+   "specs": {
+    "weight": "9.5 t",
+    "speed": {
+     "en": "110 km/h (road)",
+     "id": "110 km/jam (jalan)"
+    },
+    "crew": "2 + 10 troops",
+    "armament": {
+     "en": "7.62 mm / 12.7 mm machine gun",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/turangga.jpg",
+   "imageCredit": "Batalyon Komando 465 Paskhas TNI-AU / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Turangga_APC_Paskhas_TNI-AU.jpg",
+   "imageAlt": "TAD Turangga APC",
+   "apc": {
+    "lenM": 6.1,
+    "drive": "wheeled",
+    "troops": 10,
+    "crew": 2,
+    "kmh": 110,
+    "rangeKm": 600,
+    "weightT": 9.5,
+    "armour": 1,
+    "armourName": {
+     "en": "Steel monocoque (STANAG 4569 L1–2 class)",
+     "id": "Monokok baja (kelas STANAG 4569 L1–2)"
+    },
+    "armament": {
+     "en": "7.62 mm / 12.7 mm machine gun",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Indomiliter / TNI-AU Turangga APC (approx.: 2 crew + 10, ~9.5 t, ~110 km/h)",
+    "sprite": "turangga",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "p2-commando",
+   "branch": "Air Force",
+   "category": "armour",
+   "name": "SSE P2 Commando II",
+   "cls": "4×4 armoured reconnaissance vehicle",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT SSE",
+   "role_en": "Armoured recon",
+   "role_id": "Intai lapis baja",
+   "units": "Kopasgat",
+   "summary_en": "Compact 4×4 armoured reconnaissance vehicles for Kopasgat patrol and air-base security.",
+   "summary_id": "Kendaraan intai lapis baja 4×4 ringkas untuk patroli dan pengamanan pangkalan Kopasgat.",
+   "specs": {
+    "weight": "7.5 t",
+    "speed": {
+     "en": "120 km/h (road)",
+     "id": "120 km/jam (jalan)"
+    },
+    "crew": "2 + 4 troops",
+    "armament": {
+     "en": "7.62 mm machine gun / RWS",
+     "id": "SMU 7,62 mm / RWS"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/p2-commando.jpg",
+   "imageCredit": "Paskhas / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Serah_Terima_Ranpur_P2_Commando_Di_Wing_I_Paskhas.jpg",
+   "imageAlt": "SSE P2 Commando II",
+   "apc": {
+    "lenM": 5.3,
+    "drive": "wheeled",
+    "troops": 4,
+    "crew": 2,
+    "kmh": 120,
+    "rangeKm": 600,
+    "weightT": 7.5,
+    "armour": 1,
+    "armourName": {
+     "en": "Steel armour (small-arms)",
+     "id": "Lapis baja (tahan peluru kecil)"
+    },
+    "armament": {
+     "en": "7.62 mm machine gun / RWS",
+     "id": "SMU 7,62 mm / RWS"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Indomiliter / TNI-AU P2 Commando (approx.: 2 crew + 4, ~7.5 t, ~120 km/h)",
+    "sprite": "p2-commando",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "p2-tiger",
+   "branch": "Air Force",
+   "category": "armour",
+   "name": "SSE P2 Tiger",
+   "cls": "4×4 light armoured vehicle",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT SSE",
+   "role_en": "Light armoured vehicle",
+   "role_id": "Kendaraan lapis baja ringan",
+   "units": "Kopasgat",
+   "summary_en": "Humvee-sized 4×4 light armoured vehicles used by Kopasgat for patrol and escort.",
+   "summary_id": "Kendaraan lapis baja ringan 4×4 seukuran Humvee yang dipakai Kopasgat untuk patroli dan pengawalan.",
+   "specs": {
+    "weight": "5.5 t",
+    "speed": {
+     "en": "120 km/h (road)",
+     "id": "120 km/jam (jalan)"
+    },
+    "crew": "2 + 4 troops",
+    "armament": {
+     "en": "7.62 mm / 12.7 mm machine gun",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/p2-tiger.jpg",
+   "imageCredit": "Top-down illustration (Grok Imagine) — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "imageAlt": "SSE P2 Tiger",
+   "apc": {
+    "lenM": 5.1,
+    "drive": "wheeled",
+    "troops": 4,
+    "crew": 2,
+    "kmh": 120,
+    "rangeKm": 600,
+    "weightT": 5.5,
+    "armour": 1,
+    "armourName": {
+     "en": "Light steel armour (small-arms)",
+     "id": "Lapis baja ringan (tahan peluru kecil)"
+    },
+    "armament": {
+     "en": "7.62 mm / 12.7 mm machine gun",
+     "id": "SMU 7,62 mm / SMB 12,7 mm"
+    },
+    "arm": 2,
+    "amphib": false,
+    "src": "Indomiliter / TNI-AU P2 Tiger (approx.: 2 crew + 4, ~5.5 t, ~120 km/h)",
+    "sprite": "p2-tiger",
+    "wheels": 4
+   }
+  },
+  {
+   "id": "dmv-30",
+   "branch": "Air Force",
+   "category": "armour",
+   "name": "IAe / SSE DMV-30",
+   "cls": "4×4 light tactical vehicle",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service (Kopasgat Bravo 90)",
+   "count_id": "Aktif (Kopasgat Bravo 90)",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "IAe / PT SSE",
+   "role_en": "Light tactical / assault vehicle",
+   "role_id": "Kendaraan taktis ringan / serbu",
+   "units": "Kopasgat",
+   "summary_en": "Open-top 4×4 light assault vehicles used by Kopasgat's Detasemen Bravo special forces.",
+   "summary_id": "Kendaraan serbu ringan 4×4 terbuka yang dipakai pasukan khusus Detasemen Bravo Kopasgat.",
+   "specs": {
+    "weight": "3 t",
+    "speed": {
+     "en": "110 km/h (road)",
+     "id": "110 km/jam (jalan)"
+    },
+    "crew": "1 + 3 troops",
+    "armament": {
+     "en": "7.62 mm pintle machine gun",
+     "id": "SMU 7,62 mm pada dudukan"
+    },
+    "range": {
+     "en": "500 km",
+     "id": "500 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "image": "./assets/equipment/dmv-30.jpg",
+   "imageCredit": "Top-down illustration (Grok Imagine) — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
+   "imageAlt": "IAe / SSE DMV-30",
+   "apc": {
+    "lenM": 4.6,
+    "drive": "wheeled",
+    "troops": 3,
+    "crew": 1,
+    "kmh": 110,
+    "rangeKm": 500,
+    "weightT": 3,
+    "armour": 1,
+    "armourName": {
+     "en": "Unarmoured (open top)",
+     "id": "Tanpa lapis baja (terbuka)"
+    },
+    "armament": {
+     "en": "7.62 mm pintle machine gun",
+     "id": "SMU 7,62 mm pada dudukan"
+    },
+    "arm": 1,
+    "amphib": false,
+    "src": "Indomiliter DMV-30 (approx.: 1 + 3, ~3 t, ~110 km/h)",
+    "sprite": "dmv-30",
+    "wheels": 4
+   }
   }
  ],
  "flight_note_en": "Aircraft performance figures are publicly documented manufacturer / reference values (max vs cruise marked); they vary with load, altitude and variant.",

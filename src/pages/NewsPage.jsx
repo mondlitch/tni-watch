@@ -7,6 +7,7 @@ import { useLang } from "../context/LangContext.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { makeNewsText, isX, safeUrl } from "../lib/newsCore.js";
 import { ASSET } from "../lib/equipmentCore.js";
+import { usePublicState } from "../lib/publicState.js";
 
 const BRANCH_ORDER = ["Army", "Navy", "Air Force", "Joint"];
 const BATCH = 12;          // older stories revealed per "Load more" click
@@ -58,6 +59,7 @@ export default function NewsPage() {
   usePageMeta(t("title"), DESC);
 
   const [edition, setEdition] = useState(null);
+  const { hiddenStories } = usePublicState();
   const [err, setErr] = useState(null);
   const [branch, setBranchS] = useState("all");
   const [type, setTypeS] = useState("all");
@@ -82,7 +84,7 @@ export default function NewsPage() {
   }, []);
   useEffect(() => { const tm = setTimeout(() => { setQS(qInput); setExtra(0); }, 120); return () => clearTimeout(tm); }, [qInput]);
 
-  const stories = useMemo(() => ((edition && edition.stories) || []).slice().sort((a, b) => Date.parse(b.sortKey) - Date.parse(a.sortKey)), [edition]);
+  const stories = useMemo(() => ((edition && edition.stories) || []).filter((x) => !hiddenStories.has(x.id)).sort((a, b) => Date.parse(b.sortKey) - Date.parse(a.sortKey)), [edition, hiddenStories]);
   const weekCut = stories.length ? Date.parse(stories[0].sortKey) - WEEK_MS : 0;
   const isWeek = (s) => Date.parse(s.sortKey) >= weekCut;
 

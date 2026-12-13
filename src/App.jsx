@@ -4,6 +4,7 @@ import { LangProvider } from "./context/LangContext.jsx";
 import NewsPage from "./pages/NewsPage.jsx";
 import EquipmentPage from "./pages/EquipmentPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
 
 /** Old bookmarked paths (/equipment.html, /about.html, /index.html) -> clean routes, keeping ?query and #hash. */
 function Legacy({ to }) {
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/" element={<NewsPage />} />
           <Route path="/equipment" element={<EquipmentPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/index.html" element={<Legacy to="/" />} />
           <Route path="/equipment.html" element={<Legacy to="/equipment" />} />
           <Route path="/about.html" element={<Legacy to="/about" />} />

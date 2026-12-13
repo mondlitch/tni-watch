@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "note": "Default seed for the /admin developer page. Live edits are stored in the Cloudflare KV namespace bound as TNI_ADMIN_KV (key 'state'); this file is only the fallback before the first save.",
+  "sources": [
+    {
+      "id": "antara-news",
+      "name": "Antara News",
+      "url": "https://www.antaranews.com/tag/tni",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    },
+    {
+      "id": "kompas",
+      "name": "Kompas",
+      "url": "https://www.kompas.com/tag/tni",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    },
+    {
+      "id": "indomiliter",
+      "name": "Indomiliter",
+      "url": "https://www.indomiliter.com/",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    },
+    {
+      "id": "airspace-review",
+      "name": "Airspace Review",
+      "url": "https://www.airspace-review.com/",
+      "type": "outlet",
+      "branch": "Air Force",
+      "enabled": true
+    },
+    {
+      "id": "janes",
+      "name": "Janes",
+      "url": "https://www.janes.com/",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    },
+    {
+      "id": "naval-news",
+      "name": "Naval News",
+      "url": "https://www.navalnews.com/",
+      "type": "outlet",
+      "branch": "Navy",
+      "enabled": true
+    },
+    {
+      "id": "defense-news",
+      "name": "Defense News",
+      "url": "https://www.defensenews.com/",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    },
+    {
+      "id": "indo-pacific-defense-forum",
+      "name": "Indo-Pacific Defense Forum",
+      "url": "https://ipdefenseforum.com/",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    },
+    {
+      "id": "kemhan-ri",
+      "name": "Kemhan RI",
+      "url": "https://www.kemhan.go.id/",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    },
+    {
+      "id": "puspen-tni",
+      "name": "Puspen TNI",
+      "url": "https://tni.mil.id/",
+      "type": "outlet",
+      "branch": "Joint",
+      "enabled": true
+    }
+  ],
+  "schedule": {
+    "cadence": "weekly",
+    "dayOfWeek": "Monday",
+    "time": "08:00",
+    "timezone": "Pacific/Auckland",
+    "lookbackDays": 14,
+    "paused": false
+  }
+}

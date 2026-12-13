@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:cf": "vite build && npm run build:functions",
+    "build:functions": "wrangler pages functions build functions --outdir .cf-functions --output-routes-path dist/_routes.json && cp .cf-functions/index.js dist/_worker.js"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -15,6 +17,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",
-    "vite": "^7.1.0"
+    "vite": "^7.1.0",
+    "wrangler": "^4.173.1"
   }
 }

@@ -102,3 +102,12 @@ Not affiliated with TNI, Kemhan or any outlet credited. Always check the origina
 ### `data/equipment.json`
 
 Top level: {updated, note_en, note_id, platforms[]}. Each platform has id, branch (Navy | Army | Air Force), category (submarines | frigates | amphibious | tanks | armour | artillery | fighters | transports | trainers), name, cls, status (service | order), inService, onOrder, count_en/id, origin_en/id, manufacturer, role_en/id, units?, summary_en/id, specs{}, key[], ref, image, imageAlt, imageCredit, imageSource, context?. Only major platforms are listed (no patrol craft or small arms). Photos are in `assets/equipment/<id>.jpg`; context: true marks a class photo that isn't an Indonesian unit.
+
+## Developer page (`/admin`)
+
+Hidden page (not linked in the nav) for managing news sources, deleting/restoring stories and equipment, and setting the update timing. Backed by Cloudflare Pages Functions in `functions/api/` and the KV namespace bound as `TNI_ADMIN_KV`.
+
+- Build for Cloudflare: `npm run build:cf` -> `dist/` with `_worker.js` (compiled Functions) and `_routes.json` (only /api/* invokes the worker; everything else is static + _redirects).
+- Required secret: ADMIN_PASSWORD (encrypted, Cloudflare Pages -> Settings -> Variables and Secrets). Until it is set, /api/admin/* returns 503 and nobody can sign in. Optional: SESSION_SECRET to sign session cookies separately.
+- Local full-stack test: `npx wrangler pages dev dist --kv TNI_ADMIN_KV --binding ADMIN_PASSWORD=<local-test-value>`. On vite dev/preview the API is stubbed (nothing hidden; /admin shows "preview mode").
+- Seed/fallback data: public/data/sources.json (sources + default schedule) until the first save to KV.

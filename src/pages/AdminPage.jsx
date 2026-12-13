@@ -624,8 +624,79 @@ function StoryEditor({ story, act, busy, onClose }) {
   );
 }
 
+/* ---------------- Update now (instant feed refresh) ---------------- */
+const REFRESH_LABEL = { triggered: "Started", running: "Running", done: "Done", failed: "Failed" };
+const REFRESH_POLL_MS = 15000;
+const REFRESH_POLL_MAX_MS = 10 * 60 * 1000;
+const isLive = (m) => !!m && (m.status === "triggered" || m.status === "running") && Date.now() - Date.parse(m.requestedAt) < REFRESH_POLL_MAX_MS;
+
+function UpdateNow({ state, setState, onAuthLost, setToast }) {
+  const m = state.manualRefresh || null;
+  const [sending, setSending] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [note, setNote] = useState(null);
+
+  const fetchStatus = useCallback(async () => {
+    const { status, data } = await api("/api/admin/state");
+    if (status === 401) { onAuthLost(); return; }
+    // Only manualRefresh is merged, so unsaved edits in the timing form are not reset.
+    if (status === 200 && data && data.ok) setState((p) => (p ? { ...p, manualRefresh: data.manualRefresh || null } : p));
+  }, [setState, onAuthLost]);
+
+  const trigger = async () => {
+    setSending(true); setNote(null);
+    const { status, data } = await api("/api/admin/update-now", { method: "POST", body: {} });
+    setSending(false);
+    if (status === 200 && data && data.ok) {
+      setState((p) => (p ? { ...p, manualRefresh: data.manualRefresh } : p));
+      setToast({ ok: true, text: "Update started." });
+    } else if (status === 401) {
+      onAuthLost(); setToast({ ok: false, text: "Session expired. Sign in again." });
+    } else {
+      if (status === 409 && data && data.manualRefresh) setState((p) => (p ? { ...p, manualRefresh: data.manualRefresh } : p));
+      setNote((data && data.message) || "Could not start the update (HTTP " + status + ").");
+    }
+  };
+
+  const check = async () => { setChecking(true); await fetchStatus(); setChecking(false); };
+
+  const live = isLive(m);
+  useEffect(() => {
+    if (!live) return undefined;
+    const t = setInterval(fetchStatus, REFRESH_POLL_MS);
+    return () => clearInterval(t);
+  }, [live, fetchStatus]);
+
+  const cls = m ? " " + m.status : "";
+  return (
+    <div className="adm-now">
+      <div className="adm-now-main">
+        <div>
+          <h3>Update now</h3>
+          <p className="small muted">Fetch the newest stories from all active sources right away, instead of waiting for the schedule.</p>
+        </div>
+        <button className="btn adm-now-btn" type="button" onClick={trigger} disabled={sending || live}>
+          {sending ? "Sending…" : live ? "Update in progress…" : "Update now"}
+        </button>
+      </div>
+      {note && <p className="adm-err" role="alert">{note}</p>}
+      {m && (
+        <div className={"adm-now-status" + cls} aria-live="polite">
+          <div className="adm-now-line">
+            <span className={"adm-pill adm-now-pill" + cls}>{REFRESH_LABEL[m.status] || m.status}</span>
+            <span className="small muted">{fmtWhen(m.requestedAt)}</span>
+          </div>
+          <p>{m.message}</p>
+          {live && <p className="small muted">Usually takes 1–3 minutes. This checks again every 15 seconds.</p>}
+          <button className="btn ghost" type="button" onClick={check} disabled={checking}>{checking ? "Checking…" : "Refresh status"}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------------- Timing tab ---------------- */
-function TimingTab({ state, act, busy }) {
+function TimingTab({ state, act, busy, setState, onAuthLost, setToast }) {
   const [s, setS] = useState(state.schedule);
   useEffect(() => setS(state.schedule), [state.schedule]);
   const set = (k, v) => setS((x) => ({ ...x, [k]: v }));
@@ -637,6 +708,7 @@ function TimingTab({ state, act, busy }) {
         <h2>Update timing</h2>
         <span className={"adm-pill" + (s.paused ? " paused" : "")}>{s.paused ? "Paused" : "Running"}</span>
       </div>
+      <UpdateNow state={state} setState={setState} onAuthLost={onAuthLost} setToast={setToast} />
       <form className="adm-timing" onSubmit={save}>
         <fieldset>
           <legend>How often</legend>
@@ -778,7 +850,7 @@ export default function AdminPage() {
                 onEdit={(id) => setEditor({ kind: "story", id })} onAdd={() => setEditor({ kind: "story", id: null })} />}
               {tab === "equipment" && <ItemsTab kind="equipment" items={effectiveEquipment} hidden={state.hiddenEquipment} act={act} busy={busy} overrides={overrides} customIds={customEqIds}
                 onEdit={(id) => setEditor({ kind: "eq", id })} onAdd={() => setEditor({ kind: "eq", id: null })} />}
-              {tab === "timing" && <TimingTab state={state} act={act} busy={busy} />}
+              {tab === "timing" && <TimingTab state={state} act={act} busy={busy} setState={setState} onAuthLost={() => setPhase("login")} setToast={setToast} />}
             </div>
           </>
         )}

@@ -146,3 +146,21 @@
   .adm-search{flex:1 1 100%}
   .adm-filter select{flex:1 1 100%}
 }
+
+/* Update now */
+.adm-now{max-width:760px;margin:0 0 22px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red)}
+.adm-now-main{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.adm-now h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;line-height:1.2}
+.adm-now p{margin:0}
+.adm-now .adm-err{margin:12px 0 0}
+.adm-now-btn{flex:none;padding:12px 22px;font-size:14px;min-height:44px}
+.adm-now-status{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.adm-now-status p{font-size:14px}
+.adm-now-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-now-pill.triggered,.adm-now-pill.running{background:#FEF3C7;color:#92400E}
+.adm-now-pill.failed{background:var(--red-soft);color:var(--red-dark)}
+@media (max-width:640px){
+  .adm-now-main{flex-direction:column;align-items:stretch}
+  .adm-now-btn{width:100%}
+  .adm-now-status .btn{width:100%}
+}

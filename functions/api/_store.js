@@ -17,8 +17,19 @@ export function defaults() {
     customEquipment: [],
     customStories: [],
     schedule: { ...seed.schedule },
+    manualRefresh: null,
     updatedAt: null,
   };
+}
+
+export const REFRESH_STATUSES = ["triggered", "running", "done", "failed"];
+/** Last "Update now" request: { status, requestedAt, message, finishedAt? } or null. Re-validated on every read. */
+export function cleanManualRefresh(m) {
+  if (!m || typeof m !== "object" || Array.isArray(m)) return null;
+  if (!REFRESH_STATUSES.includes(m.status) || typeof m.requestedAt !== "string" || !Number.isFinite(Date.parse(m.requestedAt))) return null;
+  const out = { status: m.status, requestedAt: m.requestedAt, message: typeof m.message === "string" ? m.message.slice(0, 600) : "" };
+  if (typeof m.finishedAt === "string" && Number.isFinite(Date.parse(m.finishedAt))) out.finishedAt = m.finishedAt;
+  return out;
 }
 
 const strArr = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
@@ -37,6 +48,7 @@ export async function loadState(env) {
     customEquipment: cleanCustomEquipment(s.customEquipment),
     customStories: cleanCustomStories(s.customStories),
     schedule: s.schedule && typeof s.schedule === "object" ? { ...d.schedule, ...s.schedule } : d.schedule,
+    manualRefresh: cleanManualRefresh(s.manualRefresh),
     updatedAt: s.updatedAt || null,
   };
 }

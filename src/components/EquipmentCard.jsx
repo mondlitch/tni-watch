@@ -13,10 +13,10 @@ function EquipmentCard({ it, selected, full, onOpen, onToggleCmp }) {
       <div className="eq-body">
         <span className="eyebrow">{t(it.branch)} · {t(it.category)}</span>
         <h3><button className="hl-link" onClick={() => onOpen(it.id)}>{it.name}</button></h3>
-        <p className="eq-cls">{it.cls} · {tr(it, "role")}</p>
+        <p className="eq-cls">{[it.cls, tr(it, "role")].filter(Boolean).join(" · ")}</p>
         <dl className="eq-facts">
           <div><dt>{t("fleet")}</dt><dd>{tr(it, "count")}</dd></div>
-          <div><dt>{t("origin")}</dt><dd>{tr(it, "origin")}</dd></div>
+          {tr(it, "origin") && <div><dt>{t("origin")}</dt><dd>{tr(it, "origin")}</dd></div>}
         </dl>
         <ul className="eq-chips">
           {(it.key || []).filter((k) => it.specs && it.specs[k]).map((k) => (

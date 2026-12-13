@@ -12,7 +12,7 @@ export default function SpecModal({ it, onClose, selected, onToggleCmp, escape }
       {it && (
         <div id="eq-drawer-body">
           <Pic src={it.image} alt={it.imageAlt || it.name} cls="pic-reader" branch={it.branch} eager tag={t(it.branch)}
-            caption={<figcaption><a href={it.imageSource} target="_blank" rel="noopener noreferrer">{t("photo")}: {it.imageCredit}</a></figcaption>} />
+            caption={it.imageCredit ? <figcaption>{it.imageSource ? <a href={it.imageSource} target="_blank" rel="noopener noreferrer">{t("photo")}: {it.imageCredit}</a> : <>{t("photo")}: {it.imageCredit}</>}</figcaption> : null} />
           {it.context && <p className="eq-ctx">{t("contextPhoto")}</p>}
           <span className="eyebrow">{t(it.branch)} · {t(it.category)}</span>
           <h2 id="eq-drawer-title">{it.name}</h2>
@@ -23,7 +23,7 @@ export default function SpecModal({ it, onClose, selected, onToggleCmp, escape }
             {it.units && <div><dt>{t("units")}</dt><dd>{it.units}</dd></div>}
             <div><dt>{t("role")}</dt><dd>{tr(it, "role")}</dd></div>
             <div><dt>{t("origin")}</dt><dd>{tr(it, "origin")}</dd></div>
-            <div><dt>{t("maker")}</dt><dd>{it.manufacturer}</dd></div>
+            {it.manufacturer && <div><dt>{t("maker")}</dt><dd>{it.manufacturer}</dd></div>}
           </dl>
           <h3 className="eq-h3">{t("specs")}</h3>
           <dl className="spec-grid">
@@ -35,7 +35,7 @@ export default function SpecModal({ it, onClose, selected, onToggleCmp, escape }
           </dl>
           <h3 className="eq-h3">{t("overview")}</h3>
           <p className="eq-overview">{it["summary_" + lang()] || it.summary_en}</p>
-          <details className="eq-other" lang={other}><summary>{t("otherLang")}</summary><p>{it["summary_" + other] || ""}</p></details>
+          {it["summary_" + other] && <details className="eq-other" lang={other}><summary>{t("otherLang")}</summary><p>{it["summary_" + other]}</p></details>}
           {it.ref && <p className="eq-src"><a href={it.ref} target="_blank" rel="noopener noreferrer">{t("source")} ↗</a></p>}
           <div className="eq-actions">
             <button className="btn ghost eq-cmp-btn" data-cmp={it.id} aria-pressed={selected ? "true" : "false"} onClick={(e) => { e.preventDefault(); onToggleCmp(it.id); }}>

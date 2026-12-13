@@ -34,3 +34,32 @@ export function applyEquipmentOverrides(platforms, overrides) {
   if (!overrides || !Object.keys(overrides).length) return list;
   return list.map((it) => (it && Object.prototype.hasOwnProperty.call(overrides, it.id) ? mergeEquipment(it, overrides[it.id]) : it));
 }
+
+const SLUG = /^[a-z0-9][a-z0-9-]{1,63}$/;
+const isHttp = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
+
+/** Admin-added platforms from /api/public-state: keep well-formed objects only, drop unsafe image URLs. */
+export function normalizeCustomEquipment(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  return list.filter((it) => isObj(it) && typeof it.id === "string" && SLUG.test(it.id) && !BAD.has(it.id) && !seen.has(it.id) && seen.add(it.id)
+    && typeof it.name === "string" && typeof it.branch === "string" && typeof it.category === "string")
+    .map((it) => ({ ...it, specs: isObj(it.specs) ? it.specs : {}, key: Array.isArray(it.key) ? it.key : [], image: isHttp(it.image) ? it.image : "", custom: true }));
+}
+
+/** Built-in platforms + custom ones (a custom id that clashes with a built-in id is ignored). */
+export function withCustomEquipment(platforms, custom) {
+  const list = Array.isArray(platforms) ? platforms : [];
+  if (!custom || !custom.length) return list;
+  const ids = new Set(list.map((i) => i && i.id));
+  return list.concat(custom.filter((c) => !ids.has(c.id)));
+}
+
+/** Admin-added articles from /api/public-state, shaped like stories.json entries. */
+export function normalizeCustomStories(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  return list.filter((s) => isObj(s) && typeof s.id === "string" && SLUG.test(s.id) && !BAD.has(s.id) && !seen.has(s.id) && seen.add(s.id)
+    && typeof s.headline === "string" && typeof s.branch === "string" && typeof s.sortKey === "string" && !isNaN(Date.parse(s.sortKey)))
+    .map((s) => ({ ...s, url: isHttp(s.url) ? s.url : "", image: isHttp(s.image) ? s.image : "", custom: true }));
+}

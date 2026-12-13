@@ -9,7 +9,7 @@ import AnimatedNumber from "../components/AnimatedNumber.jsx";
 import { useLang, Bi } from "../context/LangContext.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { t, isOrder, isPlanned, matches, ALLCATS, ASSET } from "../lib/equipmentCore.js";
-import { usePublicState, applyEquipmentOverrides } from "../lib/publicState.js";
+import { usePublicState, applyEquipmentOverrides, withCustomEquipment } from "../lib/publicState.js";
 
 const BRANCHES = ["Navy", "Army", "Air Force"];
 const DESC = "Interactive guide to the equipment of the Indonesian Armed Forces (TNI): ships, submarines, armour, artillery, missiles, air defence, aircraft, helicopters and drones, in service, on order and planned. Small arms excluded.";
@@ -26,7 +26,8 @@ export default function EquipmentPage() {
   usePageMeta(lang === "id" ? "Alutsista — TNI Watch" : "Equipment — TNI Watch", DESC);
 
   const [data, setData] = useState(null);
-  const { hiddenEquipment, equipmentOverrides } = usePublicState();
+  const { hiddenEquipment, equipmentOverrides, customEquipment } = usePublicState();
+  const pendingHash = useRef(null);
   const [err, setErr] = useState(null);
   const [branch, setBranch] = useState("all");
   const [cat, setCat] = useState("all");
@@ -46,6 +47,7 @@ export default function EquipmentPage() {
         setData(d);
         const h = decodeURIComponent(window.location.hash.slice(1));
         if (h && (d.platforms || []).some((i) => i.id === h)) setOpenId(h);
+        else if (h) pendingHash.current = h; // may be an admin-added platform that arrives with /api/public-state
       })
       .catch((e) => alive && setErr(e));
     return () => { alive = false; };
@@ -54,13 +56,15 @@ export default function EquipmentPage() {
   // debounced search (100 ms, as before)
   useEffect(() => { const tm = setTimeout(() => setQ(qInput), 100); return () => clearTimeout(tm); }, [qInput]);
 
-  // base platforms (never mutated) + live /admin edits, minus deleted ones; feeds cards, filters, search, SpecModal and Compare
+  // base platforms (never mutated) + admin-added platforms + live /admin edits, minus deleted ones;
+  // feeds cards, filters, search, SpecModal and Compare
   const items = useMemo(
-    () => applyEquipmentOverrides((data && data.platforms) || [], equipmentOverrides).filter((i) => !hiddenEquipment.has(i.id)),
-    [data, hiddenEquipment, equipmentOverrides]
+    () => applyEquipmentOverrides(withCustomEquipment((data && data.platforms) || [], customEquipment), equipmentOverrides).filter((i) => !hiddenEquipment.has(i.id)),
+    [data, hiddenEquipment, equipmentOverrides, customEquipment]
   );
   const index = useMemo(() => { const m = new Map(); items.forEach((i) => m.set(i.id, i)); return m; }, [items]);
   const byId = useCallback((id) => index.get(id), [index]);
+  useEffect(() => { const h = pendingHash.current; if (h && index.has(h)) { pendingHash.current = null; setOpenId(h); } }, [index]);
   const catsByBranch = useMemo(() => {
     const c = {};
     BRANCHES.forEach((b) => { c[b] = ALLCATS.filter((k) => items.some((i) => i.branch === b && i.category === k)); });

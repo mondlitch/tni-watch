@@ -27,7 +27,7 @@ function Actions({ s, tx, onOpen }) {
   return (
     <div className="actions">
       <button className="btn" onClick={(e) => { e.preventDefault(); onOpen(s.id); }}>{tx.t("readBrief")}</button>
-      <a className="btn ghost" href={safeUrl(s.url)} target="_blank" rel="noopener noreferrer">{isX(s) ? tx.t("viewX") : tx.t("original")} {EXT}</a>
+      {s.url && <a className="btn ghost" href={safeUrl(s.url)} target="_blank" rel="noopener noreferrer">{isX(s) ? tx.t("viewX") : tx.t("original")} {EXT}</a>}
     </div>
   );
 }
@@ -59,7 +59,8 @@ export default function NewsPage() {
   usePageMeta(t("title"), DESC);
 
   const [edition, setEdition] = useState(null);
-  const { hiddenStories } = usePublicState();
+  const { hiddenStories, customStories } = usePublicState();
+  const pendingHash = useRef(null);
   const [err, setErr] = useState(null);
   const [branch, setBranchS] = useState("all");
   const [type, setTypeS] = useState("all");
@@ -78,13 +79,21 @@ export default function NewsPage() {
         setEdition(d);
         const h = decodeURIComponent(window.location.hash.slice(1));
         if (h && (d.stories || []).some((x) => x.id === h)) setOpenId(h);
+        else if (h) pendingHash.current = h; // may be an admin-added article from /api/public-state
       })
       .catch((e) => alive && setErr(e));
     return () => { alive = false; };
   }, []);
   useEffect(() => { const tm = setTimeout(() => { setQS(qInput); setExtra(0); }, 120); return () => clearTimeout(tm); }, [qInput]);
 
-  const stories = useMemo(() => ((edition && edition.stories) || []).filter((x) => !hiddenStories.has(x.id)).sort((a, b) => Date.parse(b.sortKey) - Date.parse(a.sortKey)), [edition, hiddenStories]);
+  // built-in edition + admin-added articles (a custom id that clashes with a built-in one is ignored), minus deleted, newest first
+  const stories = useMemo(() => {
+    const base = (edition && edition.stories) || [];
+    const ids = new Set(base.map((x) => x.id));
+    return base.concat(edition ? customStories.filter((x) => !ids.has(x.id)) : [])
+      .filter((x) => !hiddenStories.has(x.id)).sort((a, b) => Date.parse(b.sortKey) - Date.parse(a.sortKey));
+  }, [edition, hiddenStories, customStories]);
+  useEffect(() => { const h = pendingHash.current; if (h && stories.some((x) => x.id === h)) { pendingHash.current = null; setOpenId(h); } }, [stories]);
   const weekCut = stories.length ? Date.parse(stories[0].sortKey) - WEEK_MS : 0;
   const isWeek = (s) => Date.parse(s.sortKey) >= weekCut;
 

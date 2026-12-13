@@ -1,8 +1,25 @@
-// GET/POST /api/admin/state (auth required): sources, hidden stories/equipment, equipment edits, update timing.
+// GET/POST /api/admin/state (auth required): sources, hidden stories/equipment, equipment edits,
+// admin-added equipment and articles (customEquipment / customStories), update timing.
 import { json, requireAdmin, sameOrigin } from "../_auth.js";
-import { loadState, saveState, validId, slugify, validTimezone, validEquipmentId, sanitizeEquipmentPatch, MAX_EQUIPMENT_OVERRIDES, TYPES, BRANCHES, CADENCES, DAYS, LOOKBACKS } from "../_store.js";
+import { loadState, saveState, validId, slugify, validTimezone, validEquipmentId, sanitizeEquipmentPatch, MAX_EQUIPMENT_OVERRIDES, TYPES,
+  validCustomId, kebab, uniqueId, nzNowIso, nzPublished,
+  sanitizeCustomEquipment, MAX_CUSTOM_EQUIPMENT, sanitizeCustomStory, MAX_CUSTOM_STORIES, BRANCHES, CADENCES, DAYS, LOOKBACKS } from "../_store.js";
 
 const bad = (message) => json({ ok: false, error: "bad_request", message }, 400);
+const notFound = (message) => json({ ok: false, error: "not_found", message }, 404);
+const unverifiable = () => json({ ok: false, error: "unavailable", message: "Could not read the built-in data to check for duplicate IDs. Try again." }, 503);
+
+// IDs of the built-in entries in a deployed data file (Pages asset binding); null when unreadable.
+async function builtinIds(request, env, file, listKey) {
+  if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") return null;
+  try {
+    const r = await env.ASSETS.fetch(new URL("/data/" + file, request.url));
+    if (!r.ok) return null;
+    const d = await r.json();
+    if (!d || !Array.isArray(d[listKey])) return null;
+    return new Set(d[listKey].map((x) => x && x.id).filter((x) => typeof x === "string"));
+  } catch { return null; }
+}
 
 export async function onRequestGet({ request, env }) {
   const auth = await requireAdmin(request, env);
@@ -92,6 +109,89 @@ export async function onRequestPost({ request, env }) {
     case "reset_equipment_override": {
       if (!validEquipmentId(b.id)) return bad("Invalid equipment id.");
       delete s.equipmentOverrides[b.id];
+      break;
+    }
+    case "add_custom_equipment": {
+      const r = sanitizeCustomEquipment(b.item);
+      if (!r.ok) return bad(r.message);
+      if (s.customEquipment.length >= MAX_CUSTOM_EQUIPMENT) return bad("Too many custom platforms (max " + MAX_CUSTOM_EQUIPMENT + ").");
+      const builtin = await builtinIds(request, env, "equipment.json", "platforms");
+      if (!builtin) return unverifiable();
+      const taken = new Set([...builtin, ...s.customEquipment.map((x) => x.id)]);
+      const it = r.item;
+      if (it.id) {
+        if (builtin.has(it.id)) return bad("ID \"" + it.id + "\" is already used by a built-in platform. Choose another ID.");
+        if (taken.has(it.id)) return bad("ID \"" + it.id + "\" is already used by a custom platform. Choose another ID.");
+      } else {
+        it.id = uniqueId(kebab(it.name) || "custom-platform", taken);
+      }
+      const now = new Date().toISOString();
+      it.addedAt = now; it.updatedAt = now;
+      s.customEquipment.push(it);
+      break;
+    }
+    case "update_custom_equipment": {
+      if (!validCustomId(b.id)) return bad("Invalid equipment id.");
+      const idx = s.customEquipment.findIndex((x) => x.id === b.id);
+      if (idx === -1) return notFound("Unknown custom platform.");
+      if (b.item && b.item.id != null && b.item.id !== "" && b.item.id !== b.id) return bad("The ID of a custom platform cannot be changed.");
+      const r = sanitizeCustomEquipment({ ...(b.item && typeof b.item === "object" && !Array.isArray(b.item) ? b.item : {}), id: b.id });
+      if (!r.ok) return bad(r.message);
+      r.item.addedAt = s.customEquipment[idx].addedAt;
+      r.item.updatedAt = new Date().toISOString();
+      if (!r.item.addedAt) delete r.item.addedAt;
+      s.customEquipment[idx] = r.item;
+      break;
+    }
+    case "delete_custom_equipment": {
+      if (!validCustomId(b.id)) return bad("Invalid equipment id.");
+      if (!s.customEquipment.some((x) => x.id === b.id)) return notFound("Unknown custom platform.");
+      s.customEquipment = s.customEquipment.filter((x) => x.id !== b.id);
+      s.hiddenEquipment = s.hiddenEquipment.filter((x) => x !== b.id);
+      delete s.equipmentOverrides[b.id];
+      break;
+    }
+    case "add_custom_story": {
+      const r = sanitizeCustomStory(b.item);
+      if (!r.ok) return bad(r.message);
+      if (s.customStories.length >= MAX_CUSTOM_STORIES) return bad("Too many custom articles (max " + MAX_CUSTOM_STORIES + ").");
+      const builtin = await builtinIds(request, env, "stories.json", "stories");
+      if (!builtin) return unverifiable();
+      const taken = new Set([...builtin, ...s.customStories.map((x) => x.id)]);
+      const it = r.item;
+      if (it.id) {
+        if (taken.has(it.id)) return bad("ID \"" + it.id + "\" is already used by another article. Choose another ID.");
+      } else {
+        it.id = uniqueId(kebab(it.headline).slice(0, 48).replace(/-+$/g, "") || "custom-article", taken);
+      }
+      if (!it.sortKey) it.sortKey = nzNowIso();
+      if (!it.published) it.published = nzPublished(it.sortKey);
+      const now = new Date().toISOString();
+      it.addedAt = now; it.updatedAt = now;
+      s.customStories.push(it);
+      break;
+    }
+    case "update_custom_story": {
+      if (!validCustomId(b.id)) return bad("Invalid story id.");
+      const idx = s.customStories.findIndex((x) => x.id === b.id);
+      if (idx === -1) return notFound("Unknown custom article.");
+      if (b.item && b.item.id != null && b.item.id !== "" && b.item.id !== b.id) return bad("The ID of a custom article cannot be changed.");
+      const prev = s.customStories[idx];
+      const r = sanitizeCustomStory({ ...(b.item && typeof b.item === "object" && !Array.isArray(b.item) ? b.item : {}), id: b.id });
+      if (!r.ok) return bad(r.message);
+      const it = r.item;
+      if (!it.sortKey) it.sortKey = prev.sortKey || nzNowIso();
+      if (!it.published) it.published = it.sortKey === prev.sortKey && prev.published ? prev.published : nzPublished(it.sortKey);
+      if (prev.addedAt) it.addedAt = prev.addedAt;
+      it.updatedAt = new Date().toISOString();
+      s.customStories[idx] = it;
+      break;
+    }
+    case "delete_custom_story": {
+      if (!validCustomId(b.id)) return bad("Invalid story id.");
+      if (!s.customStories.some((x) => x.id === b.id)) return notFound("Unknown custom article.");
+      s.customStories = s.customStories.filter((x) => x.id !== b.id);
+      s.hiddenStories = s.hiddenStories.filter((x) => x !== b.id);
       break;
     }
     case "update_schedule": {

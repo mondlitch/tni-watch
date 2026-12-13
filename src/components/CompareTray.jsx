@@ -10,7 +10,7 @@ export default function CompareTray({ items, onRemove, onClear, onCompare }) {
       <div className="wrap cmp-inner">
         <ul id="cmp-chips" className="cmp-chips">
           {items.map((it) => (
-            <li key={it.id}><img src={asset(it.image)} alt="" /><span>{it.name}</span>
+            <li key={it.id}>{it.image ? <img src={asset(it.image)} alt="" /> : <span className="cmp-noimg" aria-hidden="true">{(it.branch || "").slice(0, 1)}</span>}<span>{it.name}</span>
               <button type="button" data-uncmp={it.id} aria-label={t("remove") + " " + it.name} onClick={() => onRemove(it.id)}>×</button></li>
           ))}
         </ul>

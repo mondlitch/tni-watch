@@ -373,6 +373,7 @@ body.has-tray{padding-bottom:84px}
 .cmp-chips{list-style:none;margin:0;padding:0;display:flex;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .cmp-chips li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:4px 6px 4px 4px;flex:none;max-width:220px}
 .cmp-chips img{width:44px;height:30px;object-fit:cover;display:block}
+.cmp-chips .cmp-noimg{width:44px;height:30px;flex:none;display:flex;align-items:flex-end;padding:0 0 2px 5px;background:linear-gradient(180deg,var(--red) 0 50%,#fff 50% 100%);color:var(--ink);font-size:11px;font-weight:800}
 .cmp-chips span{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmp-chips button{background:none;border:0;color:#9CA3AF;font-size:18px;line-height:1;padding:0 4px}
 .cmp-chips button:hover{color:#fff}

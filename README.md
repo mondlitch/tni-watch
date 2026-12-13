@@ -6,16 +6,27 @@ Stories are rewritten summaries of public reporting from Indonesian and internat
 
 Live site: https://mondlitch.github.io/tni-watch/
 
-## Structure
+## Structure (development branch: React + Vite)
 
 ```
-index.html          page shell (masthead, sticky nav, hero, feed, sidebar, reader drawer)
-styles.css          editorial red & white theme, responsive (desktop → foldables → phones)
-app.js              dependency-free renderer: filters, search, hero, sidebar, reader
-data/stories.json   the current edition (the only file the weekly update touches)
+index.html                      Vite entry (fonts, favicon, early <html lang> from localStorage)
+vite.config.js                  base "/", bundles -> dist/static/
+public/_redirects               Cloudflare Pages SPA fallback (/* /index.html 200)
+public/data/stories.json        the current news edition (the file the weekly update touches)
+public/data/equipment.json      equipment catalogue (198 platforms)
+public/assets/                  photos (equipment/, img/) and top-down Compare sprites (sprites/)
+src/main.jsx, src/App.jsx       React root + routes: /, /equipment, /about (+ /index.html, /equipment.html, /about.html aliases)
+src/context/LangContext.jsx     shared EN | ID state (localStorage key tni-watch-lang, ?lang= override)
+src/components/                 Navbar, Footer, Pic, Modal, SpecModal, CompareTray, CompareModal, EquipmentCard, StoryReader…
+src/pages/                      NewsPage, EquipmentPage, AboutPage
+src/lib/compareEngine.js        top-down canvas Compare engine (planes, helicopters, tanks, APCs, artillery) + COMPARISON OVERVIEW
+src/lib/equipmentCore.js        shared equipment helpers;  src/lib/newsCore.js  news text helpers
+src/lib/i18n/                   EN | ID UI strings
+src/styles/styles.css           editorial red & white theme, responsive
 ```
 
-No framework, no build step. All paths are relative, so it works from a domain root or a subpath (e.g. GitHub Pages project sites).
+`npm install`, then `npm run dev` (local dev), `npm run build` (outputs `dist/`) and `npm run preview`.
+Deploy `dist/` to Cloudflare Pages (build command `npm run build`, output directory `dist`). The `main` branch keeps the original no-build vanilla site.
 
 ## data/stories.json format
 

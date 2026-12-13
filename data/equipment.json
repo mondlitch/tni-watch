@@ -1,5 +1,5 @@
 {
- "updated": "13 Dec 2026",
+ "updated": "2026-12-13",
  "note_en": "Covers the TNI's ships, submarines, armour, artillery, missiles, air defence, aircraft, helicopters and drones — everything except small arms. Fleet counts are best public estimates as of December 2026 (official, manufacturer and open sources); 'Planned' marks MoUs, reported deals or programmes without a confirmed firm contract. Specifications are approximate.",
  "note_id": "Mencakup kapal, kapal selam, kendaraan lapis baja, artileri, rudal, pertahanan udara, pesawat, helikopter, dan drone TNI — semuanya kecuali senjata ringan. Jumlah armada adalah perkiraan publik terbaik per Desember 2026 (sumber resmi, produsen, dan terbuka); 'Direncanakan' menandai MoU, kesepakatan yang dilaporkan, atau program tanpa kontrak pasti yang terkonfirmasi. Spesifikasi bersifat perkiraan.",
  "platforms": [
@@ -730,18 +730,18 @@
    "name": "Makassar class",
    "cls": "Landing Platform Dock (LPD)",
    "status": "service",
-   "inService": 4,
+   "inService": 5,
    "onOrder": 0,
-   "count_en": "4 in service (+ sister KRI Semarang)",
-   "count_id": "4 aktif (+ kapal saudara KRI Semarang)",
+   "count_en": "5 LPDs in service (4 Makassar + KRI Semarang 594)",
+   "count_id": "5 LPD aktif (4 Makassar + KRI Semarang 594)",
    "origin_en": "South Korea / Indonesia",
    "origin_id": "Korea Selatan / Indonesia",
    "manufacturer": "Daesun Shipbuilding & PT PAL",
    "role_en": "Amphibious transport dock",
    "role_id": "Kapal angkut amfibi (LPD)",
    "units": "KRI Makassar (590), Surabaya (591), Banjarmasin (592), Banda Aceh (593)",
-   "summary_en": "The amphibious and sealift workhorses of the Navy: a well deck for landing craft plus a helicopter deck. The first two were built in South Korea and the rest by PT PAL, which later exported the design to the Philippines.",
-   "summary_id": "Tulang punggung kemampuan amfibi dan angkut laut TNI AL: memiliki dek basah untuk kapal pendarat dan dek helikopter. Dua kapal pertama dibangun di Korea Selatan, sisanya oleh PT PAL, yang kemudian mengekspor desainnya ke Filipina.",
+   "summary_en": "The amphibious and sealift workhorses of the Navy: a well deck for landing craft plus a helicopter deck. The first two were built in South Korea and the rest by PT PAL, which later exported the design to the Philippines. KRI Semarang (594) returned to LPD duties on 4 Oct 2025, giving 5 LPDs.",
+   "summary_id": "Tulang punggung kemampuan amfibi dan angkut laut TNI AL: memiliki dek basah untuk kapal pendarat dan dek helikopter. Dua kapal pertama dibangun di Korea Selatan, sisanya oleh PT PAL, yang kemudian mengekspor desainnya ke Filipina. KRI Semarang (594) kembali bertugas sebagai LPD pada 4 Okt 2025, sehingga ada 5 LPD.",
    "specs": {
     "displacement": "~11,400 t (full load)",
     "length": "~122–125 m",
@@ -1203,16 +1203,16 @@
    "status": "service",
    "inService": 27,
    "onOrder": 23,
-   "count_en": "27 in service · +23 approved",
-   "count_id": "27 aktif · +23 disetujui",
+   "count_en": "27 in service (incl. 12 AAV7A1 delivered Oct 2026) · +23 on order",
+   "count_id": "27 aktif (termasuk 12 AAV7A1 tiba Okt 2026) · +23 dipesan",
    "origin_en": "United States / South Korea",
    "origin_id": "Amerika Serikat / Korea Selatan",
    "manufacturer": "FMC / BAE Systems",
    "role_en": "Amphibious assault vehicle",
    "role_id": "Kendaraan serbu amfibi",
    "units": "Korps Marinir",
-   "summary_en": "Tracked ship-to-shore carriers, partly donated by South Korea; in mid-2026 a further government-to-government buy of 23 was approved.",
-   "summary_id": "Kendaraan serbu amfibi rantai, sebagian hibah Korea Selatan; pada pertengahan 2026 pembelian G2G 23 unit tambahan disetujui.",
+   "summary_en": "Tracked ship-to-shore carriers: 15 LVTP-7A1 donated by South Korea in 2009, plus a mid-2026 G2G deal for ~35 ex-USMC AAV7A1 — 12 delivered in October 2026 and 23 more on order (locally \"AAV M-35\").",
+   "summary_id": "Pengangkut rantai kapal-ke-pantai: 15 LVTP-7A1 hibah Korea Selatan 2009, ditambah kesepakatan G2G pertengahan 2026 untuk ~35 AAV7A1 eks-USMC — 12 tiba Oktober 2026 dan 23 lagi dipesan (lokal \"AAV M-35\").",
    "specs": {
     "weight": "~29 t",
     "crew": "3 + 21 troops"
@@ -1437,9 +1437,9 @@
    "cls": "Maritime patrol aircraft",
    "status": "service",
    "inService": 6,
-   "onOrder": 0,
-   "count_en": "6 MPA in service",
-   "count_id": "6 MPA aktif",
+   "onOrder": 1,
+   "count_en": "6 MPA in service (2 under upgrade) · +1 transport on order",
+   "count_id": "6 MPA aktif (2 sedang ditingkatkan) · +1 varian angkut dipesan",
    "origin_en": "Indonesia / Spain",
    "origin_id": "Indonesia / Spanyol",
    "manufacturer": "PTDI",
@@ -7766,6 +7766,1973 @@
    "imageCredit": "TNI AD / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Kodam_Wirabuana_Diperkuat_KMC_Komando.jpg",
    "imageAlt": "KMC Komando"
+  },
+  {
+   "id": "kcr-70m",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "KCR-70M fast missile craft",
+   "cls": "Fast attack craft (missile)",
+   "status": "order",
+   "inService": 0,
+   "onOrder": 2,
+   "count_en": "2 under construction",
+   "count_id": "2 sedang dibangun",
+   "origin_en": "Türkiye / Indonesia",
+   "origin_id": "Turki / Indonesia",
+   "manufacturer": "Sefine Shipyard",
+   "role_en": "Fast missile craft",
+   "role_id": "Kapal cepat rudal",
+   "units": "Satkat (Koarmada)",
+   "summary_en": "Two 70 m fast missile craft being built by Sefine Shipyard in Türkiye as a larger evolution of the Navy's KCR-60M boats.",
+   "summary_id": "Dua kapal cepat rudal 70 m yang dibangun Sefine Shipyard di Turki sebagai pengembangan lebih besar dari KCR-60M.",
+   "specs": {
+    "length": {
+     "en": "~70 m",
+     "id": "~70 m"
+    },
+    "armament": {
+     "en": "Anti-ship missiles + medium-calibre gun (planned fit)",
+     "id": "Rudal anti-kapal + meriam kaliber menengah (rencana)"
+    }
+   },
+   "key": [
+    "length",
+    "armament"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/kcr-70m.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "imageAlt": "KCR-70M fast missile craft"
+  },
+  {
+   "id": "kcr-68-wj",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "68 m water-jet KCR",
+   "cls": "Fast attack craft (missile)",
+   "status": "order",
+   "inService": 0,
+   "onOrder": 2,
+   "count_en": "2 under construction",
+   "count_id": "2 sedang dibangun",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT Palindo Marine",
+   "role_en": "Fast missile craft",
+   "role_id": "Kapal cepat rudal",
+   "units": "Satkat (Koarmada)",
+   "summary_en": "Two 68 m water-jet propelled fast missile craft under construction at PT Palindo Marine, Batam.",
+   "summary_id": "Dua kapal cepat rudal 68 m berpenggerak water-jet yang sedang dibangun PT Palindo Marine, Batam.",
+   "specs": {
+    "length": {
+     "en": "68 m",
+     "id": "68 m"
+    },
+    "propulsion": {
+     "en": "Water-jet",
+     "id": "Water-jet"
+    }
+   },
+   "key": [
+    "length",
+    "propulsion"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/kcr-68-wj.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "imageAlt": "68 m water-jet KCR"
+  },
+  {
+   "id": "belati",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "Belati class (water-jet KCR-60M)",
+   "cls": "Fast attack craft (missile)",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 2,
+   "count_en": "1 in service + 2 on order",
+   "count_id": "1 aktif + 2 dipesan",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT PAL / PT Palindo",
+   "role_en": "Fast missile craft",
+   "role_id": "Kapal cepat rudal",
+   "units": "Satkat (Koarmada)",
+   "summary_en": "Water-jet derivative of the KCR-60M; KRI Belati (622) is the first, armed with Turkish Roketsan Atmaca anti-ship missiles.",
+   "summary_id": "Turunan KCR-60M berpenggerak water-jet; KRI Belati (622) adalah yang pertama, dipersenjatai rudal anti-kapal Atmaca buatan Roketsan.",
+   "specs": {
+    "length": {
+     "en": "~60 m",
+     "id": "~60 m"
+    },
+    "speed": {
+     "en": "~28 knots",
+     "id": "~28 knot"
+    },
+    "armament": {
+     "en": "Roketsan Atmaca anti-ship missiles + 30 mm gun",
+     "id": "Rudal anti-kapal Atmaca + meriam 30 mm"
+    }
+   },
+   "key": [
+    "length",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/belati.jpg",
+   "imageCredit": "Ministry of Defense of Republic of Indonesia / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Belati_(622)_during_its_naming_ceremony.jpg",
+   "imageAlt": "Belati class (water-jet KCR-60M)"
+  },
+  {
+   "id": "klewang",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "Klewang class — KRI Golok (688)",
+   "cls": "Trimaran fast attack craft",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT Lundin (North Sea Boats)",
+   "role_en": "Stealth trimaran FAC",
+   "role_id": "Kapal cepat trimaran siluman",
+   "units": "Satkat (Koarmada)",
+   "summary_en": "Carbon-fibre stealth trimaran built by PT Lundin in Banyuwangi; KRI Golok follows the original KRI Klewang that was lost to fire in 2012.",
+   "summary_id": "Trimaran siluman serat karbon buatan PT Lundin di Banyuwangi; KRI Golok menggantikan KRI Klewang asli yang terbakar pada 2012.",
+   "specs": {
+    "length": {
+     "en": "63 m",
+     "id": "63 m"
+    },
+    "hull": {
+     "en": "Carbon-composite trimaran",
+     "id": "Trimaran komposit karbon"
+    },
+    "speed": {
+     "en": "~30+ knots",
+     "id": "~30+ knot"
+    }
+   },
+   "key": [
+    "length",
+    "hull"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/klewang.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "imageAlt": "Klewang class — KRI Golok (688)"
+  },
+  {
+   "id": "multatuli",
+   "branch": "Navy",
+   "category": "support",
+   "name": "KRI Multatuli (561)",
+   "cls": "Command / submarine tender ship",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "Japan",
+   "origin_id": "Jepang",
+   "manufacturer": "Ishikawajima-Harima",
+   "role_en": "Command & support ship",
+   "role_id": "Kapal markas & bantuan",
+   "units": "Koarmada II",
+   "summary_en": "Built in Japan in 1961 as a submarine tender, now the Navy's fleet command ship and one of its oldest active vessels.",
+   "summary_id": "Dibangun di Jepang pada 1961 sebagai kapal tender kapal selam, kini menjadi kapal markas armada dan salah satu kapal aktif tertua.",
+   "specs": {
+    "displacement": {
+     "en": "~3,220 t (full load)",
+     "id": "~3.220 t (muatan penuh)"
+    },
+    "length": {
+     "en": "103.6 m",
+     "id": "103,6 m"
+    },
+    "speed": {
+     "en": "18.5 knots",
+     "id": "18,5 knot"
+    }
+   },
+   "key": [
+    "displacement",
+    "length"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/multatuli.jpg",
+   "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Multatuli_(561).jpg",
+   "imageAlt": "KRI Multatuli (561)"
+  },
+  {
+   "id": "teluk-amboina",
+   "branch": "Navy",
+   "category": "amphibious",
+   "name": "KRI Teluk Amboina (503)",
+   "cls": "Landing ship tank",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "Japan",
+   "origin_id": "Jepang",
+   "manufacturer": "Sasebo Heavy Industries",
+   "role_en": "Tank landing ship",
+   "role_id": "Kapal pendarat tank",
+   "units": "Koarmada",
+   "summary_en": "A 1961 Japanese-built copy of the US LST-542 design, still used to land vehicles and troops on beaches.",
+   "summary_id": "Salinan rancangan LST-542 AS buatan Jepang tahun 1961 yang masih dipakai mendaratkan kendaraan dan pasukan di pantai.",
+   "specs": {
+    "displacement": {
+     "en": "~2,378 t (full load)",
+     "id": "~2.378 t (muatan penuh)"
+    },
+    "length": {
+     "en": "87.5 m",
+     "id": "87,5 m"
+    },
+    "speed": {
+     "en": "13 knots",
+     "id": "13 knot"
+    }
+   },
+   "key": [
+    "displacement",
+    "length"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/teluk-amboina.jpg",
+   "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Teluk_Amboina_(503)_on_3_July_2020.jpg",
+   "imageAlt": "KRI Teluk Amboina (503)"
+  },
+  {
+   "id": "pulau-rote",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "Pulau Rote class (ex-Kondor II)",
+   "cls": "Minesweeper / patrol ship",
+   "status": "service",
+   "inService": 6,
+   "onOrder": 0,
+   "count_en": "6 in service",
+   "count_id": "6 aktif",
+   "origin_en": "East Germany",
+   "origin_id": "Jerman Timur",
+   "manufacturer": "Peenewerft",
+   "role_en": "Minesweeper / patrol",
+   "role_id": "Penyapu ranjau / patroli",
+   "units": "Satran / Satrol",
+   "summary_en": "Ex-East German Kondor II minesweepers bought in 1993; most now serve as patrol ships.",
+   "summary_id": "Penyapu ranjau Kondor II eks-Jerman Timur yang dibeli 1993; sebagian besar kini berfungsi sebagai kapal patroli.",
+   "specs": {
+    "displacement": {
+     "en": "~479 t",
+     "id": "~479 t"
+    },
+    "length": {
+     "en": "56.7 m",
+     "id": "56,7 m"
+    },
+    "speed": {
+     "en": "17 knots",
+     "id": "17 knot"
+    }
+   },
+   "key": [
+    "displacement",
+    "length"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/pulau-rote.jpg",
+   "imageCredit": "f0rbe5 (Iain) / Wikimedia Commons (CC BY-SA 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Kondor_II_Class.jpg",
+   "imageAlt": "Pulau Rote class (ex-Kondor II)"
+  },
+  {
+   "id": "ksot",
+   "branch": "Navy",
+   "category": "submarines",
+   "name": "PAL KSOT autonomous submarine",
+   "cls": "Extra-large uncrewed undersea vehicle",
+   "status": "order",
+   "inService": 0,
+   "onOrder": 8,
+   "count_en": "8 prototypes on order",
+   "count_id": "8 prototipe dipesan",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT PAL Indonesia",
+   "role_en": "Autonomous submarine (XLUUV)",
+   "role_id": "Kapal selam otonom (XLUUV)",
+   "units": "Koarmada / Dislitbangal",
+   "summary_en": "PT PAL's Kapal Selam Otonom (KSOT) uncrewed submarine, shown publicly at the TNI anniversary in 2025, with eight prototypes ordered.",
+   "summary_id": "Kapal Selam Otonom (KSOT) nirawak buatan PT PAL yang dipamerkan pada HUT TNI 2025, dengan delapan prototipe dipesan.",
+   "specs": {
+    "role": {
+     "en": "Uncrewed surveillance / strike",
+     "id": "Pengintaian / serang nirawak"
+    },
+    "crew": {
+     "en": "Uncrewed",
+     "id": "Nirawak"
+    }
+   },
+   "key": [
+    "role",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/ksot.jpg",
+   "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KSOT-008_HUT_TNI_2025_(2).jpg",
+   "imageAlt": "PAL KSOT autonomous submarine"
+  },
+  {
+   "id": "drass-dgk",
+   "branch": "Navy",
+   "category": "submarines",
+   "name": "Drass DGK midget submarines",
+   "cls": "Midget submarine",
+   "status": "planned",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "6 planned",
+   "count_id": "6 direncanakan",
+   "origin_en": "Italy / Indonesia",
+   "origin_id": "Italia / Indonesia",
+   "manufacturer": "Drass / PT PAL",
+   "role_en": "Midget submarine",
+   "role_id": "Kapal selam mini",
+   "units": "Koarmada",
+   "summary_en": "Italian Drass-designed midget submarines planned for local assembly with PT PAL for shallow-water and special operations.",
+   "summary_id": "Kapal selam mini rancangan Drass Italia yang direncanakan dirakit bersama PT PAL untuk perairan dangkal dan operasi khusus.",
+   "specs": {
+    "role": {
+     "en": "Coastal / special operations",
+     "id": "Operasi pesisir / khusus"
+    },
+    "status": {
+     "en": "Planned (6)",
+     "id": "Direncanakan (6)"
+    }
+   },
+   "key": [
+    "role",
+    "status"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/drass-dgk.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "imageAlt": "Drass DGK midget submarines"
+  },
+  {
+   "id": "srs",
+   "branch": "Navy",
+   "category": "submarines",
+   "name": "Submarine Rescue System",
+   "cls": "SRS mothership + SRV-F Mk3 + LR600",
+   "status": "order",
+   "inService": 0,
+   "onOrder": 3,
+   "count_en": "3 on order",
+   "count_id": "3 dipesan",
+   "origin_en": "United Kingdom / Indonesia",
+   "origin_id": "Inggris / Indonesia",
+   "manufacturer": "James Fisher Defence / PT PAL",
+   "role_en": "Submarine rescue",
+   "role_id": "Penyelamatan kapal selam",
+   "units": "Satsel (Koarmada)",
+   "summary_en": "A three-part rescue package: a dedicated mothership, a free-swimming SRV-F Mk3 rescue vehicle and an LR600-type rescue submersible.",
+   "summary_id": "Paket penyelamatan tiga bagian: kapal induk khusus, kendaraan penyelamat SRV-F Mk3, dan wahana selam penyelamat tipe LR600.",
+   "specs": {
+    "role": {
+     "en": "Rescue of crew from a disabled submarine",
+     "id": "Menyelamatkan awak dari kapal selam yang lumpuh"
+    },
+    "components": {
+     "en": "Mothership · SRV-F Mk3 · LR600",
+     "id": "Kapal induk · SRV-F Mk3 · LR600"
+    }
+   },
+   "key": [
+    "role",
+    "components"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/srs.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "imageAlt": "Submarine Rescue System"
+  },
+  {
+   "id": "old-patrol-boats",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "Older patrol boats (Sibarau / Badau / Krait / Cucut)",
+   "cls": "Patrol boats (grouped)",
+   "status": "service",
+   "inService": 11,
+   "onOrder": 0,
+   "count_en": "11 in service",
+   "count_id": "11 aktif",
+   "origin_en": "Australia / Brunei / Singapore / Indonesia",
+   "origin_id": "Australia / Brunei / Singapura / Indonesia",
+   "manufacturer": "Various",
+   "role_en": "Coastal patrol",
+   "role_id": "Patroli pesisir",
+   "units": "Satrol (Lantamal)",
+   "summary_en": "Grouped card for the Navy's older patrol boats, including ex-Australian Attack-class (Sibarau), ex-Brunei Waspada-class (Badau) and smaller Krait / Cucut boats.",
+   "summary_id": "Kartu gabungan kapal patroli lama TNI-AL, termasuk kelas Attack eks-Australia (Sibarau), kelas Waspada eks-Brunei (Badau), serta kapal Krait / Cucut.",
+   "specs": {
+    "role": {
+     "en": "Coastal patrol & EEZ policing",
+     "id": "Patroli pesisir & pengamanan ZEE"
+    },
+    "armament": {
+     "en": "Light guns / machine guns",
+     "id": "Meriam ringan / senapan mesin"
+    }
+   },
+   "key": [
+    "role",
+    "armament"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/old-patrol-boats.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "imageAlt": "Older patrol boats (Sibarau / Badau / Krait / Cucut)"
+  },
+  {
+   "id": "kal-patkamla",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "KAL & Patkamla coastal patrol craft",
+   "cls": "Small patrol craft (grouped)",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "Many (Boa / Kobra / Viper, KAL-28 m, Kudungga…)",
+   "count_id": "Banyak (Boa / Kobra / Viper, KAL-28 m, Kudungga…)",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "Indonesian shipyards",
+   "role_en": "Harbour & coastal patrol",
+   "role_id": "Patroli pelabuhan & pesisir",
+   "units": "Lantamal / Lanal",
+   "summary_en": "Grouped card for the many small Kapal Angkatan Laut (KAL) and Patkamla harbour and coastal patrol craft run by naval bases.",
+   "summary_id": "Kartu gabungan berbagai Kapal Angkatan Laut (KAL) dan Patkamla kecil untuk patroli pelabuhan dan pesisir di pangkalan TNI-AL.",
+   "specs": {
+    "role": {
+     "en": "Harbour & coastal security",
+     "id": "Keamanan pelabuhan & pesisir"
+    },
+    "armament": {
+     "en": "Machine guns",
+     "id": "Senapan mesin"
+    }
+   },
+   "key": [
+    "role",
+    "armament"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/kal-patkamla.jpg",
+   "imageCredit": "BATAN / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Patkamla_Sadarin_II-3-02.jpg",
+   "imageAlt": "KAL & Patkamla coastal patrol craft"
+  },
+  {
+   "id": "geledek-antasena",
+   "branch": "Navy",
+   "category": "patrol",
+   "name": "Geledek X33 & Antasena fast assault boats",
+   "cls": "Fast assault boats (grouped)",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service / trials (incl. optionally crewed missile craft)",
+   "count_id": "Aktif / uji coba (termasuk kapal rudal opsional berawak)",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "PT Lundin / PT Pindad",
+   "role_en": "Fast assault & fire-support boat",
+   "role_id": "Kapal serbu & bantuan tembakan cepat",
+   "units": "Korps Marinir / Satkat",
+   "summary_en": "Grouped card for Indonesian fast assault boats: the Antasena “tank boat” with a turreted gun and the Geledek X33 optionally crewed fast missile craft.",
+   "summary_id": "Kartu gabungan kapal serbu cepat buatan Indonesia: “tank boat” Antasena dengan turet meriam dan kapal rudal cepat opsional berawak Geledek X33.",
+   "specs": {
+    "role": {
+     "en": "Riverine / littoral assault",
+     "id": "Serbuan sungai / pantai"
+    },
+    "armament": {
+     "en": "Turret gun / missiles (variant dependent)",
+     "id": "Turet meriam / rudal (tergantung varian)"
+    }
+   },
+   "key": [
+    "role",
+    "armament"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/geledek-antasena.jpg",
+   "imageCredit": "PT Pindad / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Tank_Boat_Antasena_buatan_PT_Pindad.jpg",
+   "imageAlt": "Geledek X33 & Antasena fast assault boats"
+  },
+  {
+   "id": "navy-support-ships",
+   "branch": "Navy",
+   "category": "support",
+   "name": "Navy support, hydrographic & training ships",
+   "cls": "Auxiliary ships (grouped)",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "Dewa Kembar, Pollux, Teluk Mentawai, Sungai Gerong, Arung Samudera…",
+   "count_id": "Dewa Kembar, Pollux, Teluk Mentawai, Sungai Gerong, Arung Samudera…",
+   "origin_en": "Various",
+   "origin_id": "Beragam",
+   "manufacturer": "Various",
+   "role_en": "Survey, tanker, transport & sail training",
+   "role_id": "Survei, tanker, angkut & latih layar",
+   "units": "Pushidrosal / Koarmada / AAL",
+   "summary_en": "Grouped card for auxiliaries: hydrographic survey ships such as KRI Dewa Kembar and Pollux, transports and tankers, and the sail training ship KRI Arung Samudera.",
+   "summary_id": "Kartu gabungan kapal bantu: kapal survei hidrografi seperti KRI Dewa Kembar dan Pollux, kapal angkut dan tanker, serta kapal latih layar KRI Arung Samudera.",
+   "specs": {
+    "role": {
+     "en": "Survey, logistics & training",
+     "id": "Survei, logistik & latihan"
+    },
+    "examples": {
+     "en": "Dewa Kembar · Pollux · Teluk Mentawai · Sungai Gerong · Arung Samudera",
+     "id": "Dewa Kembar · Pollux · Teluk Mentawai · Sungai Gerong · Arung Samudera"
+    }
+   },
+   "key": [
+    "role",
+    "examples"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
+   "image": "./assets/equipment/navy-support-ships.jpg",
+   "imageCredit": "PT. PAL Indonesia (Persero) / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Arung_Samudera_Docked.jpg",
+   "imageAlt": "Navy support, hydrographic & training ships"
+  },
+  {
+   "id": "btr-50",
+   "branch": "Navy",
+   "category": "armour",
+   "name": "BTR-50P (K/U/M)",
+   "cls": "Amphibious tracked APC",
+   "status": "service",
+   "inService": 128,
+   "onOrder": 0,
+   "count_en": "128 in service",
+   "count_id": "128 aktif",
+   "origin_en": "Soviet Union / Czechoslovakia",
+   "origin_id": "Uni Soviet / Cekoslowakia",
+   "manufacturer": "Soviet state factories",
+   "role_en": "Amphibious APC",
+   "role_id": "APC amfibi",
+   "units": "Korps Marinir",
+   "summary_en": "Soviet amphibious tracked carriers, the most numerous Marine armour, many upgraded locally with new engines.",
+   "summary_id": "Pengangkut amfibi rantai Soviet, lapis baja terbanyak Marinir, banyak yang ditingkatkan dengan mesin baru.",
+   "specs": {
+    "weight": "14.5 t",
+    "speed": {
+     "en": "44 km/h (road)",
+     "id": "44 km/jam (jalan)"
+    },
+    "crew": "2 + 20 troops",
+    "armament": {
+     "en": "12.7 mm / 14.5 mm machine gun",
+     "id": "SMB 12,7 mm / 14,5 mm"
+    },
+    "range": {
+     "en": "400 km",
+     "id": "400 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/btr-50.jpg",
+   "imageCredit": "EvoSwatch / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Korps_Marinir_BTR-50_on_Tanjung_Priok.jpg",
+   "imageAlt": "BTR-50P (K/U/M)",
+   "apc": {
+    "lenM": 7.08,
+    "drive": "tracked",
+    "troops": 20,
+    "crew": 2,
+    "kmh": 44,
+    "rangeKm": 400,
+    "weightT": 14.5,
+    "armour": 1,
+    "armourName": {
+     "en": "Welded steel 10–14 mm",
+     "id": "Baja las 10–14 mm"
+    },
+    "armament": {
+     "en": "12.7 mm / 14.5 mm machine gun",
+     "id": "SMB 12,7 mm / 14,5 mm"
+    },
+    "arm": 2,
+    "amphib": true,
+    "src": "Wikipedia BTR-50 (2 crew + 20, 14.5 t, 44 km/h, 11 km/h water, 400 km)",
+    "sprite": "btr-50",
+    "waterKmh": 11
+   }
+  },
+  {
+   "id": "amx-10p",
+   "branch": "Navy",
+   "category": "armour",
+   "name": "AMX-10P Marine / AMX-10 PAC 90",
+   "cls": "Amphibious tracked IFV / fire-support vehicle",
+   "status": "service",
+   "inService": 37,
+   "onOrder": 0,
+   "count_en": "37 in service",
+   "count_id": "37 aktif",
+   "origin_en": "France",
+   "origin_id": "Prancis",
+   "manufacturer": "GIAT Industries",
+   "role_en": "IFV / fire support",
+   "role_id": "IFV / bantuan tembakan",
+   "units": "Korps Marinir",
+   "summary_en": "French amphibious tracked IFVs in the Marine version plus PAC 90 fire-support vehicles with a 90 mm gun.",
+   "summary_id": "IFV rantai amfibi Prancis versi Marine plus kendaraan bantuan tembakan PAC 90 bermeriam 90 mm.",
+   "specs": {
+    "weight": "14.5 t",
+    "speed": {
+     "en": "65 km/h (road)",
+     "id": "65 km/jam (jalan)"
+    },
+    "crew": "3 + 8 troops",
+    "armament": {
+     "en": "20 mm M693 cannon (10P) / 90 mm F1 gun (PAC 90)",
+     "id": "Kanon M693 20 mm (10P) / meriam F1 90 mm (PAC 90)"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/amx-10p.jpg",
+   "imageCredit": "Dave1185 (talk) / Wikimedia Commons (CC BY 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:AMX-10P_PAC_90.jpg",
+   "imageAlt": "AMX-10P Marine / AMX-10 PAC 90",
+   "apc": {
+    "lenM": 5.78,
+    "drive": "tracked",
+    "troops": 8,
+    "crew": 3,
+    "kmh": 65,
+    "rangeKm": 600,
+    "weightT": 14.5,
+    "armour": 2,
+    "armourName": {
+     "en": "Aluminium alloy (small-arms / splinter)",
+     "id": "Paduan aluminium (tahan peluru kecil / serpihan)"
+    },
+    "armament": {
+     "en": "20 mm M693 cannon (10P) / 90 mm F1 gun (PAC 90)",
+     "id": "Kanon M693 20 mm (10P) / meriam F1 90 mm (PAC 90)"
+    },
+    "arm": 4,
+    "amphib": true,
+    "src": "Wikipedia AMX-10P (3 crew + 8, 14.5 t, 65 km/h, 7 km/h water, 600 km)",
+    "sprite": "amx-10p",
+    "waterKmh": 7
+   }
+  },
+  {
+   "id": "bmp-2",
+   "branch": "Navy",
+   "category": "armour",
+   "name": "BMP-2 (BVP-2)",
+   "cls": "Amphibious tracked IFV",
+   "status": "service",
+   "inService": 23,
+   "onOrder": 0,
+   "count_en": "23 in service",
+   "count_id": "23 aktif",
+   "origin_en": "Czechoslovakia / Soviet Union",
+   "origin_id": "Cekoslowakia / Uni Soviet",
+   "manufacturer": "ZTS Dubnica (BVP-2)",
+   "role_en": "Infantry fighting vehicle",
+   "role_id": "Kendaraan tempur infanteri",
+   "units": "Korps Marinir",
+   "summary_en": "Czech-built BVP-2 IFVs with a 30 mm cannon and Konkurs anti-tank missiles, delivered from Slovakia.",
+   "summary_id": "IFV BVP-2 buatan Ceko dengan kanon 30 mm dan rudal antitank Konkurs, didatangkan dari Slowakia.",
+   "specs": {
+    "weight": "14.3 t",
+    "speed": {
+     "en": "65 km/h (road)",
+     "id": "65 km/jam (jalan)"
+    },
+    "crew": "3 + 7 troops",
+    "armament": {
+     "en": "30 mm 2A42 cannon + 9M113 Konkurs ATGM + 7.62 mm PKT",
+     "id": "Kanon 2A42 30 mm + rudal antitank 9M113 Konkurs + PKT 7,62 mm"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/bmp-2.jpg",
+   "imageCredit": "Dinas Penerangan Korps Marinir / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:BVP-2_Marinir_Indonesia.jpg",
+   "imageAlt": "BMP-2 (BVP-2)",
+   "apc": {
+    "lenM": 6.72,
+    "drive": "tracked",
+    "troops": 7,
+    "crew": 3,
+    "kmh": 65,
+    "rangeKm": 600,
+    "weightT": 14.3,
+    "armour": 1,
+    "armourName": {
+     "en": "Welded steel (frontal 14.5 mm protection)",
+     "id": "Baja las (frontal tahan 14,5 mm)"
+    },
+    "armament": {
+     "en": "30 mm 2A42 cannon + 9M113 Konkurs ATGM + 7.62 mm PKT",
+     "id": "Kanon 2A42 30 mm + rudal antitank 9M113 Konkurs + PKT 7,62 mm"
+    },
+    "arm": 4,
+    "amphib": true,
+    "src": "Wikipedia BMP-2 (3 crew + 7, 14.3 t, 65 km/h, 7 km/h water, 600 km)",
+    "sprite": "bmp-2",
+    "waterKmh": 7
+   }
+  },
+  {
+   "id": "btr-80a",
+   "branch": "Navy",
+   "category": "armour",
+   "name": "BTR-80A",
+   "cls": "8×8 amphibious APC",
+   "status": "service",
+   "inService": 12,
+   "onOrder": 0,
+   "count_en": "12 in service",
+   "count_id": "12 aktif",
+   "origin_en": "Russia",
+   "origin_id": "Rusia",
+   "manufacturer": "Arzamas Machinery Plant",
+   "role_en": "Amphibious APC",
+   "role_id": "APC amfibi",
+   "units": "Korps Marinir",
+   "summary_en": "Russian 8×8 amphibious APCs with a 30 mm cannon turret, delivered to the Marines in 2000s batches.",
+   "summary_id": "APC amfibi 8×8 Rusia dengan turet kanon 30 mm, diterima Marinir pada 2000-an.",
+   "specs": {
+    "weight": "14.6 t",
+    "speed": {
+     "en": "80 km/h (road)",
+     "id": "80 km/jam (jalan)"
+    },
+    "crew": "3 + 7 troops",
+    "armament": {
+     "en": "30 mm 2A72 cannon + 7.62 mm PKT",
+     "id": "Kanon 2A72 30 mm + PKT 7,62 mm"
+    },
+    "range": {
+     "en": "600 km",
+     "id": "600 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/btr-80a.jpg",
+   "imageCredit": "Vitaly V. Kuzmin / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:BTR-80A_(3).jpg",
+   "imageAlt": "BTR-80A",
+   "apc": {
+    "lenM": 7.65,
+    "drive": "wheeled",
+    "troops": 7,
+    "crew": 3,
+    "kmh": 80,
+    "rangeKm": 600,
+    "weightT": 14.6,
+    "armour": 1,
+    "armourName": {
+     "en": "Welded steel (small-arms / splinter)",
+     "id": "Baja las (tahan peluru kecil / serpihan)"
+    },
+    "armament": {
+     "en": "30 mm 2A72 cannon + 7.62 mm PKT",
+     "id": "Kanon 2A72 30 mm + PKT 7,62 mm"
+    },
+    "arm": 3,
+    "amphib": true,
+    "src": "Wikipedia BTR-80 (3 crew + 7, BTR-80A ~14.6 t, 80 km/h, 10 km/h water, 600 km)",
+    "sprite": "btr-80a",
+    "wheels": 8,
+    "waterKmh": 10
+   }
+  },
+  {
+   "id": "k-61",
+   "branch": "Navy",
+   "category": "armour",
+   "name": "K-61 & PTS-10 amphibious carriers",
+   "cls": "Tracked amphibious cargo / troop carrier",
+   "status": "service",
+   "inService": 40,
+   "onOrder": 0,
+   "count_en": "31 K-61 + 9 PTS-10",
+   "count_id": "31 K-61 + 9 PTS-10",
+   "origin_en": "Soviet Union / Poland",
+   "origin_id": "Uni Soviet / Polandia",
+   "manufacturer": "Soviet state factories / Poland",
+   "role_en": "Amphibious cargo carrier",
+   "role_id": "Pengangkut kargo amfibi",
+   "units": "Korps Marinir",
+   "summary_en": "Unarmoured tracked amphibians that ferry troops, guns and stores from ship to shore.",
+   "summary_id": "Kendaraan amfibi rantai tanpa lapis baja untuk membawa pasukan, meriam, dan logistik dari kapal ke pantai.",
+   "specs": {
+    "weight": "9.55 t",
+    "speed": {
+     "en": "36 km/h (road)",
+     "id": "36 km/jam (jalan)"
+    },
+    "crew": "2 + 60 troops",
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "range": {
+     "en": "260 km",
+     "id": "260 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/k-61.jpg",
+   "imageCredit": "Dispen Kormar / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_K-61_Korps_Marinir.jpg",
+   "imageAlt": "K-61 & PTS-10 amphibious carriers",
+   "apc": {
+    "lenM": 9.15,
+    "drive": "tracked",
+    "troops": 60,
+    "crew": 2,
+    "kmh": 36,
+    "rangeKm": 260,
+    "weightT": 9.55,
+    "armour": 1,
+    "armourName": {
+     "en": "Unarmoured steel hull",
+     "id": "Lambung baja tanpa lapis baja"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "arm": 0,
+    "amphib": true,
+    "src": "Wikipedia K-61 (2 crew, 60 troops or 5 t cargo, 9.55 t, 36 km/h, 10 km/h water, 260 km)",
+    "sprite": "k-61",
+    "waterKmh": 10
+   }
+  },
+  {
+   "id": "brem",
+   "branch": "Navy",
+   "category": "armour",
+   "name": "BREM-Ch & BREM-L ARVs",
+   "cls": "Armoured recovery vehicle",
+   "status": "service",
+   "inService": 4,
+   "onOrder": 0,
+   "count_en": "3 BREM-Ch + 1 BREM-L",
+   "count_id": "3 BREM-Ch + 1 BREM-L",
+   "origin_en": "Czechoslovakia / Russia",
+   "origin_id": "Cekoslowakia / Rusia",
+   "manufacturer": "ZTS / Kurgan",
+   "role_en": "Armoured recovery vehicle",
+   "role_id": "Kendaraan pemulih lapis baja",
+   "units": "Korps Marinir",
+   "summary_en": "BMP-based recovery vehicles with crane, winch and dozer blade that tow and repair Marine armour in the field.",
+   "summary_id": "Kendaraan pemulih berbasis BMP dengan derek, winch, dan bilah dozer untuk menarik dan memperbaiki lapis baja Marinir di lapangan.",
+   "specs": {
+    "weight": "15 t",
+    "speed": {
+     "en": "65 km/h (road)",
+     "id": "65 km/jam (jalan)"
+    },
+    "crew": "3",
+    "armament": {
+     "en": "7.62 mm PKT machine gun",
+     "id": "SMU PKT 7,62 mm"
+    },
+    "range": {
+     "en": "500 km",
+     "id": "500 km"
+    }
+   },
+   "key": [
+    "weight",
+    "crew"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/brem.jpg",
+   "imageCredit": "Vitaly V. Kuzmin / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:BREM-L_-_TankBiathlon14part2-15.jpg",
+   "imageAlt": "BREM-Ch & BREM-L ARVs",
+   "apc": {
+    "lenM": 6.86,
+    "drive": "tracked",
+    "troops": 0,
+    "crew": 3,
+    "kmh": 65,
+    "rangeKm": 500,
+    "weightT": 15,
+    "armour": 1,
+    "armourName": {
+     "en": "Welded steel (BMP hull)",
+     "id": "Baja las (lambung BMP)"
+    },
+    "armament": {
+     "en": "7.62 mm PKT machine gun",
+     "id": "SMU PKT 7,62 mm"
+    },
+    "arm": 1,
+    "amphib": true,
+    "src": "Wikipedia BREM-L (3 crew, ~15 t, 65 km/h, 7 km/h water, crane 5 t)",
+    "sprite": "brem",
+    "waterKmh": 7
+   }
+  },
+  {
+   "id": "lg1",
+   "branch": "Navy",
+   "category": "artillery",
+   "name": "LG1 Mk II 105 mm",
+   "cls": "Light towed howitzer",
+   "status": "service",
+   "inService": 20,
+   "onOrder": 0,
+   "count_en": "20 in service",
+   "count_id": "20 aktif",
+   "origin_en": "France",
+   "origin_id": "Prancis",
+   "manufacturer": "GIAT (Nexter)",
+   "role_en": "Light towed howitzer",
+   "role_id": "Howitzer tarik ringan",
+   "units": "Korps Marinir",
+   "summary_en": "Lightweight French 105 mm howitzers used by Marine artillery, easy to lift by helicopter.",
+   "summary_id": "Howitzer 105 mm ringan buatan Prancis untuk artileri Marinir, mudah diangkut helikopter.",
+   "specs": {
+    "range": {
+     "en": "17.5 km HE · 19.5 km base-bleed",
+     "id": "17,5 km HE · 19,5 km base-bleed"
+    },
+    "crew": "5",
+    "calibre": {
+     "en": "105 mm L/30",
+     "id": "105 mm L/30"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/lg1.jpg",
+   "imageCredit": "TNI AL, Dispen Kormar, Pasmar 1 / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:GIAT_LG1_MK_II_105mm_howitzer_of_the_Indonesian_Marine_Corps.jpg",
+   "imageAlt": "LG1 Mk II 105 mm",
+   "context": true,
+   "arty": {
+    "type": "towed",
+    "lenM": 6.95,
+    "calMm": 105,
+    "calibre": {
+     "en": "105 mm L/30",
+     "id": "105 mm L/30"
+    },
+    "maxRangeKm": 19.5,
+    "rangeTxt": {
+     "en": "17.5 km HE · 19.5 km base-bleed",
+     "id": "17,5 km HE · 19,5 km base-bleed"
+    },
+    "rof": {
+     "en": "12 rds/min burst",
+     "id": "12 butir/menit kejut"
+    },
+    "salvo": 6,
+    "mobility": {
+     "en": "Towed (light truck / helicopter)",
+     "id": "Ditarik (truk ringan / helikopter)"
+    },
+    "crew": "5",
+    "weightT": 1.52,
+    "src": "Wikipedia LG1 (1.52 t, crew 5, 17.5/19.5 km, 12 rpm)",
+    "sprite": "lg1"
+   }
+  },
+  {
+   "id": "m-30",
+   "branch": "Navy",
+   "category": "artillery",
+   "name": "M1938 (M-30) 122 mm",
+   "cls": "Towed howitzer",
+   "status": "service",
+   "inService": 75,
+   "onOrder": 0,
+   "count_en": "75 in service",
+   "count_id": "75 aktif",
+   "origin_en": "Soviet Union",
+   "origin_id": "Uni Soviet",
+   "manufacturer": "Soviet state factories",
+   "role_en": "Towed howitzer",
+   "role_id": "Howitzer tarik",
+   "units": "Korps Marinir",
+   "summary_en": "Soviet WWII-era 122 mm howitzers that still form the Marines' heavier field artillery.",
+   "summary_id": "Howitzer 122 mm Soviet era Perang Dunia II yang masih menjadi artileri medan berat Marinir.",
+   "specs": {
+    "range": {
+     "en": "11.8 km HE",
+     "id": "11,8 km HE"
+    },
+    "crew": "8",
+    "calibre": {
+     "en": "121.92 mm L/22.7",
+     "id": "121,92 mm L/22,7"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/m-30.jpg",
+   "imageCredit": "www.mgaylard.co.uk and thanks for looking / Wikimedia Commons (CC BY 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:122_mm_Howitzer_M1938,_Fort_Nelson.jpg",
+   "imageAlt": "M1938 (M-30) 122 mm",
+   "context": true,
+   "arty": {
+    "type": "towed",
+    "lenM": 5.9,
+    "calMm": 122,
+    "calibre": {
+     "en": "121.92 mm L/22.7",
+     "id": "121,92 mm L/22,7"
+    },
+    "maxRangeKm": 11.8,
+    "rangeTxt": {
+     "en": "11.8 km HE",
+     "id": "11,8 km HE"
+    },
+    "rof": {
+     "en": "5–6 rds/min",
+     "id": "5–6 butir/menit"
+    },
+    "salvo": 5,
+    "mobility": {
+     "en": "Towed (truck)",
+     "id": "Ditarik (truk)"
+    },
+    "crew": "8",
+    "weightT": 2.45,
+    "src": "Wikipedia 122 mm howitzer M1938 (2.45 t, crew 8, 11.8 km, 5–6 rpm)",
+    "sprite": "m-30"
+   }
+  },
+  {
+   "id": "type-90b",
+   "branch": "Navy",
+   "category": "artillery",
+   "name": "Type 90B MLRS",
+   "cls": "122 mm multiple rocket launcher",
+   "status": "service",
+   "inService": 4,
+   "onOrder": 0,
+   "count_en": "4 in service",
+   "count_id": "4 aktif",
+   "origin_en": "China",
+   "origin_id": "Tiongkok",
+   "manufacturer": "NORINCO",
+   "role_en": "Multiple rocket launcher",
+   "role_id": "Peluncur roket multilaras",
+   "units": "Korps Marinir",
+   "summary_en": "Chinese 40-tube 122 mm rocket launchers on a 6×6 truck, bought for the Marines' rocket battalion.",
+   "summary_id": "Peluncur roket 122 mm 40 tabung buatan Tiongkok di atas truk 6×6, dibeli untuk batalyon roket Marinir.",
+   "specs": {
+    "range": {
+     "en": "20 km std · 40 km extended-range",
+     "id": "20 km standar · 40 km jarak jauh"
+    },
+    "crew": "5",
+    "calibre": {
+     "en": "122 mm rockets · 40 tubes",
+     "id": "Roket 122 mm · 40 tabung"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/type-90b.jpg",
+   "imageCredit": "Galeria del Ministerio de Defensa del Perú / Wikimedia Commons (CC BY 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Type_90B_Peru.jpg",
+   "imageAlt": "Type 90B MLRS",
+   "context": true,
+   "arty": {
+    "type": "mlrs",
+    "lenM": 9.5,
+    "calMm": 122,
+    "calibre": {
+     "en": "122 mm rockets · 40 tubes",
+     "id": "Roket 122 mm · 40 tabung"
+    },
+    "maxRangeKm": 40,
+    "rangeTxt": {
+     "en": "20 km std · 40 km extended-range",
+     "id": "20 km standar · 40 km jarak jauh"
+    },
+    "rof": {
+     "en": "40-rocket salvo in ~20 s",
+     "id": "Salvo 40 roket ~20 dtk"
+    },
+    "salvo": 40,
+    "mobility": {
+     "en": "6×6 truck · 85 km/h",
+     "id": "Truk 6×6 · 85 km/jam"
+    },
+    "kmh": 85,
+    "crew": "5",
+    "src": "NORINCO Type 90B (40 × 122 mm, 20–40 km, 6×6, 85 km/h)",
+    "sprite": "type-90b"
+   }
+  },
+  {
+   "id": "arjuna",
+   "branch": "Navy",
+   "category": "artillery",
+   "name": "MLRS Arjuna",
+   "cls": "Domestic multiple rocket launcher",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1+ in service",
+   "count_id": "1+ aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "Korps Marinir / Indonesian industry",
+   "role_en": "Multiple rocket launcher",
+   "role_id": "Peluncur roket multilaras",
+   "units": "Korps Marinir",
+   "summary_en": "A locally developed truck-mounted rocket launcher fielded by the Marines (public specs are limited).",
+   "summary_id": "Peluncur roket di atas truk hasil pengembangan dalam negeri yang dipakai Marinir (spesifikasi publik terbatas).",
+   "specs": {
+    "range": {
+     "en": "~20 km (approx.)",
+     "id": "~20 km (perkiraan)"
+    },
+    "crew": "3",
+    "calibre": {
+     "en": "122 mm-class rockets (approx.)",
+     "id": "Roket kelas 122 mm (perkiraan)"
+    }
+   },
+   "key": [
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/arjuna.jpg",
+   "imageCredit": "Top-down illustration (Grok Imagine) — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "imageAlt": "MLRS Arjuna",
+   "context": true,
+   "arty": {
+    "type": "mlrs",
+    "lenM": 7.5,
+    "calMm": 122,
+    "calibre": {
+     "en": "122 mm-class rockets (approx.)",
+     "id": "Roket kelas 122 mm (perkiraan)"
+    },
+    "maxRangeKm": 20,
+    "rangeTxt": {
+     "en": "~20 km (approx.)",
+     "id": "~20 km (perkiraan)"
+    },
+    "rof": {
+     "en": "Ripple salvo",
+     "id": "Salvo beruntun"
+    },
+    "salvo": 16,
+    "mobility": {
+     "en": "4×4 truck",
+     "id": "Truk 4×4"
+    },
+    "kmh": 80,
+    "crew": "3",
+    "src": "Wikipedia Navy equipment list (MLRS Arjuna, 1+); range/calibre approximate — limited public data",
+    "sprite": "arjuna"
+   }
+  },
+  {
+   "id": "type-90-35",
+   "branch": "Navy",
+   "category": "airdef",
+   "name": "Type 90 35 mm AA (Oerlikon GDF + AF-902 Skyguard)",
+   "cls": "Twin 35 mm AA gun system",
+   "status": "service",
+   "inService": 4,
+   "onOrder": 0,
+   "count_en": "4 in service",
+   "count_id": "4 aktif",
+   "origin_en": "China (Oerlikon design)",
+   "origin_id": "Tiongkok (rancangan Oerlikon)",
+   "manufacturer": "NORINCO",
+   "role_en": "Towed AA gun",
+   "role_id": "Meriam hanud tarik",
+   "units": "Korps Marinir",
+   "summary_en": "Chinese licence-built twin 35 mm Oerlikon GDF guns directed by AF-902 Skyguard-type fire control radars.",
+   "summary_id": "Meriam 35 mm ganda Oerlikon GDF produksi lisensi Tiongkok yang diarahkan radar kendali tembak tipe Skyguard AF-902.",
+   "specs": {
+    "range": {
+     "en": "~4 km effective",
+     "id": "~4 km efektif"
+    },
+    "speed": {
+     "en": "2 × 550 rds/min",
+     "id": "2 × 550 butir/menit"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/type-90-35.jpg",
+   "imageCredit": "Ank Kumar / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Dubendorf_Flieger_Flab_Museum_-_35mm_Oerlikon_twin_cannon_anti-aircraft_gun_(Ank_Kumar)_01.jpg",
+   "imageAlt": "Type 90 35 mm AA (Oerlikon GDF + AF-902 Skyguard)",
+   "context": true
+  },
+  {
+   "id": "m1939-aa",
+   "branch": "Navy",
+   "category": "airdef",
+   "name": "M1939 37 mm (61-K) & 85 mm (52-K) AA guns",
+   "cls": "Towed AA guns",
+   "status": "service",
+   "inService": 24,
+   "onOrder": 0,
+   "count_en": "24 × 37 mm + 85 mm (training)",
+   "count_id": "24 × 37 mm + 85 mm (latihan)",
+   "origin_en": "Soviet Union",
+   "origin_id": "Uni Soviet",
+   "manufacturer": "Soviet state factories",
+   "role_en": "Towed AA gun",
+   "role_id": "Meriam hanud tarik",
+   "units": "Korps Marinir",
+   "summary_en": "Soviet-era 37 mm automatic AA guns still in Marine service, with 85 mm guns kept for training and ceremonies.",
+   "summary_id": "Meriam hanud otomatis 37 mm era Soviet yang masih dipakai Marinir, dengan meriam 85 mm untuk latihan dan upacara.",
+   "specs": {
+    "range": {
+     "en": "~4 km (37 mm) · ~10 km (85 mm)",
+     "id": "~4 km (37 mm) · ~10 km (85 mm)"
+    },
+    "speed": {
+     "en": "160–170 rds/min (37 mm)",
+     "id": "160–170 butir/menit (37 mm)"
+    }
+   },
+   "key": [
+    "range",
+    "speed"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/m1939-aa.jpg",
+   "imageCredit": "One half 3544 / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:61-K_anti-aircraft_gun,_2007.jpg",
+   "imageAlt": "M1939 37 mm (61-K) & 85 mm (52-K) AA guns",
+   "context": true
+  },
+  {
+   "id": "nc212-navy",
+   "branch": "Navy",
+   "category": "transports",
+   "name": "NC-212 / NC-212 MPA (Navy)",
+   "cls": "Light transport / maritime patrol",
+   "status": "service",
+   "inService": 11,
+   "onOrder": 0,
+   "count_en": "11 in service (incl. 3 MPA)",
+   "count_id": "11 aktif (termasuk 3 MPA)",
+   "origin_en": "Spain / Indonesia",
+   "origin_id": "Spanyol / Indonesia",
+   "manufacturer": "IPTN / PTDI (CASA licence)",
+   "role_en": "Transport & maritime patrol",
+   "role_id": "Angkut & patroli maritim",
+   "units": "Puspenerbal",
+   "summary_en": "Naval Aviation NC-212s for utility transport and, in MPA form, surface-search patrols over the archipelago.",
+   "summary_id": "NC-212 Penerbal untuk angkut serbaguna dan, versi MPA, patroli pencarian permukaan di perairan Nusantara.",
+   "specs": {
+    "speed": {
+     "en": "370 km/h max · 354 km/h cruise",
+     "id": "370 km/jam maks. · jelajah 354 km/jam"
+    },
+    "range": {
+     "en": "~1,760 km range",
+     "id": "Jangkauan ~1.760 km"
+    },
+    "crew": "2–4",
+    "ceiling": "7,925 m",
+    "radar": {
+     "en": "Surface-search radar on MPA (no fire control)",
+     "id": "Radar pencari permukaan pada MPA (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/nc212-navy.jpg",
+   "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:NC212-200MP_P-8202_Penerbal_180526_(1).jpg",
+   "imageAlt": "NC-212 / NC-212 MPA (Navy)",
+   "flight": {
+    "maxKmh": 370,
+    "cruiseKmh": 354,
+    "rangeKm": 1760,
+    "ceilingM": 7925,
+    "payloadKg": 2800,
+    "radar": "wx",
+    "radarName": "Surface-search (MPA)",
+    "obs": "mpa",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
+  },
+  {
+   "id": "a-viator",
+   "branch": "Navy",
+   "category": "transports",
+   "name": "Vulcanair A-VIATOR AP.68TP-600",
+   "cls": "Light twin-turboprop utility aircraft",
+   "status": "order",
+   "inService": 0,
+   "onOrder": 4,
+   "count_en": "4 on order",
+   "count_id": "4 dipesan",
+   "origin_en": "Italy",
+   "origin_id": "Italia",
+   "manufacturer": "Vulcanair",
+   "role_en": "Utility / observation",
+   "role_id": "Serbaguna / pengamatan",
+   "units": "Puspenerbal",
+   "summary_en": "Italian twin-turboprop light utility aircraft ordered for Naval Aviation patrol and liaison.",
+   "summary_id": "Pesawat serbaguna ringan turboprop ganda Italia yang dipesan Penerbal untuk patroli dan penghubung.",
+   "specs": {
+    "speed": {
+     "en": "370 km/h max · 330 km/h cruise",
+     "id": "370 km/jam maks. · jelajah 330 km/jam"
+    },
+    "range": {
+     "en": "~1,800 km range",
+     "id": "Jangkauan ~1.800 km"
+    },
+    "crew": "1–2 + 9",
+    "ceiling": "7,620 m",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/a-viator.jpg",
+   "imageCredit": "Top-down illustration (Grok Imagine) — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "imageAlt": "Vulcanair A-VIATOR AP.68TP-600",
+   "flight": {
+    "maxKmh": 370,
+    "cruiseKmh": 330,
+    "rangeKm": 1800,
+    "ceilingM": 7620,
+    "radar": "wx",
+    "radarName": "Weather",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
+  },
+  {
+   "id": "king-air-350",
+   "branch": "Navy",
+   "category": "transports",
+   "name": "Beechcraft King Air 350i",
+   "cls": "VIP twin-turboprop",
+   "status": "service",
+   "inService": 1,
+   "onOrder": 0,
+   "count_en": "1 in service",
+   "count_id": "1 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Textron Aviation",
+   "role_en": "VIP / liaison",
+   "role_id": "VIP / penghubung",
+   "units": "Puspenerbal",
+   "summary_en": "A single King Air 350i used for VIP and liaison flights by Naval Aviation.",
+   "summary_id": "Satu King Air 350i untuk penerbangan VIP dan penghubung Penerbal.",
+   "specs": {
+    "speed": {
+     "en": "578 km/h max · 560 km/h cruise",
+     "id": "578 km/jam maks. · jelajah 560 km/jam"
+    },
+    "range": {
+     "en": "~3,345 km range",
+     "id": "Jangkauan ~3.345 km"
+    },
+    "crew": "1–2 + 9",
+    "ceiling": "10,668 m",
+    "radar": {
+     "en": "Weather / navigation radar (no fire control)",
+     "id": "Radar cuaca / navigasi (tanpa kendali tembak)"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Transport / support (non-stealth)",
+     "id": "Angkut / pendukung (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/king-air-350.jpg",
+   "imageCredit": "manuel acosta on Flickr (Original version) / Wikimedia Commons (CC BY 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Nigerian_Air_Force_Beechcraft_B300_King_Air_350i_NAF202.jpg",
+   "imageAlt": "Beechcraft King Air 350i",
+   "flight": {
+    "maxKmh": 578,
+    "cruiseKmh": 560,
+    "rangeKm": 3345,
+    "ceilingM": 10668,
+    "radar": "wx",
+    "radarName": "Weather",
+    "obs": "transport",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
+  },
+  {
+   "id": "baron-g58",
+   "branch": "Navy",
+   "category": "trainers",
+   "name": "Beechcraft G58 Baron",
+   "cls": "Twin-engine trainer",
+   "status": "service",
+   "inService": 2,
+   "onOrder": 0,
+   "count_en": "2 in service",
+   "count_id": "2 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Textron Aviation",
+   "role_en": "Multi-engine trainer",
+   "role_id": "Pesawat latih bermesin ganda",
+   "units": "Puspenerbal",
+   "summary_en": "Piston twins used to train Navy pilots on multi-engine flying.",
+   "summary_id": "Pesawat piston bermesin ganda untuk melatih penerbang TNI-AL terbang multi-mesin.",
+   "specs": {
+    "speed": {
+     "en": "373 km/h max · 330 km/h cruise",
+     "id": "373 km/jam maks. · jelajah 330 km/jam"
+    },
+    "range": {
+     "en": "~2,740 km range",
+     "id": "Jangkauan ~2.740 km"
+    },
+    "crew": "1–2 + 4",
+    "ceiling": "6,300 m",
+    "radar": {
+     "en": "No radar",
+     "id": "Tanpa radar"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Trainer (non-stealth)",
+     "id": "Latih (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/baron-g58.jpg",
+   "imageCredit": "Penerangan Puspenerbal / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Newly_Arrived_Beechcraft_Baron_G58_of_Indonesian_Navy_(cropped).jpg",
+   "imageAlt": "Beechcraft G58 Baron",
+   "flight": {
+    "maxKmh": 373,
+    "cruiseKmh": 330,
+    "rangeKm": 2740,
+    "ceilingM": 6300,
+    "radar": "none",
+    "radarName": "—",
+    "obs": "trainer",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
+  },
+  {
+   "id": "bonanza-g36",
+   "branch": "Navy",
+   "category": "trainers",
+   "name": "Beechcraft G36 Bonanza",
+   "cls": "Primary trainer",
+   "status": "service",
+   "inService": 7,
+   "onOrder": 0,
+   "count_en": "7 in service",
+   "count_id": "7 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Textron Aviation",
+   "role_en": "Primary trainer",
+   "role_id": "Pesawat latih dasar",
+   "units": "Puspenerbal",
+   "summary_en": "Single-engine piston trainers for primary flight training at the Navy flight school.",
+   "summary_id": "Pesawat latih piston bermesin tunggal untuk pendidikan terbang dasar di sekolah penerbang TNI-AL.",
+   "specs": {
+    "speed": {
+     "en": "326 km/h max · 300 km/h cruise",
+     "id": "326 km/jam maks. · jelajah 300 km/jam"
+    },
+    "range": {
+     "en": "~1,700 km range",
+     "id": "Jangkauan ~1.700 km"
+    },
+    "crew": "1–2 + 4",
+    "ceiling": "5,640 m",
+    "radar": {
+     "en": "No radar",
+     "id": "Tanpa radar"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Trainer (non-stealth)",
+     "id": "Latih (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/bonanza-g36.jpg",
+   "imageCredit": "Bob Adams from Amanzimtoti, South Africa / Wikimedia Commons (CC BY-SA 2.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Beech_G36_Bonanza_ZS-BON_(26005439470).jpg",
+   "imageAlt": "Beechcraft G36 Bonanza",
+   "flight": {
+    "maxKmh": 326,
+    "cruiseKmh": 300,
+    "rangeKm": 1700,
+    "ceilingM": 5640,
+    "radar": "none",
+    "radarName": "—",
+    "obs": "trainer",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
+  },
+  {
+   "id": "archer-dx",
+   "branch": "Navy",
+   "category": "trainers",
+   "name": "Piper Archer DX",
+   "cls": "Primary trainer (diesel)",
+   "status": "service",
+   "inService": 5,
+   "onOrder": 0,
+   "count_en": "5 in service",
+   "count_id": "5 aktif",
+   "origin_en": "United States",
+   "origin_id": "Amerika Serikat",
+   "manufacturer": "Piper Aircraft",
+   "role_en": "Primary trainer",
+   "role_id": "Pesawat latih dasar",
+   "units": "Puspenerbal",
+   "summary_en": "Jet-A diesel-engined Piper trainers used for ab-initio Navy pilot training.",
+   "summary_id": "Pesawat latih Piper bermesin diesel Jet-A untuk pendidikan awal penerbang TNI-AL.",
+   "specs": {
+    "speed": {
+     "en": "237 km/h max · 230 km/h cruise",
+     "id": "237 km/jam maks. · jelajah 230 km/jam"
+    },
+    "range": {
+     "en": "~1,570 km range",
+     "id": "Jangkauan ~1.570 km"
+    },
+    "crew": "1 + 3",
+    "ceiling": "5,200 m",
+    "radar": {
+     "en": "No radar",
+     "id": "Tanpa radar"
+    },
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    },
+    "stealth": {
+     "en": "Trainer (non-stealth)",
+     "id": "Latih (bukan siluman)"
+    },
+    "defence": {
+     "en": "No defensive countermeasures listed",
+     "id": "Tidak ada penangkal pertahanan tercatat"
+    }
+   },
+   "key": [
+    "speed",
+    "range",
+    "radar"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/archer-dx.jpg",
+   "imageCredit": "Matti Blume / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Piper_Archer_DX,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0509).jpg",
+   "imageAlt": "Piper Archer DX",
+   "flight": {
+    "maxKmh": 237,
+    "cruiseKmh": 230,
+    "rangeKm": 1570,
+    "ceilingM": 5200,
+    "radar": "none",
+    "radarName": "—",
+    "obs": "trainer",
+    "arm": "none",
+    "cm": false,
+    "jet": "tp"
+   }
+  },
+  {
+   "id": "bell-505",
+   "branch": "Navy",
+   "category": "helicopters",
+   "name": "Bell 505 Jet Ranger X",
+   "cls": "Light training helicopter",
+   "status": "service",
+   "inService": 4,
+   "onOrder": 1,
+   "count_en": "4 in service + 1 on order",
+   "count_id": "4 aktif + 1 dipesan",
+   "origin_en": "United States / Canada",
+   "origin_id": "Amerika Serikat / Kanada",
+   "manufacturer": "Bell Textron",
+   "role_en": "Training / utility helicopter",
+   "role_id": "Helikopter latih / serbaguna",
+   "units": "Puspenerbal",
+   "summary_en": "Light single-engine helicopters for Navy rotary-wing pilot training and liaison.",
+   "summary_id": "Helikopter ringan bermesin tunggal untuk pendidikan penerbang helikopter TNI-AL dan penghubung.",
+   "specs": {
+    "speed": {
+     "en": "250 km/h max · 232 km/h cruise",
+     "id": "250 km/jam maks. · 232 km/jam jelajah"
+    },
+    "range": {
+     "en": "566 km",
+     "id": "566 km"
+    },
+    "crew": "1",
+    "payload": {
+     "en": "4 passengers",
+     "id": "4 penumpang"
+    },
+    "ceiling": "5,670 m",
+    "armament": {
+     "en": "Unarmed",
+     "id": "Tidak bersenjata"
+    }
+   },
+   "key": [
+    "speed",
+    "payload",
+    "range"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/bell-505.jpg",
+   "imageCredit": "Mpcaissy / Wikimedia Commons (CC BY-SA 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Bell_505_Jet_Ranger_X_(cropped).jpg",
+   "imageAlt": "Bell 505 Jet Ranger X",
+   "rotor": {
+    "cls": "utility",
+    "model": "bell505",
+    "liv": "navy",
+    "maxKmh": 250,
+    "cruiseKmh": 232,
+    "rangeKm": 566,
+    "ceilingM": 5670,
+    "pax": 4,
+    "crew": "1",
+    "radar": "none",
+    "radarName": "No radar",
+    "cm": false,
+    "blades": 2,
+    "engines": 1,
+    "tail": "rotor"
+   }
+  },
+  {
+   "id": "camcopter",
+   "branch": "Navy",
+   "category": "uavs",
+   "name": "Schiebel Camcopter S-100",
+   "cls": "Rotary-wing VTOL UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Austria",
+   "origin_id": "Austria",
+   "manufacturer": "Schiebel",
+   "role_en": "Maritime surveillance UAV",
+   "role_id": "UAV pengintai maritim",
+   "units": "Puspenerbal",
+   "summary_en": "Ship-capable unmanned helicopters for over-the-horizon maritime surveillance.",
+   "summary_id": "Helikopter nirawak yang dapat beroperasi dari kapal untuk pengintaian maritim di luar cakrawala.",
+   "specs": {
+    "range": {
+     "en": "~200 km datalink",
+     "id": "Datalink ~200 km"
+    },
+    "endurance": {
+     "en": "~6 h",
+     "id": "~6 jam"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/camcopter.jpg",
+   "imageCredit": "User:Stahlkocher / Wikimedia Commons (CC BY-SA 3.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Schiebel_CAMCOPTER_S-100.jpg",
+   "imageAlt": "Schiebel Camcopter S-100"
+  },
+  {
+   "id": "hc-540",
+   "branch": "Navy",
+   "category": "uavs",
+   "name": "Honeycomb HC-540",
+   "cls": "Multirotor surveillance UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "Honeycomb",
+   "role_en": "Maritime surveillance UAV",
+   "role_id": "UAV pengintai maritim",
+   "units": "Puspenerbal",
+   "summary_en": "Locally made multirotor drones for short-range maritime and base surveillance.",
+   "summary_id": "Drone multirotor buatan lokal untuk pengintaian maritim dan pangkalan jarak pendek.",
+   "specs": {
+    "range": {
+     "en": "Short range (local)",
+     "id": "Jarak pendek (lokal)"
+    },
+    "endurance": {
+     "en": "n/a publicly",
+     "id": "tidak dipublikasikan"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/hc-540.jpg",
+   "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
+   "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "imageAlt": "Honeycomb HC-540"
+  },
+  {
+   "id": "poseidon",
+   "branch": "Navy",
+   "category": "uavs",
+   "name": "Swarmly Poseidon H10 & H12",
+   "cls": "Heavy-lift multirotor UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "Indonesia",
+   "origin_id": "Indonesia",
+   "manufacturer": "Swarmly",
+   "role_en": "Maritime surveillance UAV",
+   "role_id": "UAV pengintai maritim",
+   "units": "Puspenerbal",
+   "summary_en": "Indonesian heavy multirotor drones for surveillance and small-payload delivery.",
+   "summary_id": "Drone multirotor berat buatan Indonesia untuk pengintaian dan pengiriman muatan kecil.",
+   "specs": {
+    "range": {
+     "en": "Short range (local)",
+     "id": "Jarak pendek (lokal)"
+    },
+    "endurance": {
+     "en": "n/a publicly",
+     "id": "tidak dipublikasikan"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/poseidon.jpg",
+   "imageCredit": "Georgie1235 / Wikimedia Commons (CC BY 4.0)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:H-10_Poseidon_Swarmly.jpg",
+   "imageAlt": "Swarmly Poseidon H10 & H12"
+  },
+  {
+   "id": "bug-nano",
+   "branch": "Navy",
+   "category": "uavs",
+   "name": "Uavtek Bug Nano",
+   "cls": "Nano quadcopter UAV",
+   "status": "service",
+   "inService": 0,
+   "onOrder": 0,
+   "count_en": "In service",
+   "count_id": "Aktif",
+   "origin_en": "United Kingdom",
+   "origin_id": "Inggris",
+   "manufacturer": "Uavtek",
+   "role_en": "Maritime surveillance UAV",
+   "role_id": "UAV pengintai maritim",
+   "units": "Puspenerbal",
+   "summary_en": "Pocket-sized quadcopters for close reconnaissance by boarding and special teams.",
+   "summary_id": "Quadcopter seukuran saku untuk pengintaian jarak dekat oleh tim boarding dan pasukan khusus.",
+   "specs": {
+    "range": {
+     "en": "~1–2 km",
+     "id": "~1–2 km"
+    },
+    "endurance": {
+     "en": "~20 min",
+     "id": "~20 menit"
+    }
+   },
+   "key": [
+    "range",
+    "endurance"
+   ],
+   "ref": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
+   "image": "./assets/equipment/bug-nano.jpg",
+   "imageCredit": "Indonesian Marine Corps; Pasmar 1 / Wikimedia Commons (Public domain)",
+   "imageSource": "https://commons.wikimedia.org/wiki/File:Uavtek_Bug_FX_Nano_UAS_Quadcopter_1A.jpg",
+   "imageAlt": "Uavtek Bug Nano"
   }
  ],
  "flight_note_en": "Aircraft performance figures are publicly documented manufacturer / reference values (max vs cruise marked); they vary with load, altitude and variant.",

@@ -385,7 +385,6 @@
   // every fixed-wing plane in data/equipment.json -> silhouette family, engine count, engine kind
   var PLANES = {
     "cessna": { s: "tprop", e: 1, k: "tp" },
-    "su-35": { s: "heavy", e: 2, k: "ab" },
     "kc-130b": { s: "quad", e: 4, k: "tp" },
     "c-130b": { s: "quad", e: 4, k: "tp" },
     "l-100": { s: "quad", e: 4, k: "tp" },
@@ -399,7 +398,7 @@
     "nc212-navy": { s: "twintp", e: 2, k: "tp" },
     "rafale": { s: "canard", e: 2, k: "ab" }, "j-10ce": { s: "canard", e: 1, k: "ab" },
     "kaan": { s: "stealth", e: 2, k: "ab" }, "kf-21": { s: "stealth", e: 2, k: "ab" },
-    "flanker": { s: "heavy", e: 2, k: "ab" }, "f-15ex": { s: "heavy", e: 2, k: "ab" },
+    "flanker": { s: "heavy", e: 2, k: "ab" },
     "f-16": { s: "lerx", e: 1, k: "ab" }, "t-50i": { s: "lerx", e: 1, k: "ab" },
     "hawk-209": { s: "swept", e: 1, k: "tf" }, "m-346f": { s: "swept", e: 2, k: "tf" },
     "super-tucano": { s: "tprop", e: 1, k: "tp" }, "kt-1b": { s: "tprop", e: 1, k: "tp" }, "g120tp": { s: "tprop", e: 1, k: "tp" }, "pc-21": { s: "tprop", e: 1, k: "tp" },
@@ -463,7 +462,7 @@
     return out;
   }
   // ---- listed-spec driven profile (data/equipment.json -> flight) ----
-  var SHORT = { "cessna": "Cessna", "su-35": "Su-35", "kc-130b": "KC-130B", "c-130b": "C-130B", "l-100": "L-100-30", "a340": "A340-500", "b737-vip": "B737 VIP", "archer-dx": "Archer DX", "bonanza-g36": "Bonanza G36", "baron-g58": "Baron G58", "king-air-350": "King Air 350i", "a-viator": "A-VIATOR", "nc212-navy": "NC-212 Navy", "rafale": "Rafale", "j-10ce": "J-10CE", "kaan": "KAAN", "kf-21": "KF-21", "flanker": "Flanker", "f-15ex": "F-15EX", "f-16": "F-16", "t-50i": "T-50i",
+  var SHORT = { "cessna": "Cessna", "kc-130b": "KC-130B", "c-130b": "C-130B", "l-100": "L-100-30", "a340": "A340-500", "b737-vip": "B737 VIP", "archer-dx": "Archer DX", "bonanza-g36": "Bonanza G36", "baron-g58": "Baron G58", "king-air-350": "King Air 350i", "a-viator": "A-VIATOR", "nc212-navy": "NC-212 Navy", "rafale": "Rafale", "j-10ce": "J-10CE", "kaan": "KAAN", "kf-21": "KF-21", "flanker": "Flanker", "f-16": "F-16", "t-50i": "T-50i",
     "hawk-209": "Hawk 209", "m-346f": "M-346F", "super-tucano": "Super Tucano", "kt-1b": "KT-1B", "g120tp": "G120TP", "pc-21": "PC-21", "a400m": "A400M", "c-130j": "C-130J",
     "c-130h": "C-130H", "cn235-mpa": "CN-235 MPA", "cn235-c295": "C-295", "nc212": "NC212", "n219": "N219", "b737-mpa": "B737 MPA", "pc-24": "PC-24", "falcon-8x": "Falcon 8X" };
   var RADAR = { aesa: { len: 1.3, half: .42, scan: 2.6, lock: .45 }, aesaL: { len: 1.05, half: .36, scan: 2.2, lock: .55 }, mech: { len: .92, half: .3, scan: 1.05, lock: .8 },
@@ -567,7 +566,7 @@
   function ovShort(it) { return SHORT[it.id] || HSHORT[it.id] || TSHORT[it.id] || ASHORT[it.id] || it.name; }
   function ovRole(it) { var r = ovID() ? it.role_id || it.role_en : it.role_en; return r || ""; }
   function ovArt(s) { return /^[aeiou]/i.test(s) && !/^(uni|use|one|util)/i.test(s) ? "an" : "a"; }
-  function ovLc(s) { s = String(s || ""); return /^[A-Z]{2,}/.test(s) || /^[A-Z][a-z]* ?\d/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+  function ovLc(s) { s = String(s || ""); return /^[A-Z]{2}/.test(s) || /^[A-Z][a-z]* ?\d/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
   function ovUp(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   // compare a numeric metric: returns {hi, lo, same, d} or null if either missing
   function ovTier(a, b, va, vb) {
@@ -1125,7 +1124,7 @@
     trainer: { a: "#FFFFFF", b: "#E6EBF1", c: "#A9B3BF", stripe: "#C8102E", tr: 1, seam: "rgba(51,65,85,.32)", rim: "rgba(51,65,85,.55)" },
     vip: { a: "#FFFFFF", b: "#EDF1F5", c: "#B3BDC9", stripe: "#1E3A8A", vip: 1, seam: "rgba(51,65,85,.3)", rim: "rgba(51,65,85,.55)" }
   };
-  var LIV_BY_ID = { "cessna": "trainer", "su-35": "fighter", "kc-130b": "transport", "c-130b": "transport", "l-100": "transport", "a340": "vip", "b737-vip": "vip", "archer-dx": "trainer", "bonanza-g36": "trainer", "baron-g58": "trainer", "king-air-350": "vip", "a-viator": "vip", "nc212-navy": "vip", "kaan": "stealth", "kf-21": "stealth", "super-tucano": "camo", "kt-1b": "trainer", "g120tp": "trainer", "pc-21": "trainer", "a400m": "transport", "c-130j": "transport", "c-130h": "transport",
+  var LIV_BY_ID = { "cessna": "trainer", "kc-130b": "transport", "c-130b": "transport", "l-100": "transport", "a340": "vip", "b737-vip": "vip", "archer-dx": "trainer", "bonanza-g36": "trainer", "baron-g58": "trainer", "king-air-350": "vip", "a-viator": "vip", "nc212-navy": "vip", "kaan": "stealth", "kf-21": "stealth", "super-tucano": "camo", "kt-1b": "trainer", "g120tp": "trainer", "pc-21": "trainer", "a400m": "transport", "c-130j": "transport", "c-130h": "transport",
     "cn235-c295": "transport", "nc212": "transport", "n219": "transport", "cn235-mpa": "vip", "b737-mpa": "vip", "pc-24": "vip", "falcon-8x": "vip", "premier-1": "vip" };
   function rrect(x, a, b, w, h, r) { r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   function pent(x, cx, cy, r) { x.beginPath(); for (var n = 0; n < 5; n++) { var a = -Math.PI / 2 + n * 1.2566; x[n ? "lineTo" : "moveTo"](cx + Math.cos(a) * r, cy + Math.sin(a) * r); } x.closePath(); }
@@ -1259,7 +1258,7 @@
 
   // ===== Grok Imagine top-down plane sprites (1-to-1, nose up, longest side = 100 units); procedural fallback until loaded =====
   // ar = width/height, tip = starboard wingtip (nav light) in sprite units, m = largest real dimension (span or length) in metres
-  var PSPR = { "cessna": { ar: 1.2403, tip: [49.7,-12.5], m: 11.0 }, "su-35": { ar: 0.9781, tip: [48.6,25.6], m: 21.9 }, "kc-130b": { ar: 1.1896, tip: [49.7,-3.1], m: 40.4 }, "c-130b": { ar: 1.1470, tip: [49.7,-3.4], m: 40.4 }, "l-100": { ar: 1.1429, tip: [49.7,-3.3], m: 40.4 }, "a340": { ar: 1.0063, tip: [49.7,17.0], m: 67.9 }, "b737-vip": { ar: 1.0031, tip: [49.7,18.6], m: 39.5 }, "archer-dx": { ar: 1.3115, tip: [49.7,-6.7], m: 10.8 }, "bonanza-g36": { ar: 1.1388, tip: [49.7,-8.9], m: 10.2 }, "baron-g58": { ar: 1.2698, tip: [49.7,-8.1], m: 11.5 }, "king-air-350": { ar: 1.1150, tip: [49.7,-6.2], m: 17.7 }, "a-viator": { ar: 1.1034, tip: [49.7,-1.9], m: 12.0 }, "nc212-navy": { ar: 1.2030, tip: [49.7,-1.9], m: 19.0 }, "a400m": { ar: 1.0159, tip: [49.8,3.9], m: 45.1 }, "b737-mpa": { ar: 0.9219, tip: [45.9,17.8], m: 30.5 }, "c-130h": { ar: 1.147, tip: [49.8,-2.9], m: 40.4 }, "c-130j": { ar: 1.0667, tip: [49.8,-5.2], m: 40.4 }, "cn235-c295": { ar: 1.0667, tip: [49.5,-1.2], m: 25.8 }, "cn235-mpa": { ar: 1.2261, tip: [49.5,-3.4], m: 25.8 }, "f-15ex": { ar: 0.7438, tip: [37,21.7], m: 19.4 }, "f-16": { ar: 0.8094, tip: [40.2,22], m: 15.1 }, "falcon-8x": { ar: 1.0127, tip: [49.8,29.6], m: 26.3 }, "flanker": { ar: 0.875, tip: [43.6,24.8], m: 21.9 }, "g120tp": { ar: 1.1073, tip: [49.8,-14.8], m: 10.2 }, "hawk-209": { ar: 0.8562, tip: [42.7,20.5], m: 11.4 }, "j-10ce": { ar: 0.6813, tip: [33.9,28.6], m: 16.9 }, "kaan": { ar: 0.775, tip: [38.6,22.7], m: 21 }, "kf-21": { ar: 0.7438, tip: [37,22.4], m: 16.9 }, "kt-1b": { ar: 0.9688, tip: [48.3,1.2], m: 10.6 }, "m-346f": { ar: 0.8031, tip: [40,22.8], m: 11.5 }, "n219": { ar: 1.1228, tip: [49.8,-1.7], m: 19.5 }, "nc212": { ar: 1.0884, tip: [49.8,-3.6], m: 20.3 }, "pc-21": { ar: 1.0356, tip: [49.8,-0.8], m: 11.2 }, "pc-24": { ar: 0.9594, tip: [47.8,15.5], m: 17.2 }, "premier-1": { ar: 0.9938, tip: [49.6,22], m: 14.0 }, "rafale": { ar: 0.7438, tip: [37,31.3], m: 15.3 }, "super-tucano": { ar: 1.0224, tip: [49.8,-8.4], m: 11.4 }, "t-50i": { ar: 0.7375, tip: [36.7,19.7], m: 13.1 } };
+  var PSPR = { "cessna": { ar: 1.2403, tip: [49.7,-12.5], m: 11.0 }, "kc-130b": { ar: 1.1896, tip: [49.7,-3.1], m: 40.4 }, "c-130b": { ar: 1.1470, tip: [49.7,-3.4], m: 40.4 }, "l-100": { ar: 1.1429, tip: [49.7,-3.3], m: 40.4 }, "a340": { ar: 1.0063, tip: [49.7,17.0], m: 67.9 }, "b737-vip": { ar: 1.0031, tip: [49.7,18.6], m: 39.5 }, "archer-dx": { ar: 1.3115, tip: [49.7,-6.7], m: 10.8 }, "bonanza-g36": { ar: 1.1388, tip: [49.7,-8.9], m: 10.2 }, "baron-g58": { ar: 1.2698, tip: [49.7,-8.1], m: 11.5 }, "king-air-350": { ar: 1.1150, tip: [49.7,-6.2], m: 17.7 }, "a-viator": { ar: 1.1034, tip: [49.7,-1.9], m: 12.0 }, "nc212-navy": { ar: 1.2030, tip: [49.7,-1.9], m: 19.0 }, "a400m": { ar: 1.0159, tip: [49.8,3.9], m: 45.1 }, "b737-mpa": { ar: 0.9219, tip: [45.9,17.8], m: 30.5 }, "c-130h": { ar: 1.147, tip: [49.8,-2.9], m: 40.4 }, "c-130j": { ar: 1.0667, tip: [49.8,-5.2], m: 40.4 }, "cn235-c295": { ar: 1.0667, tip: [49.5,-1.2], m: 25.8 }, "cn235-mpa": { ar: 1.2261, tip: [49.5,-3.4], m: 25.8 }, "f-16": { ar: 0.8094, tip: [40.2,22], m: 15.1 }, "falcon-8x": { ar: 1.0127, tip: [49.8,29.6], m: 26.3 }, "flanker": { ar: 0.875, tip: [43.6,24.8], m: 21.9 }, "g120tp": { ar: 1.1073, tip: [49.8,-14.8], m: 10.2 }, "hawk-209": { ar: 0.8562, tip: [42.7,20.5], m: 11.4 }, "j-10ce": { ar: 0.6813, tip: [33.9,28.6], m: 16.9 }, "kaan": { ar: 0.775, tip: [38.6,22.7], m: 21 }, "kf-21": { ar: 0.7438, tip: [37,22.4], m: 16.9 }, "kt-1b": { ar: 0.9688, tip: [48.3,1.2], m: 10.6 }, "m-346f": { ar: 0.8031, tip: [40,22.8], m: 11.5 }, "n219": { ar: 1.1228, tip: [49.8,-1.7], m: 19.5 }, "nc212": { ar: 1.0884, tip: [49.8,-3.6], m: 20.3 }, "pc-21": { ar: 1.0356, tip: [49.8,-0.8], m: 11.2 }, "pc-24": { ar: 0.9594, tip: [47.8,15.5], m: 17.2 }, "premier-1": { ar: 0.9938, tip: [49.6,22], m: 14.0 }, "rafale": { ar: 0.7438, tip: [37,31.3], m: 15.3 }, "super-tucano": { ar: 1.0224, tip: [49.8,-8.4], m: 11.4 }, "t-50i": { ar: 0.7375, tip: [36.7,19.7], m: 13.1 } };
   // lazy: only the two airframes on screen are fetched
   function loadPlaneSprites(ids) {
     ids.forEach(function (k) {
@@ -2443,9 +2442,9 @@
       var s = TSPR[f] = { ok: false }, im = new Image(); s.img = im;
       im.onload = function () { var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#16120A"; g.fillRect(0, 0, c.width, c.height); s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; tkAssetRedraw(); };
       im.onerror = function () { s.ok = false; };
-      im.src = "./assets/sprites/tank-" + f + ".png?v=20261213f";
+      im.src = "./assets/sprites/tank-" + f + ".png?v=20261213g";
     });
-    if (!TTERR.img) { var ti = new Image(); TTERR.img = ti; ti.onload = function () { TTERR.ok = true; TTERR.tk = ""; tkAssetRedraw(); }; ti.onerror = function () { TTERR.ok = false; }; ti.src = "./assets/sprites/terrain-tank-field.jpg?v=20261213f"; }
+    if (!TTERR.img) { var ti = new Image(); TTERR.img = ti; ti.onload = function () { TTERR.ok = true; TTERR.tk = ""; tkAssetRedraw(); }; ti.onerror = function () { TTERR.ok = false; }; ti.src = "./assets/sprites/terrain-tank-field.jpg?v=20261213g"; }
   }
   function tkTerr(x, W, H, d) {
     if (!TTERR.ok) { x.fillStyle = "#6B5E43"; x.fillRect(0, 0, W, H); return; }
@@ -2600,7 +2599,7 @@
     var s = XSPR[f] = { ok: false }, im = new Image(); s.img = im;
     im.onload = function () { var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#16120A"; g.fillRect(0, 0, c.width, c.height); s.sh = c; s.ar = im.naturalWidth / im.naturalHeight; s.ok = true; xRedraw(); };
     im.onerror = function () { s.ok = false; };
-    im.src = "./assets/sprites/" + f + ".png?v=20261213f";
+    im.src = "./assets/sprites/" + f + ".png?v=20261213g";
     return s;
   }
   function xTerr() { loadTankAssets([]); }

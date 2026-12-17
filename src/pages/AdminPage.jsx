@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { ASSET, T, SPEC_ORDER, ALLCATS } from "../lib/equipmentCore.js";
 import { mergeEquipment, normalizeOverrides } from "../lib/equipmentOverrides.js";
+import { loadEdition } from "../lib/stories.js";
 
 /**
  * Hidden developer page (/admin). Not linked from the Navbar or Footer.
@@ -673,7 +674,7 @@ function UpdateNow({ state, setState, onAuthLost, setToast }) {
       <div className="adm-now-main">
         <div>
           <h3>Update now</h3>
-          <p className="small muted">Fetch the newest stories from all active sources right away, instead of waiting for the schedule.</p>
+          <p className="small muted">Fetch the newest stories from all active sources right away, instead of waiting for the schedule. Runs on the tni-watch-refresher Cloudflare Worker with Grok through your xAI API key.</p>
         </div>
         <button className="btn adm-now-btn" type="button" onClick={trigger} disabled={sending || live}>
           {sending ? "Sending…" : live ? "Update in progress…" : "Update now"}
@@ -687,7 +688,7 @@ function UpdateNow({ state, setState, onAuthLost, setToast }) {
             <span className="small muted">{fmtWhen(m.requestedAt)}</span>
           </div>
           <p>{m.message}</p>
-          {live && <p className="small muted">Usually takes 1–3 minutes. This checks again every 15 seconds.</p>}
+          {live && <p className="small muted">Usually takes 2–5 minutes. This checks again every 15 seconds.</p>}
           <button className="btn ghost" type="button" onClick={check} disabled={checking}>{checking ? "Checking…" : "Refresh status"}</button>
         </div>
       )}
@@ -741,7 +742,7 @@ function TimingTab({ state, act, busy, setState, onAuthLost, setToast }) {
           <button className="btn" type="submit" disabled={busy || !dirty}>Save Timing</button>
           {dirty && <button className="btn ghost" type="button" onClick={() => setS(state.schedule)}>Discard</button>}
         </div>
-        <p className="adm-note small">Saving updates the stored schedule for TNI Watch. Grok Bot's news routine trigger can then be synced to match. Just ask in chat (e.g. "sync the TNI Watch timing").</p>
+        <p className="adm-note small">Saving updates the stored schedule for TNI Watch. The weekly refresh runs on the tni-watch-refresher Worker's cron (Mondays 8:00 am NZ time) using the xAI API; "Pause" here makes it skip the weekly run.</p>
       </form>
     </section>
   );
@@ -797,7 +798,7 @@ export default function AdminPage() {
   useEffect(() => {
     if (phase !== "ready") return;
     const get = (f) => fetch(ASSET + "data/" + f, { cache: "no-cache" }).then((r) => r.json()).catch(() => null);
-    get("stories.json").then((d) => setStories((d && d.stories) || []));
+    loadEdition().catch(() => null).then((d) => setStories((d && d.stories) || []));
     get("equipment.json").then((d) => setEquipment((d && d.platforms) || []));
   }, [phase]);
 

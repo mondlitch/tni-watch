@@ -1,0 +1,31 @@
+# tni-watch-refresher: refreshes the TNI Watch news feed through the xAI (Grok) API.
+# Deployed through the Cloudflare API (Workers script upload). Secrets (never commit values):
+#   REFRESH_SECRET  shared HMAC secret; same value as UPDATE_WEBHOOK_SECRET on the tni-watch Pages project
+#   XAI_API_KEY     optional; otherwise the key handed over via POST /setup/xai-key lives in Durable Object storage
+name = "tni-watch-refresher"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+XAI_MODEL = "grok-4.7"
+XAI_REASONING_EFFORT = "low"
+XAI_MAX_TOOL_CALLS = "24"
+SETUP_TOKEN_SHA256 = "dbe6e488153650b5efee1cf47f80d6560b9cbb0e35c2171a8d61f033d9683149"
+
+[[kv_namespaces]]
+binding = "TNI_ADMIN_KV"
+id = "f812ca14ad144bc89e5b389a4f6525db"
+
+[[durable_objects.bindings]]
+name = "RUNNER"
+class_name = "RefreshRunner"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RefreshRunner"]
+
+# Weekly cron: Monday 08:00 NZDT = Sunday 19:00 UTC (fires 07:00 during NZST, April–September).
+# NOT attached yet: every run calls the xAI API, so it's enabled only once Nugra approves.
+# [triggers]
+# crons = ["0 19 * * SUN"]

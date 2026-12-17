@@ -1,10 +1,10 @@
-// POST /api/admin/update-now (auth required): asks Grok Bot's webhook routine to refresh the news feed right now.
+// POST /api/admin/update-now (auth required): asks the tni-watch-refresher Worker (Grok via the xAI API) to refresh the news feed right now.
 // The request is signed Stripe-style: X-TNI-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<raw JSON body>">.
-// Secrets: UPDATE_WEBHOOK_SECRET (required). UPDATE_WEBHOOK_URL (optional, defaults to the routine's webhook).
+// Secrets: UPDATE_WEBHOOK_SECRET (required, same value as the Worker's REFRESH_SECRET). UPDATE_WEBHOOK_URL (optional, defaults to the Worker's /refresh).
 import { json, requireAdmin, sameOrigin } from "../_auth.js";
 import { loadState, STATE_KEY } from "../_store.js";
 
-const DEFAULT_URL = "https://api2.cursor.sh/automations/webhook/a085571b-900c-5300-92ec-e88336c226ac";
+const DEFAULT_URL = "https://tni-watch-refresher.nugraanandanidityo.workers.dev/refresh";
 const GUARD_MS = 90 * 1000;
 const enc = new TextEncoder();
 
@@ -51,11 +51,17 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ ok: false, error: "webhook_unreachable", message: "Could not reach the update service. Try again in a moment." }, 502);
   }
+  if (res.status === 409) {
+    return json({ ok: false, error: "too_soon", message: "A refresh is already running on the refresher — give it a few minutes.", manualRefresh: prev }, 409);
+  }
+  if (res.status === 503) {
+    return json({ ok: false, error: "not_configured", message: "The refresher Worker doesn't have an xAI API key yet." }, 503);
+  }
   if (!res.ok) {
     return json({ ok: false, error: "webhook_failed", message: "The update service rejected the request (HTTP " + res.status + ")." }, 502);
   }
 
-  const manualRefresh = { status: "triggered", requestedAt: nowIso, message: "Feed update started — scanning active sources now." };
+  const manualRefresh = { status: "triggered", requestedAt: nowIso, message: "Feed update started — Grok (xAI API) is scanning active sources now." };
   // Written straight to KV (not via saveState) so "Last change" is not bumped. All other fields are preserved.
   const raw = await env.TNI_ADMIN_KV.get(STATE_KEY, "json").catch(() => null);
   const base = raw && typeof raw === "object" ? raw : s;

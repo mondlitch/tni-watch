@@ -6,8 +6,8 @@ import StoryReader from "../components/StoryReader.jsx";
 import { useLang } from "../context/LangContext.jsx";
 import { usePageMeta } from "../lib/usePageMeta.js";
 import { makeNewsText, isX, safeUrl } from "../lib/newsCore.js";
-import { ASSET } from "../lib/equipmentCore.js";
 import { usePublicState } from "../lib/publicState.js";
+import { loadEdition } from "../lib/stories.js";
 
 const BRANCH_ORDER = ["Army", "Navy", "Air Force", "Joint"];
 const BATCH = 12;          // older stories revealed per "Load more" click
@@ -72,8 +72,7 @@ export default function NewsPage() {
 
   useEffect(() => {
     let alive = true;
-    fetch(ASSET + "data/stories.json", { cache: "no-cache" })
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    loadEdition()
       .then((d) => {
         if (!alive) return;
         setEdition(d);

@@ -1690,7 +1690,10 @@
    "image": "./assets/equipment/scaneagle.jpg",
    "imageCredit": "Sgt. Shannon Arledge (USMC) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:ScanEagle_UAV_catapult_launcher_(center).jpg",
-   "imageAlt": "ScanEagle"
+   "imageAlt": "ScanEagle",
+   "uav": {
+    "sprite": "uav-scaneagle"
+   }
   },
   {
    "id": "tb3",
@@ -1723,7 +1726,10 @@
    "image": "./assets/equipment/tb3.jpg",
    "imageCredit": "Ata Barış / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Bayraktar_TB3_on_the_runway_of_TCG_Anadolu_-_2.jpg",
-   "imageAlt": "Bayraktar TB3"
+   "imageAlt": "Bayraktar TB3",
+   "uav": {
+    "sprite": "uav-tb3"
+   }
   },
   {
    "id": "leopard-2",
@@ -5290,7 +5296,10 @@
    "image": "./assets/equipment/ch-4b.jpg",
    "imageCredit": "Infinty 0 / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:CH-4_at_Airshow_China_Zhuhai_2022.jpg",
-   "imageAlt": "CH-4B Rainbow"
+   "imageAlt": "CH-4B Rainbow",
+   "uav": {
+    "sprite": "uav-ch-4b"
+   }
   },
   {
    "id": "anka",
@@ -5323,7 +5332,10 @@
    "image": "./assets/equipment/anka.jpg",
    "imageCredit": "N13s013 / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:TAI_ANKA-S.jpg",
-   "imageAlt": "TAI Anka-S"
+   "imageAlt": "TAI Anka-S",
+   "uav": {
+    "sprite": "uav-anka"
+   }
   },
   {
    "id": "wulung",
@@ -5355,7 +5367,10 @@
    "image": "./assets/equipment/wulung.jpg",
    "imageCredit": "ZReW / Wikimedia Commons (CC BY 3.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:PUNA_Wulung_sedang_lepas_landas..jpg",
-   "imageAlt": "Wulung & Aerostar"
+   "imageAlt": "Wulung & Aerostar",
+   "uav": {
+    "sprite": "uav-wulung"
+   }
   },
   {
    "id": "altay",
@@ -7587,7 +7602,10 @@
    "image": "./assets/equipment/v-bat.jpg",
    "imageCredit": "U.S. Navy photo by Mass Communication Specialist 3rd Class M / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:V-BAT_is_prepared_for_launch_from_USS_Michael_Monsoor_during_RIMPAC_2022.jpg",
-   "imageAlt": "Shield AI MQ-35 V-BAT"
+   "imageAlt": "Shield AI MQ-35 V-BAT",
+   "uav": {
+    "sprite": "uav-v-bat"
+   }
   },
   {
    "id": "black-hornet",
@@ -7626,7 +7644,10 @@
    "image": "./assets/equipment/black-hornet.jpg",
    "imageCredit": "Richard Watt / Wikimedia Commons (OGL v1.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Black_Hornet_Nano_Helicopter_UAV.jpg",
-   "imageAlt": "Black Hornet Nano"
+   "imageAlt": "Black Hornet Nano",
+   "uav": {
+    "sprite": "uav-black-hornet"
+   }
   },
   {
    "id": "alpha-a900",
@@ -7665,7 +7686,10 @@
    "image": "./assets/equipment/alpha-a900.jpg",
    "imageCredit": "Indonesian Army Field Artillery Weapons Center (Pussenarmed) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Danpussenarmed_tinjau_uji_coba_UAV_ALPHA_A900_(2).jpg",
-   "imageAlt": "Alpha A900"
+   "imageAlt": "Alpha A900",
+   "uav": {
+    "sprite": "uav-alpha-a900"
+   }
   },
   {
    "id": "elang-laut-25",
@@ -7704,7 +7728,10 @@
    "image": "./assets/equipment/elang-laut-25.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Army",
-   "imageAlt": "Elang Laut 25"
+   "imageAlt": "Elang Laut 25",
+   "uav": {
+    "sprite": "uav-elang-laut-25"
+   }
   },
   {
    "id": "adri",
@@ -8005,7 +8032,10 @@
    "image": "./assets/equipment/multatuli.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Multatuli_(561).jpg",
-   "imageAlt": "KRI Multatuli (561)"
+   "imageAlt": "KRI Multatuli (561)",
+   "ship": {
+    "sprite": "ship-multatuli"
+   }
   },
   {
    "id": "teluk-amboina",
@@ -8048,7 +8078,10 @@
    "image": "./assets/equipment/teluk-amboina.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Teluk_Amboina_(503)_on_3_July_2020.jpg",
-   "imageAlt": "KRI Teluk Amboina (503)"
+   "imageAlt": "KRI Teluk Amboina (503)",
+   "ship": {
+    "sprite": "ship-teluk-amboina"
+   }
   },
   {
    "id": "pulau-rote",
@@ -8091,7 +8124,10 @@
    "image": "./assets/equipment/pulau-rote.jpg",
    "imageCredit": "f0rbe5 (Iain) / Wikimedia Commons (CC BY-SA 2.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Kondor_II_Class.jpg",
-   "imageAlt": "Pulau Rote class (ex-Kondor II)"
+   "imageAlt": "Pulau Rote class (ex-Kondor II)",
+   "ship": {
+    "sprite": "ship-pulau-rote"
+   }
   },
   {
    "id": "ksot",
@@ -8256,7 +8292,10 @@
    "image": "./assets/equipment/old-patrol-boats.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
-   "imageAlt": "Older patrol boats (Sibarau / Badau / Krait / Cucut)"
+   "imageAlt": "Older patrol boats (Sibarau / Badau / Krait / Cucut)",
+   "ship": {
+    "sprite": "ship-old-patrol-boats"
+   }
   },
   {
    "id": "kal-patkamla",
@@ -8295,7 +8334,10 @@
    "image": "./assets/equipment/kal-patkamla.jpg",
    "imageCredit": "BATAN / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Patkamla_Sadarin_II-3-02.jpg",
-   "imageAlt": "KAL & Patkamla coastal patrol craft"
+   "imageAlt": "KAL & Patkamla coastal patrol craft",
+   "ship": {
+    "sprite": "ship-kal-patkamla"
+   }
   },
   {
    "id": "geledek-antasena",
@@ -8334,7 +8376,10 @@
    "image": "./assets/equipment/geledek-antasena.jpg",
    "imageCredit": "PT Pindad / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Tank_Boat_Antasena_buatan_PT_Pindad.jpg",
-   "imageAlt": "Geledek X33 & Antasena fast assault boats"
+   "imageAlt": "Geledek X33 & Antasena fast assault boats",
+   "ship": {
+    "sprite": "ship-geledek-antasena"
+   }
   },
   {
    "id": "navy-support-ships",
@@ -8373,7 +8418,10 @@
    "image": "./assets/equipment/navy-support-ships.jpg",
    "imageCredit": "PT. PAL Indonesia (Persero) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Arung_Samudera_Docked.jpg",
-   "imageAlt": "Navy support, hydrographic & training ships"
+   "imageAlt": "Navy support, hydrographic & training ships",
+   "ship": {
+    "sprite": "ship-navy-support-ships"
+   }
   },
   {
    "id": "btr-50",
@@ -9657,7 +9705,10 @@
    "image": "./assets/equipment/camcopter.jpg",
    "imageCredit": "User:Stahlkocher / Wikimedia Commons (CC BY-SA 3.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Schiebel_CAMCOPTER_S-100.jpg",
-   "imageAlt": "Schiebel Camcopter S-100"
+   "imageAlt": "Schiebel Camcopter S-100",
+   "uav": {
+    "sprite": "uav-camcopter"
+   }
   },
   {
    "id": "hc-540",
@@ -9696,7 +9747,10 @@
    "image": "./assets/equipment/hc-540.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Navy",
-   "imageAlt": "Honeycomb HC-540"
+   "imageAlt": "Honeycomb HC-540",
+   "uav": {
+    "sprite": "uav-hc-540"
+   }
   },
   {
    "id": "poseidon",

@@ -38,7 +38,10 @@
    "image": "./assets/equipment/nagapasa.jpg",
    "imageCredit": "Indonesian Navy (TNI-AL) / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Submarine_KRI_Nagapasa,_Indonesian_Navy.jpg",
-   "imageAlt": "Nagapasa class"
+   "imageAlt": "Nagapasa class",
+   "ship": {
+    "sprite": "ship-nagapasa"
+   }
   },
   {
    "id": "cakra",
@@ -75,7 +78,10 @@
    "image": "./assets/equipment/cakra.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Kri_cakra_401.jpg",
-   "imageAlt": "Cakra class"
+   "imageAlt": "Cakra class",
+   "ship": {
+    "sprite": "ship-cakra"
+   }
   },
   {
    "id": "scorpene-evolved",
@@ -108,7 +114,10 @@
    "image": "./assets/equipment/scorpene-evolved.jpg",
    "imageCredit": "Rizuan / Wikimedia Commons (CC BY-SA 3.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KD_Tun_Razak_Scorp%C3%A8ne-class_submarine.jpg",
-   "imageAlt": "Scorpène Evolved (context photo)"
+   "imageAlt": "Scorpène Evolved (context photo)",
+   "ship": {
+    "sprite": "ship-scorpene-evolved"
+   }
   },
   {
    "id": "martadinata",
@@ -146,7 +155,10 @@
    "image": "./assets/equipment/martadinata.jpg",
    "imageCredit": "MapStaringEnthusiast / Wikimedia Commons (CC0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Raden_Eddy_Martadinata_Sydney_fleet_review_2026.jpg",
-   "imageAlt": "Martadinata class"
+   "imageAlt": "Martadinata class",
+   "ship": {
+    "sprite": "ship-martadinata"
+   }
   },
   {
    "id": "ahmad-yani",
@@ -183,7 +195,10 @@
    "image": "./assets/equipment/ahmad-yani.jpg",
    "imageCredit": "Korps Marinir, TNI Angkatan Laut / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Sailing_pass_empat_Fregat_kelas_Ahmad_Yani.jpg",
-   "imageAlt": "Ahmad Yani class"
+   "imageAlt": "Ahmad Yani class",
+   "ship": {
+    "sprite": "ship-ahmad-yani"
+   }
   },
   {
    "id": "brawijaya-ppa",
@@ -219,7 +234,10 @@
    "image": "./assets/equipment/brawijaya-ppa.jpg",
    "imageCredit": "Lanal Lampung / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Brawijaya_(320)_arrived_at_Lampung_Naval_Base_2025_(2).jpg",
-   "imageAlt": "Brawijaya class (PPA)"
+   "imageAlt": "Brawijaya class (PPA)",
+   "ship": {
+    "sprite": "ship-brawijaya-ppa"
+   }
   },
   {
    "id": "bung-tomo",
@@ -256,7 +274,10 @@
    "image": "./assets/equipment/bung-tomo.jpg",
    "imageCredit": "Marwan Mohamad / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Bung_Tomo_(357).jpg",
-   "imageAlt": "Bung Tomo class"
+   "imageAlt": "Bung Tomo class",
+   "ship": {
+    "sprite": "ship-bung-tomo"
+   }
   },
   {
    "id": "diponegoro",
@@ -294,7 +315,10 @@
    "image": "./assets/equipment/diponegoro.jpg",
    "imageCredit": "JMSDF / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Diponegoro_(365)_participating_in_the_International_Fleet_Review_2022.jpg",
-   "imageAlt": "Diponegoro class"
+   "imageAlt": "Diponegoro class",
+   "ship": {
+    "sprite": "ship-diponegoro"
+   }
   },
   {
    "id": "bung-karno",
@@ -328,7 +352,10 @@
    "image": "./assets/equipment/bung-karno.jpg",
    "imageCredit": "Dinas Penerangan Angkatan Laut / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Bung_Karno-369_diluncurkan.jpg",
-   "imageAlt": "Bung Karno class"
+   "imageAlt": "Bung Karno class",
+   "ship": {
+    "sprite": "ship-bung-karno"
+   }
   },
   {
    "id": "fatahillah",
@@ -365,7 +392,10 @@
    "image": "./assets/equipment/fatahillah.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Fatahillah_361.jpg",
-   "imageAlt": "Fatahillah class"
+   "imageAlt": "Fatahillah class",
+   "ship": {
+    "sprite": "ship-fatahillah"
+   }
   },
   {
    "id": "kapitan-pattimura",
@@ -402,7 +432,10 @@
    "image": "./assets/equipment/kapitan-pattimura.jpg",
    "imageCredit": "Pusat Penerangan TNI / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Untung_Surapati-372_dalam_Operasi_Komodo_Jaya_2023.jpg",
-   "imageAlt": "Kapitan Pattimura class"
+   "imageAlt": "Kapitan Pattimura class",
+   "ship": {
+    "sprite": "ship-kapitan-pattimura"
+   }
   },
   {
    "id": "merah-putih",
@@ -438,7 +471,10 @@
    "image": "./assets/equipment/merah-putih.jpg",
    "imageCredit": "Ministry of Defense of the Republic of Indon… / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Balaputradewa_(322)_launching_(1).jpg",
-   "imageAlt": "Merah Putih frigate (Balaputradewa class)"
+   "imageAlt": "Merah Putih frigate (Balaputradewa class)",
+   "ship": {
+    "sprite": "ship-merah-putih"
+   }
   },
   {
    "id": "istanbul-class",
@@ -476,7 +512,10 @@
    "image": "./assets/equipment/istanbul-class.jpg",
    "imageCredit": "Adem / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:TCG_%C4%B0stanbul_(F-515)_(edited).jpg",
-   "imageAlt": "Istanbul class (İstif)"
+   "imageAlt": "Istanbul class (İstif)",
+   "ship": {
+    "sprite": "ship-istanbul-class"
+   }
   },
   {
    "id": "sampari",
@@ -513,7 +552,10 @@
    "image": "./assets/equipment/sampari.jpg",
    "imageCredit": "Budiman Nabil / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Sampari_(628)_KRI_Tombak_(629)_KRI_Sambu_(902).jpg",
-   "imageAlt": "Sampari class (KCR-60M)"
+   "imageAlt": "Sampari class (KCR-60M)",
+   "ship": {
+    "sprite": "ship-sampari"
+   }
   },
   {
    "id": "clurit",
@@ -550,7 +592,10 @@
    "image": "./assets/equipment/clurit.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Clurit_641.jpg",
-   "imageAlt": "Clurit class (KCR-40)"
+   "imageAlt": "Clurit class (KCR-40)",
+   "ship": {
+    "sprite": "ship-clurit"
+   }
   },
   {
    "id": "fpb-57",
@@ -587,7 +632,10 @@
    "image": "./assets/equipment/fpb-57.jpg",
    "imageCredit": "Marwan Mohamad / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_SINGA_651.jpg",
-   "imageAlt": "FPB-57 (Todak / Singa)"
+   "imageAlt": "FPB-57 (Todak / Singa)",
+   "ship": {
+    "sprite": "ship-fpb-57"
+   }
   },
   {
    "id": "mandau",
@@ -622,7 +670,10 @@
    "image": "./assets/equipment/mandau.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Keris_624.jpg",
-   "imageAlt": "Mandau class"
+   "imageAlt": "Mandau class",
+   "ship": {
+    "sprite": "ship-mandau"
+   }
   },
   {
    "id": "pari",
@@ -657,7 +708,10 @@
    "image": "./assets/equipment/pari.jpg",
    "imageCredit": "Dispen Lantamal XII / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Torani.jpg",
-   "imageAlt": "Pari class (PC-40)"
+   "imageAlt": "Pari class (PC-40)",
+   "ship": {
+    "sprite": "ship-pari"
+   }
   },
   {
    "id": "dorang",
@@ -721,7 +775,10 @@
    "image": "./assets/equipment/opv-90m.jpg",
    "imageCredit": "Biro Humas Setjen Kemhan / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:OPV_90M_(391)_launching_ceremony.jpg",
-   "imageAlt": "Raja Haji Fisabilillah class"
+   "imageAlt": "Raja Haji Fisabilillah class",
+   "ship": {
+    "sprite": "ship-opv-90m"
+   }
   },
   {
    "id": "makassar",
@@ -8022,7 +8079,10 @@
    "image": "./assets/equipment/ksot.jpg",
    "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KSOT-008_HUT_TNI_2025_(2).jpg",
-   "imageAlt": "PAL KSOT autonomous submarine"
+   "imageAlt": "PAL KSOT autonomous submarine",
+   "ship": {
+    "sprite": "ship-ksot"
+   }
   },
   {
    "id": "drass-dgk",
@@ -8061,7 +8121,10 @@
    "image": "./assets/equipment/drass-dgk.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
-   "imageAlt": "Drass DGK midget submarines"
+   "imageAlt": "Drass DGK midget submarines",
+   "ship": {
+    "sprite": "ship-drass-dgk"
+   }
   },
   {
    "id": "srs",
@@ -8100,7 +8163,10 @@
    "image": "./assets/equipment/srs.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
-   "imageAlt": "Submarine Rescue System"
+   "imageAlt": "Submarine Rescue System",
+   "ship": {
+    "sprite": "ship-srs"
+   }
   },
   {
    "id": "old-patrol-boats",

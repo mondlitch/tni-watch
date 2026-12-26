@@ -458,7 +458,7 @@ export function createCompareEngine(ctx) {
 
   function ovText(kind, p) {
     var a = p[0], b = p[1], arr = [];
-    try { arr = kind === "plane" ? ovPlane(a, b) : kind === "heli" ? ovHeli(a, b) : kind === "tank" ? ovTank(a, b) : kind === "apc" ? ovApc(a, b) : ovArty(a, b); } catch (e) { arr = []; }
+    try { arr = kind === "plane" ? ovPlane(a, b) : kind === "heli" ? ovHeli(a, b) : kind === "tank" ? ovTank(a, b) : kind === "apc" ? ovApc(a, b) : kind === "ship" ? ovShip(a, b) : (kind === "uav" || kind === "ad") ? ovUavAd(a, b, kind) : ovArty(a, b); } catch (e) { arr = []; }
     arr = arr.map(ovClean).filter(function (x) { return x && x !== "."; });
     var s = ovJoinS(arr);
     if (/\b(undefined|null|NaN)\b|—\s*(vs|\)|,)/.test(s)) s = s.replace(/\b(undefined|null|NaN)\b/g, "—");
@@ -476,6 +476,8 @@ export function createCompareEngine(ctx) {
     if (sel.length >= 2 && sel.every(isTank)) { dfStop(); df.key = ""; tkRender(wrap, sel); return; }
     if (sel.length >= 2 && sel.every(isApc)) { dfStop(); df.key = ""; apRender(wrap, sel); return; }
     if (sel.length >= 2 && sel.every(isArty)) { dfStop(); df.key = ""; arRender(wrap, sel); return; }
+    var xk = xvKind(sel);
+    if (xk) { dfStop(); df.key = ""; xvRender(wrap, sel, xk); return; }
     if (sel.length < 2 || !sel.every(isPlane)) { dfStop(); wrap.innerHTML = ""; wrap.hidden = true; df.key = ""; return; }
     var key = state.cmp.join("|");
     if (key !== df.key) { df.key = key; df.pair = [0, 1]; df.swap = false; df.sel = -1; df.eng = null; df.parts = []; df.tracers = []; df.nextAuto = df.t + 1.4; df.attacker = 0;
@@ -542,7 +544,7 @@ export function createCompareEngine(ctx) {
   }
   function dfHalt() { if (df.raf) window.cancelAnimationFrame(df.raf); df.raf = 0; }
   function dfStop() {
-    hfStop(); tkStop(); apStop(); arStop();
+    hfStop(); tkStop(); apStop(); arStop(); xvStop();
     dfHalt(); df.live = false;
     if (df.ro) { df.ro.disconnect(); df.ro = null; }
     if (df.cv) df.cv.removeEventListener("click", dfCanvasClick);
@@ -2614,12 +2616,349 @@ export function createCompareEngine(ctx) {
     else if (a === "swap") { ar.swap = !ar.swap; ar.T = 0; ar.shots = []; if (ar.sel !== -1) ar.sel = 1 - ar.sel; dfRender(); }
     else if (a === "pair") { ar.pair = el.getAttribute("data-arp").split(",").map(Number); ar.swap = false; ar.sel = -1; ar.T = 0; ar.shots = []; dfRender(); }
   }
-  __on("visibilitychange", function () { if (document.hidden) { xHalt(ap); xHalt(ar); } else { if (ap.live && ap.playing) xLoop(ap, apStep, apDraw); if (ar.live && ar.playing) xLoop(ar, arStep, arDraw); } });
+  __on("visibilitychange", function () { if (document.hidden) { xHalt(ap); xHalt(ar); xHalt(xv); } else { if (ap.live && ap.playing) xLoop(ap, apStep, apDraw); if (ar.live && ar.playing) xLoop(ar, arStep, arDraw); if (xv.live && xv.playing) xLoop(xv, xvStep, xvDraw); } });
   __on("keydown", function (e) {
-    var el = e.target && e.target.closest && e.target.closest("[data-apsel],[data-arsel]");
-    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (el.hasAttribute("data-apsel")) apSelect(+el.getAttribute("data-apsel")); else arSelect(+el.getAttribute("data-arsel")); }
+    var el = e.target && e.target.closest && e.target.closest("[data-apsel],[data-arsel],[data-xvsel]");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (el.hasAttribute("data-apsel")) apSelect(+el.getAttribute("data-apsel")); else if (el.hasAttribute("data-xvsel")) xvSelect(+el.getAttribute("data-xvsel")); else arSelect(+el.getAttribute("data-arsel")); }
   });
 
+
+
+  // ===== Naval / UAV / Air-defence top-down Compare views (ships & submarines on an ocean backdrop, UAVs, air defence & radars) =====
+  var NAVCAT = { submarines: 1, frigates: 1, patrol: 1, amphibious: 1, support: 1 };
+  function isShip(it) { return !!(it && NAVCAT[it.category]); }
+  function isUav(it) { return !!(it && it.category === "uavs"); }
+  function isAd(it) { return !!(it && it.category === "airdef"); }
+  function xvKind(sel) {
+    if (sel.length < 2) return "";
+    if (sel.every(isShip)) return "ship";
+    if (sel.every(isUav)) return "uav";
+    if (sel.every(isAd)) return "ad";
+    return "";
+  }
+  var XVSPR = {};
+  function xvSpriteName(it, kind) {
+    var k = kind === "ship" ? it.ship : kind === "uav" ? it.uav : it.airdef;
+    return k && k.sprite ? k.sprite : "";
+  }
+  function xvLoad(f) {
+    if (!f || XVSPR[f]) return;
+    var s = XVSPR[f] = { ok: false }, im = new Image(); s.img = im;
+    im.onload = function () {
+      var c = mkCanvas(im.naturalWidth, im.naturalHeight), g = c.getContext("2d"); g.drawImage(im, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#04101C"; g.fillRect(0, 0, c.width, c.height); s.sh = c;
+      s.ar = im.naturalWidth / im.naturalHeight; s.ok = true;
+      if (xv.live && !xv.raf) { try { xvDraw(); } catch (e) {} }
+    };
+    im.onerror = function () { s.ok = false; };
+    im.src = ASSET + "assets/sprites/" + f + ".png?v=20261226a";
+  }
+  function xvSpec(it, key) { var v = it.specs && it.specs[key]; if (v == null) return ""; return typeof v === "string" ? v : (v[lang()] || v.en || ""); }
+  function xvSpecEn(it, key) { var v = it.specs && it.specs[key]; if (v == null) return ""; return typeof v === "string" ? v : (v.en || ""); }
+  function xvNum(s) {
+    if (!s) return null;
+    s = String(s).replace(/(\d)[.,](\d{3})\b/g, "$1$2").replace(",", ".");
+    var m = s.match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null;
+  }
+  function xvLen(it) { var n = xvNum(xvSpecEn(it, "length")); if (n) return n; var d = xvNum(xvSpecEn(it, "displacement")); if (d) return Math.max(12, Math.pow(d, 1 / 3) * 5.2); return it.category === "patrol" ? 30 : 60; }
+  function xvArm(it) { return (xvSpecEn(it, "armament") + " " + (it.role_en || "")).toLowerCase(); }
+  function xvWeapons(it) {
+    var a = xvArm(it), sub = it.category === "submarines";
+    var msl = /missile|exocet|c-705|c-802|atmaca|yakhont|mica|mistral|aspide|sea wolf|rudal/.test(a);
+    var torp = /torpedo/.test(a) || sub;
+    var gun = !sub && /\d+\s*mm|gun|ciws|meriam/.test(a);
+    if (!msl && !gun && !torp && it.category !== "support") gun = true;
+    return { msl: msl, torp: torp, gun: gun, sub: sub };
+  }
+  var XVT = {
+    en: { shipEb: "Top-down view · Naval engagement", shipMode: "Spec-driven sea engagement", uavEb: "Top-down view · Drone flight comparison", uavMode: "Endurance, range & payload", adEb: "Top-down view · Air-defence engagement", adMode: "Listed engagement range vs incoming raid",
+      engage: "Engage", fly: "Fly sortie", fire: "Engage raid", len: "Length", spd: "Speed", disp: "Displacement", arm: "Armament", rng: "Range", end: "Endurance", pay: "Payload", crew: "Crew", role: "Role",
+      eLen: "Longer hull", eSpd: "Faster", eDisp: "Larger displacement", eMsl: "Anti-ship missiles", eTorp: "Torpedoes", eRng: "Longer range", eEnd: "Longer endurance", ePay: "Heavier payload",
+      hudShip: "Sea engagement", hudUav: "Sortie", hudAd: "Air defence" },
+    id: { shipEb: "Tampilan atas · Pertempuran laut", shipMode: "Pertempuran laut berbasis spesifikasi", uavEb: "Tampilan atas · Perbandingan penerbangan drone", uavMode: "Ketahanan, jangkauan & muatan", adEb: "Tampilan atas · Pertempuran pertahanan udara", adMode: "Jarak tembak tercatat vs serangan udara",
+      engage: "Serang", fly: "Terbangkan", fire: "Hadapi serangan", len: "Panjang", spd: "Kecepatan", disp: "Bobot benaman", arm: "Persenjataan", rng: "Jangkauan", end: "Ketahanan", pay: "Muatan", crew: "Awak", role: "Peran",
+      eLen: "Lambung lebih panjang", eSpd: "Lebih cepat", eDisp: "Bobot benaman lebih besar", eMsl: "Rudal antikapal", eTorp: "Torpedo", eRng: "Jangkauan lebih jauh", eEnd: "Ketahanan lebih lama", ePay: "Muatan lebih berat",
+      hudShip: "Pertempuran laut", hudUav: "Sorti", hudAd: "Hanud" }
+  };
+  function xvT(k) { return XVT[lang() === "id" ? "id" : "en"][k] || k; }
+  var xv = { kind: "", key: "", pair: [0, 1], swap: false, sel: -1, playing: true, raf: 0, ro: null, cv: null, ctx: null, w: 0, hh: 0, dpr: 1, t: 0, T: 0, last: 0, v: [], shots: [], fx: [], live: false, colW: 0, cards: [], hudKey: "" };
+  function xvPair() { var sel = state.cmp.map(byId), p = [sel[xv.pair[0]], sel[xv.pair[1]]]; return xv.swap ? [p[1], p[0]] : p; }
+  function xvStop() { xHalt(xv); xv.live = false; if (xv.ro) { xv.ro.disconnect(); xv.ro = null; } if (xv.cv) xv.cv.removeEventListener("click", xvClick); xv.cv = null; xv.ctx = null; }
+  function xvEdges(kind, a, b) {
+    var o = [], gt = function (p, q) { return p != null && q != null && p > q * 1.02; };
+    if (kind === "ship") {
+      if (gt(xvLen(a), xvLen(b))) o.push(xvT("eLen"));
+      if (gt(xvNum(xvSpecEn(a, "speed")), xvNum(xvSpecEn(b, "speed")))) o.push(xvT("eSpd"));
+      if (gt(xvNum(xvSpecEn(a, "displacement")), xvNum(xvSpecEn(b, "displacement")))) o.push(xvT("eDisp"));
+      var wa = xvWeapons(a), wb = xvWeapons(b);
+      if (wa.msl && !wb.msl) o.push(xvT("eMsl"));
+      if (wa.torp && !wb.torp) o.push(xvT("eTorp"));
+    } else {
+      if (gt(xvNum(xvSpecEn(a, "range")), xvNum(xvSpecEn(b, "range")))) o.push(xvT("eRng"));
+      if (kind === "uav") {
+        var ea = xvHours(a), eb = xvHours(b); if (gt(ea, eb)) o.push(xvT("eEnd"));
+        if (gt(xvNum(xvSpecEn(a, "payload")), xvNum(xvSpecEn(b, "payload")))) o.push(xvT("ePay"));
+      }
+    }
+    return o.slice(0, 3);
+  }
+  function xvHours(it) { var s = xvSpecEn(it, "endurance"); var n = xvNum(s); if (n == null) return null; return /min/i.test(s) ? n / 60 : n; }
+  function xvCallout(kind, it, other, idx) {
+    var rows = [];
+    if (kind === "ship") {
+      rows = [[xvT("len"), xvSpec(it, "length") || "—"], [xvT("spd"), xvSpec(it, "speed") || "—"], [xvT("disp"), xvSpec(it, "displacement") || "—"], [xvT("crew"), xvSpec(it, "crew") || "—"], [xvT("arm"), xvSpec(it, "armament") || tr(it, "role") || "—", 1]];
+    } else if (kind === "uav") {
+      rows = [[xvT("rng"), xvSpec(it, "range") || "—", 1], [xvT("end"), xvSpec(it, "endurance") || "—"], [xvT("spd"), xvSpec(it, "speed") || "—"], [xvT("pay"), xvSpec(it, "payload") || xvSpec(it, "weight") || "—"]];
+    } else {
+      rows = [[xvT("rng"), xvSpec(it, "range") || "—", 1], [xvT("spd"), xvSpec(it, "speed") || "—", 1], [xvT("role"), tr(it, "role") || it.cls, 1]];
+    }
+    return xCall(it, idx, rows, xvEdges(kind, it, other), "xv", xv.sel === idx, tr(it, "role") || it.cls);
+  }
+  function xvRender(wrap, sel, kind) {
+    var key = state.cmp.join("|");
+    if (key !== xv.key || kind !== xv.kind) { xv.key = key; xv.kind = kind; xv.pair = [0, 1]; xv.swap = false; xv.sel = -1; xv.playing = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); xv.T = xv.playing ? 0 : 6; }
+    xvStop();
+    var p = xvPair();
+    p.forEach(function (it) { xvLoad(xvSpriteName(it, kind)); });
+    wrap.hidden = false;
+    var pairs = sel.length === 3 ? [[0, 1], [0, 2], [1, 2]] : [];
+    var fireLbl = kind === "ship" ? "engage" : kind === "uav" ? "fly" : "fire";
+    wrap.innerHTML = '<section class="df tk xv xv-' + kind + '" aria-label="' + esc(xvT(kind + "Eb")) + '">' +
+      '<div class="df-head"><div class="df-ttl"><span class="df-eb">' + esc(xvT(kind + "Eb")) + '</span><strong>' + esc(p[0].name) + ' <i>vs</i> ' + esc(p[1].name) + '</strong><span class="df-mode">' + esc(xvT(kind + "Mode")) + '</span></div>' +
+      (pairs.length ? '<div class="df-pairs" role="group" aria-label="' + esc(t("dfPairs")) + '">' + pairs.map(function (q) {
+        var on = q[0] === xv.pair[0] && q[1] === xv.pair[1];
+        return '<button type="button" data-xv="pair" data-xvp="' + q.join(",") + '" class="' + (on ? "on" : "") + '" aria-pressed="' + on + '">' + (q[0] + 1) + ' vs ' + (q[1] + 1) + '</button>';
+      }).join("") + '</div>' : "") +
+      '<div class="df-tools"><button type="button" class="df-btn df-fire" data-xv="fire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>' + esc(xvT(fireLbl)) + '</button>' +
+      '<button type="button" class="df-btn" data-xv="play" aria-pressed="' + xv.playing + '">' + playBtn(xv.playing) + '</button>' +
+      '<button type="button" class="df-btn" data-xv="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v16M3 7l4-4 4 4M17 21V5M13 17l4 4 4-4"/></svg>' + esc(t("dfSwap")) + '</button></div></div>' +
+      '<div class="df-stage tk-stage" id="df-stage"><canvas id="df-cv" role="img" aria-label="' + esc(p[0].name + " vs " + p[1].name) + '"></canvas>' +
+      xvCallout(kind, p[0], p[1], 0) + '<div class="df-hud" id="df-hud" aria-live="polite"></div>' + xvCallout(kind, p[1], p[0], 1) + '</div>' +
+      ovFoot(kind, p) + '</section>';
+    xv.v = p.map(function (it, i) { return { it: it, i: i, x: 0, y: 0, ang: 0, sz: 100, len: xvLen(it), w: kind === "ship" ? xvWeapons(it) : null, kn: xvNum(xvSpecEn(it, "speed")) }; });
+    xv.shots = []; xv.fx = []; xv.fired = {}; xv.hudKey = "";
+    xv.cv = $("df-cv"); xv.ctx = xv.cv.getContext("2d"); xv.cv.addEventListener("click", xvClick);
+    xvResize();
+    if (window.ResizeObserver) { xv.ro = new ResizeObserver(function () { xvResize(); xvDraw(); }); xv.ro.observe($("df-stage")); }
+    xv.live = true; xvDraw(); if (xv.playing) xLoop(xv, xvStep, xvDraw);
+    window.requestAnimationFrame(function () { if (!xv.live) return; xvResize(); xvDraw(); });
+  }
+  function xvResize() {
+    if (!xResize(xv)) return;
+    var cw = xv.colW, big = Math.max.apply(null, xv.v.map(function (v) { return v.len || 60; }));
+    xv.v.forEach(function (v, i) {
+      var cd = xv.cards[i] || [i ? xv.hh * .6 : 0, xv.hh * .4];
+      v.x = cw * (i ? 0.66 : 0.34); v.y = cd[0] + cd[1] * 0.5;
+      var base = Math.max(70, Math.min(cd[1] * 0.86, cw * 0.62, 230));
+      var rel = xv.kind === "ship" ? Math.max(0.42, Math.sqrt((v.len || 60) / big)) : 1;
+      v.sz = base * rel;
+      // bow-up sprites: upper ship points down toward the other, lower ship points up
+      v.ang = i ? 0 : Math.PI;
+      if (xv.kind !== "ship") { v.ang = i ? -0.35 : Math.PI + 0.35; v.x = cw * (i ? 0.68 : 0.32); }
+    });
+  }
+  function xvStep(dt) {
+    xv.t += dt; if (xv.playing) xv.T += dt;
+    var T = xv.T, cyc = 9;
+    if (T > cyc) { xv.T = T - cyc; xv.shots = []; xv.fx = []; xv.fired = {}; T = xv.T; }
+    if (xv.v.length < 2) return;
+    xv.v.forEach(function (v) {
+      var w = v.w || { msl: xv.kind === "ad", torp: false, gun: xv.kind === "ad" };
+      var other = xv.v[1 - v.i];
+      var plan = [];
+      if (xv.kind === "uav") plan = [["scan", 1.0 + v.i * 0.6]];
+      else {
+        if (w.gun) plan.push(["gun", 1.2 + v.i * 0.5], ["gun", 2.0 + v.i * 0.5]);
+        if (w.msl) plan.push(["msl", 2.8 + v.i * 0.7]);
+        if (w.torp) plan.push(["torp", 4.2 + v.i * 0.6]);
+        if (!plan.length) plan.push(["scan", 1.5]);
+      }
+      plan.forEach(function (ev, j) {
+        var key = v.i + "_" + j;
+        if (T >= ev[1] && !xv.fired[key]) {
+          xv.fired[key] = true;
+          if (ev[0] === "scan") return;
+          var dx = other.x - v.x, dy = other.y - v.y, d = Math.hypot(dx, dy) || 1;
+          xv.shots.push({ type: ev[0], i: v.i, x0: v.x + dx / d * v.sz * 0.3, y0: v.y + dy / d * v.sz * 0.3, x1: other.x, y1: other.y, t0: T, dur: ev[0] === "gun" ? 0.55 : ev[0] === "torp" ? 2.4 : 1.5, side: j % 2 ? 1 : -1 });
+          if (ev[0] === "gun") xv.fx.push({ type: "flash", x: v.x + dx / d * v.sz * 0.42, y: v.y + dy / d * v.sz * 0.42, t0: T });
+        }
+      });
+    });
+    xv.shots.forEach(function (s) {
+      var u = (T - s.t0) / s.dur;
+      if (u >= 1 && !s.hit) { s.hit = true; xv.fx.push({ type: s.type === "torp" ? "splash" : "boom", x: s.x1 + (Math.random() - .5) * 14, y: s.y1 + (Math.random() - .5) * 18, t0: T }); }
+    });
+  }
+  function xvOcean(x, W, H) {
+    var g = x.createLinearGradient(0, 0, W, H);
+    if (xv.kind === "ship") { g.addColorStop(0, "#062A4A"); g.addColorStop(.55, "#0B4A78"); g.addColorStop(1, "#0E5E8C"); }
+    else if (xv.kind === "uav") { g.addColorStop(0, "#6E8A5A"); g.addColorStop(1, "#4E6A42"); }
+    else { g.addColorStop(0, "#5E6248"); g.addColorStop(1, "#3E4432"); }
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var tt = xv.t;
+    if (xv.kind === "ship") {
+      x.lineWidth = 1;
+      for (var r = 0; r < 14; r++) {
+        x.strokeStyle = "rgba(190,225,255," + (0.05 + (r % 3) * 0.025) + ")";
+        x.beginPath();
+        var y0 = (r + 0.5) * H / 14;
+        for (var px = 0; px <= W; px += 8) { var yy = y0 + Math.sin(px * 0.025 + tt * 0.8 + r) * 3 + Math.sin(px * 0.06 - tt * 0.5 + r * 2) * 1.5; if (px === 0) x.moveTo(px, yy); else x.lineTo(px, yy); }
+        x.stroke();
+      }
+    } else {
+      x.fillStyle = "rgba(255,255,255,0.035)";
+      for (var k = 0; k < 60; k++) { var gx = ((k * 97) % 100) / 100 * W, gy = ((k * 53) % 100) / 100 * H; x.fillRect(gx, gy, 3, 3); }
+    }
+  }
+  function xvFallback(x, v) {
+    if (xv.kind === "ship") {
+      var L = 100, W = v.w && v.w.sub ? 15 : 22;
+      x.fillStyle = v.w && v.w.sub ? "#3E4650" : "#8C949B";
+      x.beginPath(); x.moveTo(0, -L / 2); x.quadraticCurveTo(W / 2, -L / 4, W / 2, L * 0.05); x.lineTo(W / 2.3, L / 2); x.lineTo(-W / 2.3, L / 2); x.lineTo(-W / 2, L * 0.05); x.quadraticCurveTo(-W / 2, -L / 4, 0, -L / 2); x.fill();
+      x.fillStyle = "rgba(20,28,36,.55)"; x.fillRect(-W * 0.22, -L * 0.08, W * 0.44, L * 0.22);
+      return;
+    }
+    if (xv.kind === "uav") {
+      x.fillStyle = "#C9CCBE"; x.strokeStyle = "#3A4030"; x.lineWidth = 1.2;
+      x.beginPath(); x.moveTo(0, -34); x.quadraticCurveTo(6, -20, 5, 10); x.lineTo(3, 30); x.lineTo(-3, 30); x.lineTo(-5, 10); x.quadraticCurveTo(-6, -20, 0, -34); x.fill(); x.stroke();
+      x.beginPath(); x.moveTo(-46, 4); x.lineTo(46, 4); x.lineTo(44, -4); x.lineTo(-44, -4); x.closePath(); x.fill(); x.stroke();
+      x.beginPath(); x.moveTo(-14, 30); x.lineTo(14, 30); x.lineTo(12, 24); x.lineTo(-12, 24); x.closePath(); x.fill(); x.stroke();
+      x.fillStyle = "#2B3140"; x.beginPath(); x.ellipse(0, -22, 3, 6, 0, 0, Math.PI * 2); x.fill();
+      return;
+    }
+    // air defence: launcher / gun on a base
+    x.fillStyle = "#5C6244"; x.fillRect(-22, -6, 44, 40);
+    x.fillStyle = "#474C34"; x.fillRect(-26, 26, 8, 12); x.fillRect(18, 26, 8, 12);
+    x.fillStyle = "#7A8060"; x.fillRect(-16, -12, 32, 22);
+    x.fillStyle = "#2E3226";
+    var guns = /gun|meriam|mm/.test(xvArm(v.it)) && !/missile|sam|manpads/.test((v.it.role_en || "").toLowerCase());
+    if (guns) { x.fillRect(-3, -46, 6, 40); }
+    else { for (var q = 0; q < 4; q++) { x.save(); x.translate(-12 + q * 8, -8); x.fillRect(-2.5, -40, 5, 40); x.restore(); } }
+    x.fillStyle = "#9AA080"; x.beginPath(); x.arc(0, 8, 7, 0, Math.PI * 2); x.fill();
+  }
+  function xvDrawUnit(x, v) {
+    var f = xvSpriteName(v.it, xv.kind), S = f && XVSPR[f], k = v.sz / 100;
+    var bob = xv.kind === "ship" ? Math.sin(xv.t * 1.3 + v.i * 2) * 1.5 : 0;
+    // wake (ships) behind the stern
+    if (xv.kind === "ship") {
+      x.save(); x.translate(v.x, v.y + bob); x.rotate(v.ang);
+      var stern = v.sz * 0.5;
+      for (var q = 0; q < 7; q++) {
+        var yy = stern + q * v.sz * 0.07 + ((xv.t * 18) % (v.sz * 0.07));
+        var spread = 3 + q * 2.2;
+        x.fillStyle = "rgba(225,240,255," + (0.28 - q * 0.035).toFixed(3) + ")";
+        x.beginPath(); x.ellipse(-spread, yy, 2.2 + q * 0.6, 4 + q, 0, 0, Math.PI * 2); x.fill();
+        x.beginPath(); x.ellipse(spread, yy, 2.2 + q * 0.6, 4 + q, 0, 0, Math.PI * 2); x.fill();
+      }
+      x.fillStyle = "rgba(230,245,255,0.18)"; x.beginPath(); x.ellipse(0, stern * 0.9, v.sz * 0.06, v.sz * 0.22, 0, 0, Math.PI * 2); x.fill();
+      x.restore();
+    }
+    // radar sweep
+    var sweep = (xv.t * 1.4 + v.i * 1.7) % (Math.PI * 2);
+    var R = v.sz * (xv.kind === "ad" ? 1.05 : 0.85);
+    x.save(); x.translate(v.x, v.y); x.rotate(sweep);
+    var rg = x.createRadialGradient(0, 0, 2, 0, 0, R);
+    rg.addColorStop(0, hexA(GLOW[v.i], .28)); rg.addColorStop(1, hexA(GLOW[v.i], 0));
+    x.fillStyle = rg; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, -0.55, 0); x.closePath(); x.fill();
+    x.strokeStyle = hexA(GLOW[v.i], .18); x.lineWidth = 1; x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.stroke();
+    x.restore();
+    x.save(); x.translate(v.x, v.y + bob); x.rotate(v.ang); x.scale(k, k);
+    if (S && S.ok) {
+      var Lh = 100, Lw = Lh * S.ar;
+      x.save(); x.translate(4, 5); x.globalAlpha = .4; x.filter = "blur(2px)"; x.drawImage(S.sh, -Lw / 2, -50, Lw, Lh); x.filter = "none"; x.restore();
+      x.shadowColor = hexA(GLOW[v.i], xv.sel === v.i ? .95 : .45); x.shadowBlur = xv.sel === v.i ? 16 : 5;
+      x.drawImage(S.img, -Lw / 2, -50, Lw, Lh); x.shadowBlur = 0;
+    } else xvFallback(x, v);
+    x.restore();
+    xNum(x, v.x - v.sz * 0.28, v.y - v.sz * 0.42, v.i);
+  }
+  function xvBez(s, u) {
+    var mx = (s.x0 + s.x1) / 2, my = (s.y0 + s.y1) / 2, dx = s.x1 - s.x0, dy = s.y1 - s.y0, d = Math.hypot(dx, dy) || 1;
+    var bend = s.type === "msl" ? d * 0.28 * s.side : s.type === "torp" ? d * 0.08 * s.side : 0;
+    var cx = mx - dy / d * bend, cy = my + dx / d * bend, a = 1 - u;
+    return [a * a * s.x0 + 2 * a * u * cx + u * u * s.x1, a * a * s.y0 + 2 * a * u * cy + u * u * s.y1];
+  }
+  function xvDraw() {
+    var x = xv.ctx; if (!x || !xv.cv) return;
+    if (!xv.w) xvResize();
+    var W = xv.w, H = xv.hh; if (!W || !H) return;
+    x.setTransform(xv.dpr, 0, 0, xv.dpr, 0, 0);
+    xvOcean(x, W, H);
+    var T = xv.T;
+    xv.v.forEach(function (v) { xvDrawUnit(x, v); });
+    xv.shots.forEach(function (s) {
+      var u = (T - s.t0) / s.dur; if (u < 0 || u > 1.15) return; u = Math.min(1, u);
+      var col = GLOW[s.i];
+      if (s.type === "gun") {
+        var p = [s.x0 + (s.x1 - s.x0) * u, s.y0 + (s.y1 - s.y0) * u], p2 = [s.x0 + (s.x1 - s.x0) * Math.max(0, u - 0.12), s.y0 + (s.y1 - s.y0) * Math.max(0, u - 0.12)];
+        x.strokeStyle = "#FFE7A3"; x.lineWidth = 2; x.beginPath(); x.moveTo(p2[0], p2[1]); x.lineTo(p[0], p[1]); x.stroke();
+      } else {
+        x.lineWidth = s.type === "torp" ? 1.5 : 2; x.strokeStyle = s.type === "torp" ? "rgba(210,240,255,.55)" : hexA(col, .7);
+        if (s.type === "torp") x.setLineDash([3, 4]);
+        x.beginPath();
+        for (var q = 0; q <= 16; q++) { var pp = xvBez(s, u * q / 16); if (q === 0) x.moveTo(pp[0], pp[1]); else x.lineTo(pp[0], pp[1]); }
+        x.stroke(); x.setLineDash([]);
+        var h = xvBez(s, u);
+        x.fillStyle = s.type === "torp" ? "#D7F1FF" : "#FFF4D6"; x.beginPath(); x.arc(h[0], h[1], s.type === "torp" ? 2.2 : 3, 0, Math.PI * 2); x.fill();
+        if (s.type === "msl") { x.fillStyle = "rgba(255,170,60,.8)"; x.beginPath(); x.arc(h[0], h[1], 5, 0, Math.PI * 2); x.globalAlpha = .35; x.fill(); x.globalAlpha = 1; }
+      }
+    });
+    xv.fx.forEach(function (f) {
+      var a = (T - f.t0); if (a < 0 || a > 0.9) return;
+      var u = a / 0.9;
+      if (f.type === "flash") { x.fillStyle = "rgba(255,220,120," + (1 - u) + ")"; x.beginPath(); x.arc(f.x, f.y, 4 + u * 6, 0, Math.PI * 2); x.fill(); }
+      else { x.strokeStyle = f.type === "splash" ? "rgba(220,245,255," + (1 - u) + ")" : "rgba(255,170,70," + (1 - u) + ")"; x.lineWidth = 2; x.beginPath(); x.arc(f.x, f.y, 4 + u * 18, 0, Math.PI * 2); x.stroke();
+        if (f.type === "boom") { x.fillStyle = "rgba(255,120,40," + (0.6 * (1 - u)) + ")"; x.beginPath(); x.arc(f.x, f.y, 3 + u * 9, 0, Math.PI * 2); x.fill(); } }
+    });
+    var hud = $("df-hud");
+    if (hud && xv.v.length === 2) {
+      var txt = xvT(xv.kind === "ship" ? "hudShip" : xv.kind === "uav" ? "hudUav" : "hudAd") + " · " + xshSafe(xv.v[0].it) + " vs " + xshSafe(xv.v[1].it);
+      if (hud.textContent !== txt) hud.textContent = txt;
+    }
+  }
+  function xshSafe(it) { return (typeof ASHORT !== "undefined" && ASHORT[it.id]) || it.name; }
+  function xvClick(e) {
+    var r = xv.cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, best = -1;
+    xv.v.forEach(function (v, i) { if (Math.hypot(px - v.x, py - v.y) < v.sz * 0.55) best = i; });
+    if (best >= 0) xvSelect(best);
+  }
+  function xvSelect(i) { xv.sel = xv.sel === i ? -1 : i; var wrap = $("df-wrap"); if (wrap) xvRender(wrap, state.cmp.map(byId), xv.kind); }
+  function xvAction(el) {
+    var a = el.getAttribute("data-xv");
+    if (a === "fire") { xv.T = 0; xv.shots = []; xv.fx = []; xv.fired = {}; if (!xv.playing) { xv.playing = true; xLoop(xv, xvStep, xvDraw); } }
+    else if (a === "play") { xv.playing = !xv.playing; el.setAttribute("aria-pressed", xv.playing); el.innerHTML = playBtn(xv.playing); if (xv.playing) xLoop(xv, xvStep, xvDraw); else xHalt(xv); }
+    else if (a === "swap") { xv.swap = !xv.swap; xv.T = 0; xv.shots = []; xv.fired = {}; if (xv.sel !== -1) xv.sel = 1 - xv.sel; dfRender(); }
+    else if (a === "pair") { xv.pair = el.getAttribute("data-xvp").split(",").map(Number); xv.swap = false; xv.sel = -1; xv.T = 0; dfRender(); }
+  }
+  function ovShip(a, b) {
+    var id = ovID(), na = ovShort(a), nb = ovShort(b), s = [];
+    var la = xvNum(xvSpecEn(a, "length")), lb = xvNum(xvSpecEn(b, "length"));
+    if (la && lb) {
+      if (Math.abs(la - lb) < 0.5) s.push(id ? na + " dan " + nb + " sama-sama sepanjang sekitar " + ovNum(la) + " m." : na + " and " + nb + " are both about " + ovNum(la) + " m long.");
+      else { var L = la > lb ? a : b, S2 = la > lb ? b : a; s.push(id ? ovShort(L) + " lebih panjang " + ovNum(Math.abs(la - lb)) + " m daripada " + ovShort(S2) + " (" + ovNum(Math.max(la, lb)) + " m vs " + ovNum(Math.min(la, lb)) + " m)." : ovShort(L) + " is " + ovNum(Math.abs(la - lb)) + " m longer than " + ovShort(S2) + " (" + ovNum(Math.max(la, lb)) + " m vs " + ovNum(Math.min(la, lb)) + " m)."); }
+    }
+    var sa = xvNum(xvSpecEn(a, "speed")), sb = xvNum(xvSpecEn(b, "speed"));
+    if (sa && sb) s.push(sa === sb ? (id ? "Keduanya tercatat " + ovNum(sa) + " knot." : "Both are listed at " + ovNum(sa) + " knots.") : (id ? ovShort(sa > sb ? a : b) + " lebih cepat (" + ovNum(Math.max(sa, sb)) + " vs " + ovNum(Math.min(sa, sb)) + " knot)." : ovShort(sa > sb ? a : b) + " is faster (" + ovNum(Math.max(sa, sb)) + " vs " + ovNum(Math.min(sa, sb)) + " knots)."));
+    var da = xvNum(xvSpecEn(a, "displacement")), db = xvNum(xvSpecEn(b, "displacement"));
+    if (da && db && da !== db) s.push(id ? ovShort(da > db ? a : b) + " berbobot benaman lebih besar (" + ovNum(Math.max(da, db)) + " t vs " + ovNum(Math.min(da, db)) + " t)." : ovShort(da > db ? a : b) + " has the larger displacement (" + ovNum(Math.max(da, db)) + " t vs " + ovNum(Math.min(da, db)) + " t).");
+    var aa = xvSpec(a, "armament"), ab = xvSpec(b, "armament");
+    if (aa || ab) s.push(id ? "Persenjataan: " + na + " — " + (aa || "tidak dirinci") + "; " + nb + " — " + (ab || "tidak dirinci") + "." : "Armament: " + na + " — " + (aa || "not detailed") + "; " + nb + " — " + (ab || "not detailed") + ".");
+    if (!s.length) s.push(id ? na + " dan " + nb + " dibandingkan berdasarkan peran dan data publik yang tersedia." : na + " and " + nb + " are compared on role and the public data available.");
+    return s;
+  }
+  function ovUavAd(a, b, kind) {
+    var id = ovID(), na = ovShort(a), nb = ovShort(b), s = [];
+    var ra = xvSpec(a, "range"), rb = xvSpec(b, "range");
+    var va = xvNum(xvSpecEn(a, "range")), vb = xvNum(xvSpecEn(b, "range"));
+    if (va && vb && va !== vb) s.push(id ? ovShort(va > vb ? a : b) + " punya jangkauan tercatat lebih jauh (" + ovNum(Math.max(va, vb)) + " vs " + ovNum(Math.min(va, vb)) + " km)." : ovShort(va > vb ? a : b) + " has the longer listed range (" + ovNum(Math.max(va, vb)) + " vs " + ovNum(Math.min(va, vb)) + " km).");
+    else if (ra || rb) s.push(id ? "Jangkauan: " + na + " — " + (ra || "tidak dirinci") + "; " + nb + " — " + (rb || "tidak dirinci") + "." : "Range: " + na + " — " + (ra || "not detailed") + "; " + nb + " — " + (rb || "not detailed") + ".");
+    if (kind === "uav") {
+      var ea = xvSpec(a, "endurance"), eb = xvSpec(b, "endurance");
+      if (ea || eb) s.push(id ? "Ketahanan terbang: " + na + " — " + (ea || "tidak dirinci") + "; " + nb + " — " + (eb || "tidak dirinci") + "." : "Endurance: " + na + " — " + (ea || "not detailed") + "; " + nb + " — " + (eb || "not detailed") + ".");
+    } else {
+      s.push(id ? na + " berperan sebagai " + ovLc(tr(a, "role") || a.cls) + ", sedangkan " + nb + " sebagai " + ovLc(tr(b, "role") || b.cls) + "." : na + " is a " + ovLc(tr(a, "role") || a.cls) + ", while " + nb + " is a " + ovLc(tr(b, "role") || b.cls) + ".");
+    }
+    return s;
+  }
 
   // Click delegation for the engine's own controls (Engage / Pause / Swap / Next spec / pair switcher / callouts)
   function handleClick(target) {
@@ -2630,6 +2969,8 @@ export function createCompareEngine(ctx) {
     if ((el = target.closest("[data-tk]"))) { tkAction(el); return true; }
     if ((el = target.closest("[data-ap]"))) { apAction(el); return true; }
     if ((el = target.closest("[data-ar]"))) { arAction(el); return true; }
+    if ((el = target.closest("[data-xv]"))) { xvAction(el); return true; }
+    if ((el = target.closest("[data-xvsel]"))) { xvSelect(+el.getAttribute("data-xvsel")); return true; }
     if ((el = target.closest("[data-apsel]"))) { apSelect(+el.getAttribute("data-apsel")); return true; }
     if ((el = target.closest("[data-arsel]"))) { arSelect(+el.getAttribute("data-arsel")); return true; }
     if ((el = target.closest("[data-tksel]"))) { tkSelect(+el.getAttribute("data-tksel")); return true; }

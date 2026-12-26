@@ -2853,7 +2853,10 @@
    "image": "./assets/equipment/starstreak.jpg",
    "imageCredit": "Nilfanion / Wikimedia Commons (CC BY-SA 3.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Starstreak_launcher_on_Dartmoor.jpg",
-   "imageAlt": "Starstreak"
+   "imageAlt": "Starstreak",
+   "airdef": {
+    "sprite": "ad-starstreak"
+   }
   },
   {
    "id": "mistral",
@@ -2885,7 +2888,10 @@
    "image": "./assets/equipment/mistral.jpg",
    "imageCredit": "Admiralis-generalis-Aladeen / Wikimedia Commons (CC0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Mistral_Atlas_launcher_of_the_Hungarian_Armed_Forces_cropped.jpg",
-   "imageAlt": "Mistral (Atlas / MPCV)"
+   "imageAlt": "Mistral (Atlas / MPCV)",
+   "airdef": {
+    "sprite": "ad-mistral"
+   }
   },
   {
    "id": "kobra",
@@ -2917,7 +2923,10 @@
    "image": "./assets/equipment/kobra.jpg",
    "imageCredit": "Ministerstwo Obrony Narodowej / Wikimedia Commons (CC BY 3.0 pl)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:SPZR_Poprad_Bull_Run-12_(cropped).jpg",
-   "imageAlt": "Kobra (Poprad / Grom)"
+   "imageAlt": "Kobra (Poprad / Grom)",
+   "airdef": {
+    "sprite": "ad-kobra"
+   }
   },
   {
    "id": "rbs70",
@@ -2949,7 +2958,10 @@
    "image": "./assets/equipment/rbs70.jpg",
    "imageCredit": "Reise Reise / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:RBS_70_(4).jpg",
-   "imageAlt": "RBS 70"
+   "imageAlt": "RBS 70",
+   "airdef": {
+    "sprite": "ad-rbs70"
+   }
   },
   {
    "id": "n219",
@@ -3484,7 +3496,10 @@
    "image": "./assets/equipment/nasams.jpg",
    "imageCredit": "Defencie Nederlands / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:NASAMS_launcher_Mk2_in_Ductch_service.jpg",
-   "imageAlt": "NASAMS 2"
+   "imageAlt": "NASAMS 2",
+   "airdef": {
+    "sprite": "ad-nasams"
+   }
   },
   {
    "id": "rafale",
@@ -6984,7 +6999,10 @@
    "imageCredit": "TNI AD - Kodam Iskandar Muda / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:TD-2000B_TNI_AD.jpg",
    "imageAlt": "QW-3 / TD2000B",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-qw-3"
+   }
   },
   {
    "id": "martlet",
@@ -7024,7 +7042,10 @@
    "imageCredit": "Arhanud 14 / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Persiapan_Pengecekan_Rudal_MMS_(Multi_Mission_System)_dan_Misil_Martlet.jpg",
    "imageAlt": "Thales LMM Martlet",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-martlet"
+   }
   },
   {
    "id": "s-60",
@@ -7064,7 +7085,10 @@
    "imageCredit": "Staff Sgt. Jonathan Snyder / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Romanian_S-60_AA_gun_firing.jpg",
    "imageAlt": "S-60 57 mm",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-s-60"
+   }
   },
   {
    "id": "bofors-l70",
@@ -7104,7 +7128,10 @@
    "imageCredit": "Batalyon Arhanud 3 Yudha Bhuana Yakca / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Meriam_40_mm_L-70.jpg",
    "imageAlt": "Bofors L-70 40 mm",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-bofors-l70"
+   }
   },
   {
    "id": "rh-202",
@@ -7144,7 +7171,10 @@
    "imageCredit": "Avron / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Rh_202_IWM.jpg",
    "imageAlt": "Rheinmetall Rh-202 20 mm (twin)",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-rh-202"
+   }
   },
   {
    "id": "zur-23",
@@ -7184,7 +7214,10 @@
    "imageCredit": "Fathan Yuda / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_ZU-23_with_Grom_MANPADS.jpg",
    "imageAlt": "ZUR-23-2KG & Giant Bow II 23 mm",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-zur-23"
+   }
   },
   {
    "id": "ad-radars",
@@ -9789,7 +9822,10 @@
    "image": "./assets/equipment/poseidon.jpg",
    "imageCredit": "Georgie1235 / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:H-10_Poseidon_Swarmly.jpg",
-   "imageAlt": "Swarmly Poseidon H10 & H12"
+   "imageAlt": "Swarmly Poseidon H10 & H12",
+   "uav": {
+    "sprite": "uav-poseidon"
+   }
   },
   {
    "id": "bug-nano",
@@ -9828,7 +9864,10 @@
    "image": "./assets/equipment/bug-nano.jpg",
    "imageCredit": "Indonesian Marine Corps; Pasmar 1 / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Uavtek_Bug_FX_Nano_UAS_Quadcopter_1A.jpg",
-   "imageAlt": "Uavtek Bug Nano"
+   "imageAlt": "Uavtek Bug Nano",
+   "uav": {
+    "sprite": "uav-bug-nano"
+   }
   },
   {
    "id": "trisula-u",
@@ -10677,7 +10716,10 @@
    "image": "./assets/equipment/orbiter-2b.jpg",
    "imageCredit": "original author Pibwl / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Aeronautics_Orbiter_UAV_(cropped).jpg",
-   "imageAlt": "Aeronautics Orbiter 2B"
+   "imageAlt": "Aeronautics Orbiter 2B",
+   "uav": {
+    "sprite": "uav-orbiter-2b"
+   }
   },
   {
    "id": "tb2",
@@ -10716,7 +10758,10 @@
    "image": "./assets/equipment/tb2.jpg",
    "imageCredit": "Bayhaluk / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Bayraktar_TB2_Runway.jpg",
-   "imageAlt": "Bayraktar TB2"
+   "imageAlt": "Bayraktar TB2",
+   "uav": {
+    "sprite": "uav-tb2"
+   }
   },
   {
    "id": "akinci",
@@ -10755,7 +10800,10 @@
    "image": "./assets/equipment/akinci.jpg",
    "imageCredit": "ArmyInForm / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Bayraktar_Ak%C4%B1nc%C4%B1_UCAV.jpg",
-   "imageAlt": "Bayraktar Akıncı"
+   "imageAlt": "Bayraktar Akıncı",
+   "uav": {
+    "sprite": "uav-akinci"
+   }
   },
   {
    "id": "kizilelma",
@@ -10794,7 +10842,10 @@
    "image": "./assets/equipment/kizilelma.jpg",
    "imageCredit": "Erişim / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Bayraktar_K%C4%B1z%C4%B1lelma_Teknofest_2023.jpg",
-   "imageAlt": "Bayraktar Kızılelma"
+   "imageAlt": "Bayraktar Kızılelma",
+   "uav": {
+    "sprite": "uav-kizilelma"
+   }
   },
   {
    "id": "turangga",

@@ -7257,7 +7257,10 @@
    "imageCredit": "Swadim / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:GIRAFFE_AMB.jpg",
    "imageAlt": "TNI-AD Air Defence Radars",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-ad-radars"
+   }
   },
   {
    "id": "bo-105",
@@ -9171,7 +9174,10 @@
    "imageCredit": "Ank Kumar / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Dubendorf_Flieger_Flab_Museum_-_35mm_Oerlikon_twin_cannon_anti-aircraft_gun_(Ank_Kumar)_01.jpg",
    "imageAlt": "Type 90 35 mm AA (Oerlikon GDF + AF-902 Skyguard)",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-type-90-35"
+   }
   },
   {
    "id": "m1939-aa",
@@ -9211,7 +9217,10 @@
    "imageCredit": "One half 3544 / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:61-K_anti-aircraft_gun,_2007.jpg",
    "imageAlt": "M1939 37 mm (61-K) & 85 mm (52-K) AA guns",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-m1939-aa"
+   }
   },
   {
    "id": "nc212-navy",
@@ -9907,7 +9916,10 @@
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "imageAlt": "TriSula-U (SİPER Block 2)",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-trisula-u"
+   }
   },
   {
    "id": "trisula-o",
@@ -9947,7 +9959,10 @@
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "imageAlt": "TriSula-O (Hisar-O)",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-trisula-o"
+   }
   },
   {
    "id": "skyshield",
@@ -9987,7 +10002,10 @@
    "imageCredit": "Supadio Air Force Base / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Air_Force_Oerlikon_Skyshield_GBADS_at_Supadio_AFB,_West_Kalimantan._March_2023.jpg",
    "imageAlt": "Oerlikon Skyshield Mk2 35 mm",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-skyshield"
+   }
   },
   {
    "id": "chiron",
@@ -10027,7 +10045,10 @@
    "imageCredit": "대한민국 국군 Republic of Korea Armed Forces / Wikimedia Commons (CC BY-SA 2.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KP-SAM_of_the_Republic_of_Korea_Navy,_2013.jpg",
    "imageAlt": "LIG Nex1 KP-SAM Chiron",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-chiron"
+   }
   },
   {
    "id": "qw-19",
@@ -10067,7 +10088,10 @@
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_equipment_of_the_Indonesian_Air_Force",
    "imageAlt": "QW-19",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-qw-19"
+   }
   },
   {
    "id": "zastava-m55",
@@ -10107,7 +10131,10 @@
    "imageCredit": "MoserB at de.wikipedia / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:20_mm_M55.JPG",
    "imageAlt": "Zastava M55 A2 20 mm",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-zastava-m55"
+   }
   },
   {
    "id": "cheongung",
@@ -10147,7 +10174,10 @@
    "imageCredit": "방위사업청 - Defense Acquisition Program Administration (DAPA) / Wikimedia Commons (KOGL Type 1)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:M-SAM_Block-2_battery.jpg",
    "imageAlt": "Cheongung II (KM-SAM Block 2)",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-cheongung"
+   }
   },
   {
    "id": "af-radars",
@@ -10187,7 +10217,10 @@
    "imageCredit": "MKFI / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Ground_Master_403_(KEVA2010)_Kokonaisturvallisuus_2015_04.JPG",
    "imageAlt": "TNI-AU air surveillance radars",
-   "context": true
+   "context": true,
+   "airdef": {
+    "sprite": "ad-af-radars"
+   }
   },
   {
    "id": "b737-vip",

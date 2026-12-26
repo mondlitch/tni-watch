@@ -743,7 +743,10 @@
    "image": "./assets/equipment/dorang.jpg",
    "imageCredit": "Dispenal / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI-Dorang-874-dan-KRI-Bawal-875.jpg",
-   "imageAlt": "Dorang class (PC-60)"
+   "imageAlt": "Dorang class (PC-60)",
+   "ship": {
+    "sprite": "ship-dorang"
+   }
   },
   {
    "id": "opv-90m",
@@ -815,7 +818,10 @@
    "image": "./assets/equipment/makassar.jpg",
    "imageCredit": "U.S. Navy photo by Petty Officer 2nd Class D… / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Makassar_(590)_Underway_During_RIMPAC_2018_(4591705).jpg",
-   "imageAlt": "Makassar class"
+   "imageAlt": "Makassar class",
+   "ship": {
+    "sprite": "ship-makassar"
+   }
   },
   {
    "id": "sriwijaya",
@@ -852,7 +858,10 @@
    "image": "./assets/equipment/sriwijaya.jpg",
    "imageCredit": "Jauhsekali / Wikimedia Commons (CC BY 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Sriwijaya_(100)_Tanjung_Priok_270926_(2).jpg",
-   "imageAlt": "KRI Sriwijaya (100)"
+   "imageAlt": "KRI Sriwijaya (100)",
+   "ship": {
+    "sprite": "ship-sriwijaya"
+   }
   },
   {
    "id": "teluk-bintuni",
@@ -886,7 +895,10 @@
    "image": "./assets/equipment/teluk-bintuni.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Teluk_Bintuni_(520)_on_11_September_2019.jpg",
-   "imageAlt": "Teluk Bintuni class"
+   "imageAlt": "Teluk Bintuni class",
+   "ship": {
+    "sprite": "ship-teluk-bintuni"
+   }
   },
   {
    "id": "teluk-gilimanuk",
@@ -917,7 +929,10 @@
    "image": "./assets/equipment/teluk-gilimanuk.jpg",
    "imageCredit": "East Kutai Regency Public Relations / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Teluk_Ende-517_at_Sangatta,_East_Kutai_Regency_in_2019_(2).jpg",
-   "imageAlt": "Teluk Gilimanuk & Teluk Semangka classes"
+   "imageAlt": "Teluk Gilimanuk & Teluk Semangka classes",
+   "ship": {
+    "sprite": "ship-teluk-gilimanuk"
+   }
   },
   {
    "id": "pulau-fani",
@@ -949,7 +964,10 @@
    "image": "./assets/equipment/pulau-fani.jpg",
    "imageCredit": "Esquilo / Wikimedia Commons (CC BY-SA 3.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Homburg_(M1069).jpg",
-   "imageAlt": "Pulau Fani class"
+   "imageAlt": "Pulau Fani class",
+   "ship": {
+    "sprite": "ship-pulau-fani"
+   }
   },
   {
    "id": "pulau-rengat",
@@ -984,7 +1002,10 @@
    "image": "./assets/equipment/pulau-rengat.jpg",
    "imageCredit": "Nilfanion / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Tripartite_class_minehunter_off_Calais_at_sunset.jpg",
-   "imageAlt": "Pulau Rengat class"
+   "imageAlt": "Pulau Rengat class",
+   "ship": {
+    "sprite": "ship-pulau-rengat"
+   }
   },
   {
    "id": "hospital-ships",
@@ -1016,7 +1037,10 @@
    "image": "./assets/equipment/hospital-ships.jpg",
    "imageCredit": "Indonesian Navy / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_dr._Wahidin_Sudirohusodo_(991).jpg",
-   "imageAlt": "dr. Wahidin Sudirohusodo class"
+   "imageAlt": "dr. Wahidin Sudirohusodo class",
+   "ship": {
+    "sprite": "ship-hospital-ships"
+   }
   },
   {
    "id": "tarakan",
@@ -1049,7 +1073,10 @@
    "image": "./assets/equipment/tarakan.jpg",
    "imageCredit": "Dispen Lantamal XIII / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Tarakan_(905)_Replenishment_Oiler.jpg",
-   "imageAlt": "Tarakan class"
+   "imageAlt": "Tarakan class",
+   "ship": {
+    "sprite": "ship-tarakan"
+   }
   },
   {
    "id": "bima-suci",
@@ -1081,7 +1108,10 @@
    "image": "./assets/equipment/bima-suci.jpg",
    "imageCredit": "Dietmar Rabich / Wikimedia Commons (CC BY-SA 4.0)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Darwin_(AU),_Stokes_Hill_Wharf,_%22Bima_Suci%22_--_2019_--_4368.jpg",
-   "imageAlt": "KRI Bima Suci"
+   "imageAlt": "KRI Bima Suci",
+   "ship": {
+    "sprite": "ship-bima-suci"
+   }
   },
   {
    "id": "rigel",
@@ -1112,7 +1142,10 @@
    "image": "./assets/equipment/rigel.jpg",
    "imageCredit": "Indian Navy / Wikimedia Commons (GODL-India)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Indonesian_Navy_ship_KRI_Rigel_in_Kochi.jpg",
-   "imageAlt": "Rigel class"
+   "imageAlt": "Rigel class",
+   "ship": {
+    "sprite": "ship-rigel"
+   }
   },
   {
    "id": "pt-76",
@@ -7709,7 +7742,10 @@
    "image": "./assets/equipment/adri.jpg",
    "imageCredit": "Penerangan Pusbekangad / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KM_ADRI_LI_dikerahkan_Kasad_Bantu_Bencana_Alam_Banjir_di_NTB_dan_NTT.jpg",
-   "imageAlt": "ADRI landing ships"
+   "imageAlt": "ADRI landing ships",
+   "ship": {
+    "sprite": "ship-adri"
+   }
   },
   {
    "id": "kmc-komando",
@@ -7747,7 +7783,10 @@
    "image": "./assets/equipment/kmc-komando.jpg",
    "imageCredit": "TNI AD / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:Kodam_Wirabuana_Diperkuat_KMC_Komando.jpg",
-   "imageAlt": "KMC Komando"
+   "imageAlt": "KMC Komando",
+   "ship": {
+    "sprite": "ship-kmc-komando"
+   }
   },
   {
    "id": "kcr-70m",
@@ -7786,7 +7825,10 @@
    "image": "./assets/equipment/kcr-70m.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
-   "imageAlt": "KCR-70M fast missile craft"
+   "imageAlt": "KCR-70M fast missile craft",
+   "ship": {
+    "sprite": "ship-kcr-70m"
+   }
   },
   {
    "id": "kcr-68-wj",
@@ -7825,7 +7867,10 @@
    "image": "./assets/equipment/kcr-68-wj.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
-   "imageAlt": "68 m water-jet KCR"
+   "imageAlt": "68 m water-jet KCR",
+   "ship": {
+    "sprite": "ship-kcr-68-wj"
+   }
   },
   {
    "id": "belati",
@@ -7868,7 +7913,10 @@
    "image": "./assets/equipment/belati.jpg",
    "imageCredit": "Ministry of Defense of Republic of Indonesia / Wikimedia Commons (Public domain)",
    "imageSource": "https://commons.wikimedia.org/wiki/File:KRI_Belati_(622)_during_its_naming_ceremony.jpg",
-   "imageAlt": "Belati class (water-jet KCR-60M)"
+   "imageAlt": "Belati class (water-jet KCR-60M)",
+   "ship": {
+    "sprite": "ship-belati"
+   }
   },
   {
    "id": "klewang",
@@ -7911,7 +7959,10 @@
    "image": "./assets/equipment/klewang.jpg",
    "imageCredit": "Placeholder card — no freely licensed photo found on Wikimedia Commons",
    "imageSource": "https://en.wikipedia.org/wiki/List_of_active_Indonesian_Navy_ships",
-   "imageAlt": "Klewang class — KRI Golok (688)"
+   "imageAlt": "Klewang class — KRI Golok (688)",
+   "ship": {
+    "sprite": "ship-klewang"
+   }
   },
   {
    "id": "multatuli",
